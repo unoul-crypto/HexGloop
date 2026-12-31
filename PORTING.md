@@ -10,7 +10,7 @@ Work in progress. Do not install on a live server.
 * The server used for compatibility testing must be an isolated copy with a fresh world.
 * See NOTICE.md for attribution and licensing.
 
-## 2026-12-31 — first migration pass
+## 2026-12-31 - first migration pass
 
 The root Gradle project targets the common and Forge source sets. Gradle 8.8 and
 Architectury Loom use Yarn 1.20.1 build 10. Run ./gradlew build using Java 17.
@@ -29,7 +29,7 @@ remain unverified. Local scratch scripts and logs are under .gradle/port.
 
 ## Remaining checks
 
-1. Finish compilation, validate the Gradle remapped JAR and source archive.
+1. Repeat the Gradle build after fixes and validate both archives.
 2. Review each mixin against the new targets, including Inline text, circles,
    mirrors, mishaps, spellcasting, recipes, book interaction and Curios.
 3. Validate data, recipes, tags, assets, translations and Patchouli pages.
@@ -47,3 +47,18 @@ remain unverified. Local scratch scripts and logs are under .gradle/port.
 * The same preliminary javac check now reports 85 errors in 31 files. Loom
   has patched Minecraft and started resolving the pinned Forge mods. It has
   not yet validated mixin targets or produced an installable build.
+
+## 2026-12-31 - first Forge build (port.3, d4057fc)
+
+* Java 17 and Gradle 8.8 completed the full build, including remapJar and
+  remapSourcesJar. Both archives opened, the runtime manifest lists both
+  mixin configs and both point to the packaged refmap. MixinExtras 0.4.1
+  is present as a nested Forge JAR. The Gradle test task has no test sources.
+* Updated wheel rendering, mirrors, spellbook pattern lookup, loot, Patchouli
+  components, the built-in staff pack, vibration registration and item flaying.
+  A registered continuation now handles catch boundaries in the casting VM.
+* The first build still uses the port.1 artifact version. It is not a release.
+  The annotation processor reported missing method targets in 16 mixin classes.
+  Check all injections, including remap=false targets, at runtime. Start with a
+  fresh, local-only Forge server with Caelus and GeckoLib in addition to the
+  build dependencies, then test the client and Mohist separately.
