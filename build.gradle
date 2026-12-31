@@ -17,6 +17,12 @@ sourceSets.main {
     resources.exclude 'architectury.common.json'
 }
 
+// Opt-in integration build for a throwaway Forge server. Keep probes out of release jars.
+if (providers.gradleProperty('portChecks').isPresent()) {
+    sourceSets.main.java.srcDir 'portchecks/java'
+    base.archivesName = 'hexgloop-checks'
+}
+
 loom {
     forge {
         mixinConfig 'hexgloop-common.mixins.json'

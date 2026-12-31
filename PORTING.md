@@ -1,6 +1,38 @@
 # Forge 1.20.1 port
 
-Work in progress. Do not install on a live server.
+Current build: `1.20.1-0.2.1-port.6`. See [README.md](README.md) for installation,
+dependencies and test commands. Earlier checkpoints below are historical.
+
+## Main checks for port.6
+
+* 67 of 67 action IDs, angle signatures and start directions match upstream
+  c2b5819. PatternRegistryManifest resolved all 67 to the expected registry
+  keys on the dedicated server with MoreIotas and Hexal installed.
+* 17 of 17 integration groups passed on Forge 47.4.10. The optional
+  `portchecks/java` fixture runs after Hex Casting processes its registry.
+  It uses a fake player and calls the real CastingVM. It checks dimensions,
+  range, no-op stack preservation, orchard values, successful and failing
+  guarded evaluation, assertions, hotbar changes, packaged iota storage,
+  empty Curios slots, reflected item lookup and replacement, two focus
+  pages after NBT round-trip, a closed wave/accelerator circuit including
+  media expenditure and cleanup, slate read/write, MoreIotas tag queries
+  and redstone creation.
+* The mirrored player data ID is now allocated in the PlayerEntity mixin.
+  The previous SynchedEntityData warning disappeared in the fixture run.
+* A clean build without the test property produced the runtime JAR and
+  sources JAR. The runtime excludes the fixture. The distributable ZIP
+  contains sources, the test fixture, the build scripts and the wrapper.
+
+## Suggested manual checks
+
+* Draw a selection of patterns with a staff and the casting ring. Inspect
+  inline pattern hover text, Patchouli links, wheel controls and recipes.
+* Try the individual tools, potions, bound mirrors, occupied Curios slots,
+  remote circles and interactions with the rest of the mod pack.
+* Check a copy of an existing world before deployment. Tests used isolated
+  worlds and a minimal mod set. Individual behavior of all 67 spells, other
+  plugin combinations and migration of 1.19.2 saves were not exhaustively tested.
+
 
 ## Target and provenance
 
@@ -27,7 +59,7 @@ JARs (annotation processing off) fell from 642 errors to 205 before the registry
 change. This is diagnostic only. The Gradle build, refmaps and runtime behavior
 remain unverified. Local scratch scripts and logs are under .gradle/port.
 
-## Remaining checks
+## Original verification plan
 
 1. Repeat the Gradle build after fixes and validate both archives.
 2. Review each mixin against the new targets, including Inline text, circles,

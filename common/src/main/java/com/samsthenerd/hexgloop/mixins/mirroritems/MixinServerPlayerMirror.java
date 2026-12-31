@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.samsthenerd.hexgloop.casting.mirror.BoundMirror;
 import com.samsthenerd.hexgloop.casting.mirror.IMirrorBinder;
+import com.samsthenerd.hexgloop.casting.mirror.IShallowMirrorBinder;
 import com.samsthenerd.hexgloop.casting.mirror.IPlayerPTUContext;
 import com.samsthenerd.hexgloop.items.ItemAbstractPassThrough.PassThroughUseContext;
 
@@ -44,12 +45,9 @@ public abstract class MixinServerPlayerMirror extends Entity implements IMirrorB
         updateTrackedStack();
     }
 
-    public void updateTrackedStack(){
-        if(this.boundMirror != null){
-            this.dataTracker.set(HELD_STACK, this.boundMirror.getItemStack(getServer()));
-        } else {
-            this.dataTracker.set(HELD_STACK, ItemStack.EMPTY);
-        }
+    public void updateTrackedStack() {
+        var stack = boundMirror == null ? ItemStack.EMPTY : boundMirror.getItemStack(getServer());
+        ((IShallowMirrorBinder.PlayerTracker) this).hexgloop$setTrackedStack(stack);
     }
 
     @Inject(method="readCustomDataFromNbt(Lnet/minecraft/nbt/NbtCompound;)V", at=@At("TAIL"))
