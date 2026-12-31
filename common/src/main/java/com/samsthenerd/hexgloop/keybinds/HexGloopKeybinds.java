@@ -13,7 +13,7 @@ import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
 import at.petrak.hexcasting.common.msgs.MsgShiftScrollC2S;
 import at.petrak.hexcasting.xplat.IClientXplatAbstractions;
 import dev.architectury.event.events.client.ClientTickEvent;
-import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
+import java.util.function.Consumer;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.option.KeyBinding;
@@ -38,12 +38,12 @@ public class HexGloopKeybinds {
     public static final KeyBinding OPEN_HEX_BOOK = new KeyBinding("key.hexgloop.open_hex_book",
         InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, "key.categories.hexgloop");
 
-    public static void registerKeybinds(){
-        registerKeybind(IOTA_WHEEL_KEYBIND, (keyBinding, client) -> handleIotaWheelItems(keyBinding, client));
-        registerKeybind(CASTING_RING_KEY_BINDING, CastingRingHelperClient::handleCastingRingKeypress);
-        registerKeybind(HEX_SCROLL_UP, (keyBinding, client) -> handleScrollKey(keyBinding, client, true));
-        registerKeybind(HEX_SCROLL_DOWN, (keyBinding, client) -> handleScrollKey(keyBinding, client, false));
-        registerKeybind(OPEN_HEX_BOOK, (keyBinding, client)->{}); // don't want to actually *do* anything, but do want to have it registered
+    public static void registerKeybinds(Consumer<KeyBinding> register) {
+        registerKeybind(register, IOTA_WHEEL_KEYBIND, (keyBinding, client) -> handleIotaWheelItems(keyBinding, client));
+        registerKeybind(register, CASTING_RING_KEY_BINDING, CastingRingHelperClient::handleCastingRingKeypress);
+        registerKeybind(register, HEX_SCROLL_UP, (keyBinding, client) -> handleScrollKey(keyBinding, client, true));
+        registerKeybind(register, HEX_SCROLL_DOWN, (keyBinding, client) -> handleScrollKey(keyBinding, client, false));
+        registerKeybind(register, OPEN_HEX_BOOK, (keyBinding, client)->{}); // don't want to actually *do* anything, but do want to have it registered
     }
 
     @FunctionalInterface
@@ -51,8 +51,8 @@ public class HexGloopKeybinds {
         void run(KeyBinding binding, MinecraftClient client);
     }
 
-    public static void registerKeybind(KeyBinding keybinding, KeybindHandler handler) {
-        KeyMappingRegistry.register(keybinding);
+    private static void registerKeybind(Consumer<KeyBinding> register, KeyBinding keybinding, KeybindHandler handler) {
+        register.accept(keybinding);
         ClientTickEvent.CLIENT_POST.register(client -> handler.run(keybinding, client));
     }
 

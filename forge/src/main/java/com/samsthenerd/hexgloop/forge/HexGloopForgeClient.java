@@ -10,8 +10,15 @@ import net.minecraft.client.gui.tooltip.TooltipComponent;
 import net.minecraft.client.item.TooltipData;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import com.samsthenerd.hexgloop.keybinds.HexGloopKeybinds;
 
 public class HexGloopForgeClient {
+    @SubscribeEvent
+    public static void registerKeys(RegisterKeyMappingsEvent event) {
+        HexGloopKeybinds.registerKeybinds(event::register);
+    }
+
     @SubscribeEvent
     public static void registerTooltipComponents(RegisterClientTooltipComponentFactoriesEvent evt) {
         HexGloop.logPrint("registering tooltip components");

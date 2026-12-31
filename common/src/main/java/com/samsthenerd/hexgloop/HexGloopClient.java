@@ -25,7 +25,6 @@ import com.samsthenerd.hexgloop.items.ItemHexSword;
 import com.samsthenerd.hexgloop.items.ItemHexTool;
 import com.samsthenerd.hexgloop.items.ItemLibraryCard;
 import com.samsthenerd.hexgloop.items.ItemSlateLoader;
-import com.samsthenerd.hexgloop.keybinds.HexGloopKeybinds;
 import com.samsthenerd.hexgloop.misc.StaffColorLoader;
 import com.samsthenerd.hexgloop.misc.clientgreatbook.GreatBook;
 import com.samsthenerd.hexgloop.network.HexGloopNetwork;
@@ -90,7 +89,6 @@ public class HexGloopClient {
         registerColorProviders();
         registerScryingDisplayers();
         StaffColorLoader.init();
-        HexGloopKeybinds.registerKeybinds();
 
         ServerSideCheckClient.registerDisconnectUpdate();
 

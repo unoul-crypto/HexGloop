@@ -12,7 +12,6 @@ import com.samsthenerd.hexgloop.utils.ClientUtils;
 
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.feature.HeldItemFeatureRenderer;
-import net.minecraft.client.render.model.json.ModelTransformation;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
@@ -24,7 +23,7 @@ import net.minecraft.util.Pair;
 @Mixin(HeldItemFeatureRenderer.class)
 public class MixinClientTPHandRender {
     @WrapOperation(method="render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/entity/LivingEntity;FFFFFF)V",
-    at=@At(value="INVOKE", target="net/minecraft/client/render/entity/feature/HeldItemFeatureRenderer.renderItem (Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/json/ModelTransformation$Mode;Lnet/minecraft/util/Arm;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"))
+    at=@At(value="INVOKE", target="net/minecraft/client/render/entity/feature/HeldItemFeatureRenderer.renderItem (Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/json/ModelTransformationMode;Lnet/minecraft/util/Arm;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"))
     public void wrapThirdPersonHand(HeldItemFeatureRenderer thisHIFR, LivingEntity entity, ItemStack stack, 
         ModelTransformationMode transformationMode, Arm arm, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, Operation<Void> original){
             // most of this will just get passed through, mostly care about the item and *maybe* vertexconsumer? 

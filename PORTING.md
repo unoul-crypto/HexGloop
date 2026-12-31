@@ -79,10 +79,25 @@ remain unverified. Local scratch scripts and logs are under .gradle/port.
   types in remap=false descriptors are not translated for production.
 * First launches reported errors for the removed Patchouli extension API,
   optional Spectrum recipes and the renamed empty directrix. Moved all
-  47 pages and templates into the Hex Casting resource namespace, gated
+  45 entries and two templates into the Hex Casting resource namespace, gated
   Spectrum recipes and corrected the ingredient. Mohist reached Done on
   the new layout. Repeat Forge on that revision and check client book links.
 * First isolated Forge 47.4.6 client launch encountered an outdated
   ModelTransformation mode descriptor in MixinClientTPHandRender.
   Fix this before testing client startup and multiplayer. Other pending
   checks include gameplay and the locally patched Hexal build.
+
+## 2026-12-31 - client startup and asset checks
+
+* Forge 47.4.6 reached the title screen with the 0.11.4 / 0.3.1 / 0.1.2
+  mod set after updating the third-person model transform and text visitor
+  targets. The first client startup log reported late registration for five
+  key mappings and missing slate chest sprites. Moved key registration to
+  RegisterKeyMappingsEvent and added both sprites to the blocks atlas.
+* The full offline build completed. The latest isolated Forge 47.4.10
+  and Mohist 3a134d42 launches reached Done without ERROR-level entries
+  during startup. The 45 book entries parsed and direct Hex Gloop and
+  Hex Casting recipe references resolved in the test mod set.
+* One Forge login attempt disconnected during the handshake. Confirm login,
+  player interaction and book loading before treating multiplayer as tested.
+  The tests use throwaway worlds. No live server settings or files changed.
