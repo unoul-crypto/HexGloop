@@ -101,3 +101,24 @@ remain unverified. Local scratch scripts and logs are under .gradle/port.
 * One Forge login attempt disconnected during the handshake. Confirm login,
   player interaction and book loading before treating multiplayer as tested.
   The tests use throwaway worlds. No live server settings or files changed.
+
+## 2026-12-31 - multiplayer checkpoints (port.4 and port.5)
+
+* A Forge 47.4.6 test client successfully joined both the Forge 47.4.10
+  dedicated server and Mohist 3a134d42. Local test commands gave the
+  player hexgloop:syncetrix, unlocked the recipe and placed and removed
+  the block. The test did not craft the item or evaluate a spell circle.
+* With official Hexal 0.3.1 the first Mohist shutdown with a connected
+  player threw an NPE in PlayerLinkstoreEventHandler.serverTick after
+  logout. Forge shut down cleanly. On port.5 the optional Forge mixin
+  guards checkLinks only when the linkstore has already been removed.
+  Repeated login and shutdown on Mohist with official Hexal 0.3.1 saved all
+  dimensions with no ERROR log entries. Forge startup and shutdown with
+  the local patched Hexal 0.3.1 also passed, without a player in that run.
+* Corrected the dark oak staff icon in the book. The previous missing icon,
+  key mapping and chest sprite warnings were absent in the final client run.
+  A warning about the owner of the mirrored stack tracked data remains.
+* Open checks include executing the 67 patterns, item and circle behaviors,
+  mirrored inventory and media operations, GUI and Patchouli interactions,
+  saving/reloading custom data, and compatibility beyond the minimal mod set.
+  Startup and a command-based interaction are not evidence of full parity.

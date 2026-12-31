@@ -1,6 +1,6 @@
 {
     "name": "hexgloop.entry.gloopytweaks",
-    "icon": "hexcasting:dark_oak_staff{display:{ color:8439583 }}",
+    "icon": "hexcasting:staff/dark_oak{display:{ color:8439583 }}",
     "category": "hexcasting:basics",
     "flag": "hexgloop:gloopyserver",
     "priority": false,

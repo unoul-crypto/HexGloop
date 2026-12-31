@@ -4,6 +4,7 @@
     "package": "com.samsthenerd.hexgloop.forge.mixins",
     "compatibilityLevel": "JAVA_17",
     "mixins": [
+      "compat.MixinHexalLinkstore",
       "mirroritems.MixinMaintainUsingCorrectItemForge"
     ],
     "client": [
