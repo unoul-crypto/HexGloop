@@ -3,7 +3,7 @@ package com.samsthenerd.hexgloop.screens;
 import com.samsthenerd.hexgloop.items.ItemFidget.FidgetSettings;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker.Label;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelProvider;
-import com.samsthenerd.wnboi.screen.SpokeRenderer;
+import com.samsthenerd.hexgloop.wheel.screen.SpokeRenderer;
 
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Pair;

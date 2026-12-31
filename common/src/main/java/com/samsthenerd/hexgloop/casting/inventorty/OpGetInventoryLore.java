@@ -8,15 +8,12 @@ import com.samsthenerd.hexgloop.casting.inventorty.InventortyUtils.KittyContext;
 import com.samsthenerd.hexgloop.compat.moreIotas.MoreIotasMaybeIotas;
 
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.ListIota;
 import at.petrak.hexcasting.api.casting.iota.NullIota;
 import dev.architectury.platform.Platform;
 import net.minecraft.inventory.Inventory;
-import net.minecraft.text.Text;
 
 public class OpGetInventoryLore implements ConstMediaAction{
 
@@ -31,22 +28,8 @@ public class OpGetInventoryLore implements ConstMediaAction{
     public int getArgc(){ return 0;}
 
     @Override
-    public int getMediaCost(){
+    public long getMediaCost(){
         return 0;
-    }
-
-    @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
     }
 
     @Override
@@ -70,9 +53,5 @@ public class OpGetInventoryLore implements ConstMediaAction{
         return List.of(new ListIota(lore));
     }
 
-    @Override
-    public OperationResult operate(SpellContinuation continuation, List<Iota> stack, Iota ravenmind, CastingEnvironment castingContext){
-        return ConstMediaAction.DefaultImpls.operate(this, continuation, stack, ravenmind, castingContext);
-    }
-    
+
 }

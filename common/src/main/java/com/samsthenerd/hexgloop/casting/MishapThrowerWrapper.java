@@ -1,14 +1,11 @@
 package com.samsthenerd.hexgloop.casting;
 
-import com.samsthenerd.hexgloop.casting.JavaMishapThrower;
-
 import at.petrak.hexcasting.api.casting.mishaps.Mishap;
 
-/*
- * this way all the error squiggles are confined to just this file !
- */
-public class MishapThrowerWrapper {
-    public static void throwMishap(Mishap mishap){
-        JavaMishapThrower.throwMishap(mishap);
+public final class MishapThrowerWrapper {
+    private MishapThrowerWrapper() {}
+
+    public static void throwMishap(Mishap mishap) {
+        throw mishap;
     }
 }

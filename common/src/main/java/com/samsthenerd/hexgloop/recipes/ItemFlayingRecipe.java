@@ -19,6 +19,7 @@ import at.petrak.hexcasting.common.recipe.HexRecipeStuffRegistry;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.inventory.Inventory;
+import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -66,7 +67,7 @@ public class ItemFlayingRecipe implements Recipe<Inventory> {
     
 
     public boolean matches(ItemStack inStack, VillagerEntity villagerIn) {
-        return ingredient.getLeft().test(inStack) && inStack.getCount() >= ingredient.getRight() && this.villagerIn.test(villagerIn);
+        return ingredient.getLeft().test(inStack) && inStack.getCount() >= ingredient.getRight() && villagerIn.getWorld() instanceof net.minecraft.server.world.ServerWorld level && this.villagerIn.test(villagerIn, level);
     }
 
     @Override
@@ -92,7 +93,7 @@ public class ItemFlayingRecipe implements Recipe<Inventory> {
     }
 
     @Override
-    public ItemStack craft(Inventory pContainer) {
+    public ItemStack craft(Inventory pContainer, DynamicRegistryManager registries) {
         return ItemStack.EMPTY;
     }
 
@@ -102,7 +103,7 @@ public class ItemFlayingRecipe implements Recipe<Inventory> {
     }
 
     @Override
-    public ItemStack getOutput() {
+    public ItemStack getOutput(DynamicRegistryManager registries) {
         return ItemStack.EMPTY.copy();
     }
 
@@ -135,7 +136,7 @@ public class ItemFlayingRecipe implements Recipe<Inventory> {
         if(stack.getItem() instanceof BlockItem blockItem){
             BlockState inState = blockItem.getBlock().getDefaultState();
             for(BrainsweepRecipe recipe : recman.listAllOfType(HexRecipeStuffRegistry.BRAINSWEEP_TYPE)){
-                if(recipe.matches(inState, villager) && recipe.result().getBlock() != blockItem.getBlock()){
+                if(villager.getWorld() instanceof net.minecraft.server.world.ServerWorld level && recipe.matches(inState, villager, level) && recipe.result().getBlock() != blockItem.getBlock()){
                     IMindTargetItem target =  new MindRecipeBlock(recipe);
                     itemFlayingCache.put(stack.getItem(), target);
                     return target;
@@ -272,7 +273,7 @@ public class ItemFlayingRecipe implements Recipe<Inventory> {
         public boolean canAcceptMind(VillagerEntity sacrifice, ItemStack stack, CastingEnvironment ctx){
             if(!(stack.getItem() instanceof BlockItem blockItem)) return false;
             BlockState inState = blockItem.getBlock().getDefaultState();
-            return recipe.matches(inState, sacrifice) && recipe.result().getBlock() != blockItem.getBlock();
+            return recipe.matches(inState, sacrifice, ctx.getWorld()) && recipe.result().getBlock() != blockItem.getBlock();
         }
 
     }

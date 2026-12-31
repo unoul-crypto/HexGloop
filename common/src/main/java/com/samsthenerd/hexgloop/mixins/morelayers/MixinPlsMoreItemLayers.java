@@ -2,12 +2,12 @@ package com.samsthenerd.hexgloop.mixins.morelayers;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.render.model.json.ItemModelGenerator;
 
 
-@Environment(value=EnvType.CLIENT)
+@OnlyIn(value=Dist.CLIENT)
 @Mixin(ItemModelGenerator.class)
 public class MixinPlsMoreItemLayers {
     

@@ -33,7 +33,7 @@ import net.minecraft.registry.RegistryKey;
 public class TagUtils {
     
     public static TagChecker getTagChecker(Iota iota, @Nullable CastingEnvironment ctx){
-        if(Platform.isModLoaded("hexal")){
+        if(Platform.isModLoaded("moreiotas")){
             Either<Item, Block> blockOrItem = HexalMaybeIotas.getBlockOrItemFromIota(iota);
             if(blockOrItem != null){
                 return new ItemOrBlockTagChecker(blockOrItem);
@@ -43,7 +43,7 @@ public class TagUtils {
             return new EntityTagChecker(entityIota.getEntity());
         }
         if(iota instanceof Vec3Iota vecIota && ctx != null){
-            return new ItemOrBlockTagChecker(Either.right(ctx.getWorld().getBlockState(new BlockPos(vecIota.getVec3())).getBlock()));
+            return new ItemOrBlockTagChecker(Either.right(ctx.getWorld().getBlockState(BlockPos.ofFloored(vecIota.getVec3())).getBlock()));
         }
 
         return new EmptyTagChecker();

@@ -8,8 +8,8 @@ import com.samsthenerd.hexgloop.misc.wnboi.LabelProvider;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelTypes.PatternLabel;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelTypes.PatternLabel.PatternOptions;
 import com.samsthenerd.hexgloop.screens.FidgetWheelScreen;
-import com.samsthenerd.wnboi.interfaces.KeyboundItem;
-import com.samsthenerd.wnboi.screen.AbstractContextWheelScreen;
+import com.samsthenerd.hexgloop.wheel.interfaces.KeyboundItem;
+import com.samsthenerd.hexgloop.wheel.screen.AbstractContextWheelScreen;
 
 import at.petrak.hexcasting.api.casting.math.HexDir;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
@@ -17,8 +17,8 @@ import at.petrak.hexcasting.api.utils.NBTHelper;
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
 import at.petrak.hexcasting.common.msgs.MsgShiftScrollC2S;
 import at.petrak.hexcasting.xplat.IClientXplatAbstractions;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.entity.player.PlayerEntity;
@@ -101,15 +101,15 @@ public class ItemFidget extends Item implements LabelyItem, KeyboundItem{
     }
 
     @Override
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public KeyBinding getKeyBinding(){
         return HexGloopKeybinds.IOTA_WHEEL_KEYBIND;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static FidgetWheelScreen screen;
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public AbstractContextWheelScreen getScreen(){
         Pair<ItemStack, Boolean> handItemResult = getHandItem();
         if(screen == null){
@@ -165,7 +165,7 @@ public class ItemFidget extends Item implements LabelyItem, KeyboundItem{
         return idx;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public Pair<ItemStack, Boolean> getHandItem(){
         ItemStack mainStack = MinecraftClient.getInstance().player.getMainHandStack();
         if(mainStack.getItem() instanceof ItemFidget){

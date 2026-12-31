@@ -7,7 +7,7 @@ import com.mojang.datafixers.util.Either;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
-import ram.talia.hexal.api.spell.iota.ItemTypeIota;
+import ram.talia.moreiotas.api.casting.iota.ItemTypeIota;
 
 public class HexalMaybeIotas {
     public static Iota getTypeIota(Item item){

@@ -5,7 +5,9 @@ import com.samsthenerd.hexgloop.misc.HexGloopTags;
 
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
 import at.petrak.hexcasting.common.lib.HexItems;
-import net.minecraft.inventory.CraftingInventory;
+import net.minecraft.inventory.RecipeInputInventory;
+import net.minecraft.recipe.book.CraftingRecipeCategory;
+import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -20,8 +22,8 @@ public class CoveredSpellbookRecipe extends SpecialCraftingRecipe{
     public static final SpecialRecipeSerializer<CoveredSpellbookRecipe> SERIALIZER =
         new SpecialRecipeSerializer<CoveredSpellbookRecipe>(CoveredSpellbookRecipe::new);
 
-    public CoveredSpellbookRecipe(Identifier identifier) {
-        super(identifier);
+    public CoveredSpellbookRecipe(Identifier identifier, CraftingRecipeCategory category) {
+        super(identifier, category);
     }
 
     protected static boolean isLeatherIsh(ItemStack stack){
@@ -29,7 +31,7 @@ public class CoveredSpellbookRecipe extends SpecialCraftingRecipe{
     }
 
     @Override
-    public boolean matches(CraftingInventory craftingInventory, World world) {
+    public boolean matches(RecipeInputInventory craftingInventory, World world) {
         int bookslot = -1;
         for(int i = 0; i < craftingInventory.getHeight()*craftingInventory.getWidth(); i++){
             if(craftingInventory.getStack(i).getItem() == HexItems.SPELLBOOK){
@@ -73,7 +75,7 @@ public class CoveredSpellbookRecipe extends SpecialCraftingRecipe{
     }
 
     @Override
-    public ItemStack craft(CraftingInventory craftingInventory) {
+    public ItemStack craft(RecipeInputInventory craftingInventory, DynamicRegistryManager registries) {
         ItemStack oldSpellbook = ItemStack.EMPTY;
         for(int i = 0; i < craftingInventory.getHeight()*craftingInventory.getWidth(); i++){
             if(craftingInventory.getStack(i).getItem() == HexItems.SPELLBOOK){
@@ -100,7 +102,7 @@ public class CoveredSpellbookRecipe extends SpecialCraftingRecipe{
     }
 
     @Override
-    public DefaultedList<ItemStack> getRemainder(CraftingInventory inventory) {
+    public DefaultedList<ItemStack> getRemainder(RecipeInputInventory inventory) {
         DefaultedList<ItemStack> defaultedList = DefaultedList.ofSize(inventory.size(), ItemStack.EMPTY);
         for (int i = 0; i < defaultedList.size(); ++i) {
             Item item = inventory.getStack(i).getItem();

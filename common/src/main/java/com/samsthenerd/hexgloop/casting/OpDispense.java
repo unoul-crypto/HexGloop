@@ -1,9 +1,7 @@
 package com.samsthenerd.hexgloop.casting;
 
 import at.petrak.hexcasting.api.casting.OperatorUtils;
-import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import java.util.List;
 
 import org.jetbrains.annotations.NotNull;
@@ -11,13 +9,9 @@ import org.jetbrains.annotations.NotNull;
 import com.samsthenerd.hexgloop.mixins.misc.MixinDispenserBehaviorAccessor;
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.api.casting.ParticleSpray;
 import at.petrak.hexcasting.api.casting.RenderedSpell;
 import at.petrak.hexcasting.api.casting.castables.SpellAction;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
-import kotlin.Triple;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.DispenserBlock;
@@ -28,7 +22,6 @@ import net.minecraft.block.entity.DispenserBlockEntity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.ArrowItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPointer;
 import net.minecraft.util.math.BlockPointerImpl;
 import net.minecraft.util.math.BlockPos;
@@ -52,24 +45,10 @@ public class OpDispense implements SpellAction {
     }
 
     @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
-    }
-
-    @Override
-    public Triple<RenderedSpell, Integer, List<ParticleSpray>> execute(List<? extends Iota> args, CastingEnvironment context){
+    public SpellAction.Result execute(List<? extends Iota> args, CastingEnvironment context){
         // position to dispense from
         BlockPos pos = OperatorUtils.getBlockPos(args, 0, getArgc());
-        context.assertVecInRange(pos);
+        context.assertPosInRange(pos);
         Vec3d dir = OperatorUtils.getVec3(args, 1, getArgc());
         ItemEntity itemEnt = OperatorUtils.getItemEntity(args, 2, getArgc());
         context.assertEntityInRange(itemEnt);
@@ -78,7 +57,7 @@ public class OpDispense implements SpellAction {
 
         DispenserBehavior behavior = ((MixinDispenserBehaviorAccessor)Blocks.DISPENSER).callGetBehaviorForItem(stackToDispense);
 
-        int cost = 0;
+        long cost = 0;
         if(behavior != DispenserBehavior.NOOP && !stackToDispense.isEmpty()){
             cost = MediaConstants.DUST_UNIT / 2;
             if(behavior instanceof ProjectileDispenserBehavior){
@@ -89,10 +68,10 @@ public class OpDispense implements SpellAction {
             }
         }
 
-        return new Triple<RenderedSpell, Integer, List<ParticleSpray>>(
-            new Spell(itemEnt, pos, dir), 
-            cost, 
-            List.of());
+        return new SpellAction.Result(
+            new Spell(itemEnt, pos, dir),
+            cost,
+            List.of(), 1L);
     }
 
     public class Spell implements RenderedSpell{
@@ -136,14 +115,9 @@ public class OpDispense implements SpellAction {
                     ItemEntity leftoverItem = new ItemEntity(ctx.getWorld(), pos.getX(), pos.getY(), pos.getZ(), leftoverStack);
                     ctx.getWorld().spawnEntity(leftoverItem);
                 }
-                
+
             }
         }
     }
 
-    @Override
-    public OperationResult operate(CastingEnvironment env, CastingImage image, SpellContinuation continuation){
-        return DefaultImpls.operate(this, env, image, continuation);
-    }
 }
-

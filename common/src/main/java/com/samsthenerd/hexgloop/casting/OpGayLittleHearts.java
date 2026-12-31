@@ -1,27 +1,19 @@
 package com.samsthenerd.hexgloop.casting;
 
-import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
+import at.petrak.hexcasting.api.casting.OperatorUtils;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import at.petrak.hexcasting.api.misc.MediaConstants;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.common.casting.arithmetic.operator.OperatorUtilsKt;
 import at.petrak.hexcasting.api.casting.ParticleSpray;
 import at.petrak.hexcasting.api.casting.RenderedSpell;
 import at.petrak.hexcasting.api.casting.castables.SpellAction;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
-import at.petrak.hexcasting.xplat.IXplatAbstractions;
-import kotlin.Triple;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
-
 
 // this seems like more work than i feel like doing tonight,, another day though perhaps
 public class OpGayLittleHearts implements SpellAction{
@@ -36,32 +28,17 @@ public class OpGayLittleHearts implements SpellAction{
     public boolean awardsCastingStat(CastingEnvironment context){ return true;}
 
     @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
-    }
-
-    @Override
-    public Triple<RenderedSpell, Integer, List<ParticleSpray>> execute(List<? extends Iota> args, CastingEnvironment context){
+    public SpellAction.Result execute(List<? extends Iota> args, CastingEnvironment context){
         BlockPos pos = OperatorUtils.getBlockPos(args, 0, getArgc());
-        context.assertVecInRange(pos);
-        
+        context.assertPosInRange(pos);
+
         List<ParticleSpray> particles = new ArrayList<>();
         particles.add(ParticleSpray.cloud(Vec3d.ofCenter(pos), 1.0, 1));
 
-        return new Triple<RenderedSpell, Integer, List<ParticleSpray>>(
+        return new SpellAction.Result(
             new Spell(pos),
             MediaConstants.DUST_UNIT,
-            particles
-        );
+            particles, 1L);
     }
 
     private class Spell implements RenderedSpell {
@@ -75,16 +52,12 @@ public class OpGayLittleHearts implements SpellAction{
             if (!context.canEditBlockAt(pos))
                 return;
 
-            FrozenPigment colorizer = IXplatAbstractions.INSTANCE.getColorizer(context.getCaster());
+            FrozenPigment colorizer = context.getPigment();
             // context.getWorld().spawnParticles(ParticleTypes.SNEEZE,
             //             waterPos.getX() + 0.5 + rand.nextDouble()*0.5, waterPos.getY() + 0.3 + rand.nextDouble()*0.5, waterPos.getZ()+0.5 + rand.nextDouble()*0.5, 1, 0, 0.3, 0, 0.01);
-            
+
         }
     }
 
-    @Override
-    public OperationResult operate(CastingEnvironment env, CastingImage image, SpellContinuation continuation){
-        return DefaultImpls.operate(this, env, image, continuation);
-    }
-    
+
 }

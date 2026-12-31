@@ -58,7 +58,7 @@ public class ItemGloopDye extends ItemMediaHolder implements IotaHolderItem{
         return false;
     }
 
-    public boolean decrementMedia(ItemStack stack, int amt){
+    public boolean decrementMedia(ItemStack stack, long amt){
         if(getMedia(stack) < amt)
             return false;
         setMedia(stack, getMedia(stack) - amt);

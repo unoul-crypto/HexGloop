@@ -32,7 +32,7 @@ public class MishapICanOnlyCodeSoMuchPlsDontDupe extends Mishap{
     public Text errorMessage(@NotNull CastingEnvironment ctx, @NotNull Mishap.Context errorCtx) {
         Text errorText;
         Object[] errorArgs;
-            errorArgs = new Object[]{this.actionName(errorCtx.getAction())};
+            errorArgs = new Object[]{this.actionName(errorCtx.getName())};
             errorText = this.error("mirror_limits", errorArgs);
         return errorText;
     }

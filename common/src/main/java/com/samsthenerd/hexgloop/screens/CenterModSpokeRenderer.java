@@ -1,7 +1,7 @@
 package com.samsthenerd.hexgloop.screens;
 
 import com.samsthenerd.hexgloop.misc.wnboi.IotaProvider;
-import com.samsthenerd.wnboi.screen.SpokeRenderer;
+import com.samsthenerd.hexgloop.wheel.screen.SpokeRenderer;
 
 import net.minecraft.util.math.Vec3d;
 

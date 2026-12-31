@@ -12,20 +12,16 @@ import com.samsthenerd.hexgloop.casting.MishapThrowerWrapper;
 
 import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import at.petrak.hexcasting.api.misc.MediaConstants;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
 import at.petrak.hexcasting.api.casting.ParticleSpray;
 import at.petrak.hexcasting.api.casting.RenderedSpell;
 import at.petrak.hexcasting.api.casting.castables.SpellAction;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.mishaps.MishapBadBlock;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
-import kotlin.Triple;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -43,33 +39,17 @@ public class OpConjureRedstone implements SpellAction{
     public boolean awardsCastingStat(CastingEnvironment context){ return true;}
 
     @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
-    }
-
-    @Override
-    public Triple<RenderedSpell, Integer, List<ParticleSpray>> execute(List<? extends Iota> args, CastingEnvironment context){
+    public SpellAction.Result execute(List<? extends Iota> args, CastingEnvironment context){
         try{
         BlockPos pos = OperatorUtils.getBlockPos(args, 0, getArgc());
-        context.assertVecInRange(pos);
+        context.assertPosInRange(pos);
 
         int power = OperatorUtils.getInt(args, 1, getArgc());
-
-
 
         if (!context.getWorld().canPlayerModifyAt(context.getCaster(), pos))
             return null;
 
-        ItemPlacementContext placeContext = new ItemPlacementContext(context.getWorld(), context.getCaster(), 
+        ItemPlacementContext placeContext = new ItemPlacementContext(context.getCaster(),
             context.getCastingHand(), ItemStack.EMPTY, new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false));
 
         BlockState worldState = context.getWorld().getBlockState(pos);
@@ -80,11 +60,10 @@ public class OpConjureRedstone implements SpellAction{
         List<ParticleSpray> particles = new ArrayList<>();
         particles.add(ParticleSpray.cloud(Vec3d.ofCenter(pos), 1.0, 1));
 
-        return new Triple<RenderedSpell, Integer, List<ParticleSpray>>(
+        return new SpellAction.Result(
             new Spell(pos, power),
             MediaConstants.DUST_UNIT,
-            particles
-        );
+            particles, 1L);
         } catch (MishapBadBlock e){
             MishapThrowerWrapper.throwMishap(e);
             return null;
@@ -103,16 +82,15 @@ public class OpConjureRedstone implements SpellAction{
         public void cast(CastingEnvironment context) {
             if (!context.canEditBlockAt(pos))
                 return;
-            
+
             Block block = HexGloopBlocks.CONJURED_REDSTONE_BLOCK.get();
 
-            FrozenPigment colorizer = IXplatAbstractions.INSTANCE.getColorizer(context.getCaster());
+            FrozenPigment colorizer = context.getPigment();
 
             ItemStack conjuredRSItemStack = new ItemStack(HexGloopBlocks.CONJURED_REDSTONE_BLOCK.get().asItem());
 
-            ItemPlacementContext placeContext = new ItemPlacementContext(context.getWorld(), context.getCaster(), 
+            ItemPlacementContext placeContext = new ItemPlacementContext(context.getCaster(),
                 context.getCastingHand(), conjuredRSItemStack, new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false));
-
 
             BlockState worldState = context.getWorld().getBlockState(pos);
             if (worldState.canReplace(placeContext)) {
@@ -132,9 +110,5 @@ public class OpConjureRedstone implements SpellAction{
         }
     }
 
-    @Override
-    public OperationResult operate(SpellContinuation continuation, List<Iota> stack, Iota ravenmind, CastingEnvironment castingContext){
-        return SpellAction.DefaultImpls.operate(this, continuation, stack, ravenmind, castingContext);
-    }
-    
+
 }

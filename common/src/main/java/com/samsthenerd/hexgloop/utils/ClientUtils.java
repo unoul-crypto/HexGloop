@@ -8,8 +8,8 @@ import com.samsthenerd.hexgloop.mixins.misc.MixinAccessClientAdvancementProgress
 
 import at.petrak.hexcasting.api.HexAPI;
 import at.petrak.hexcasting.api.misc.DiscoveryHandlers;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.advancement.Advancement;
 import net.minecraft.advancement.AdvancementProgress;
 import net.minecraft.client.MinecraftClient;
@@ -28,7 +28,7 @@ public class ClientUtils {
         return MinecraftClient.getInstance().world;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static boolean shouldShowReflected(){
         return DiscoveryHandlers.hasLens(MinecraftClient.getInstance().player);
     }

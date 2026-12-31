@@ -12,7 +12,7 @@ import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker.LabelType;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelTypes.PatternLabel.PatternOptions;
 import com.samsthenerd.hexgloop.utils.ClientUtils;
 import com.samsthenerd.hexgloop.utils.GloopyRenderUtils;
-import com.samsthenerd.wnboi.utils.RenderUtils;
+import com.samsthenerd.hexgloop.wheel.utils.RenderUtils;
 
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
 import at.petrak.hexcasting.api.casting.iota.EntityIota;
@@ -20,7 +20,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.PatternIota;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import dev.architectury.platform.Platform;
-import net.fabricmc.api.EnvType;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.util.math.MatrixStack;
@@ -63,7 +63,7 @@ public class LabelTypes {
             Entity entity;
             if(nbt.getCompound("entity").contains("player", NbtElement.STRING_TYPE)){
                 UUID playerUUID = UUID.fromString(nbt.getCompound("entity").getString("player"));
-                if(Platform.getEnv() == EnvType.CLIENT){
+                if(Platform.getEnv() == Dist.CLIENT){
                     entity = ClientUtils.makeOtherClientPlayer(playerUUID);
                 } else {
                     return new EntityLabel(playerUUID);
@@ -71,7 +71,7 @@ public class LabelTypes {
             } else {
                 EntityType<?> entType = EntityType.fromNbt(nbt.getCompound("entity")).orElse(null);
                 if(entType == null) return null;
-                if(Platform.getEnv() == EnvType.CLIENT){
+                if(Platform.getEnv() == Dist.CLIENT){
                     entity = EntityType.getEntityFromNbt(nbt.getCompound("entity"), ClientUtils.getClientWorld()).orElse(null);
                 } else {
                     return new EntityLabel(nbt.getCompound("entity"));

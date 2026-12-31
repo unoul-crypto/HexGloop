@@ -8,8 +8,9 @@ import com.samsthenerd.hexgloop.casting.MishapThrowerWrapper;
 
 import at.petrak.hexcasting.api.casting.castables.Action;
 import at.petrak.hexcasting.api.casting.eval.OperationResult;
+import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
+import com.samsthenerd.hexgloop.casting.GloopAction;
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
-import at.petrak.hexcasting.api.casting.eval.sideeffects.OperatorSideEffect;
 import at.petrak.hexcasting.api.casting.iota.BooleanIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota;
@@ -21,27 +22,13 @@ public class OpHahaFunnyAssertQEDGetItLikeTheMathProofLol implements Action {
     public OpHahaFunnyAssertQEDGetItLikeTheMathProofLol(){
     }
 
-
     @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
-    }
-
-    @Override
-    public OperationResult operate(SpellContinuation continuation, List<Iota> stack, Iota ravenmind, CastingEnvironment castingContext){
+    public OperationResult operate(CastingEnvironment castingContext, CastingImage image, SpellContinuation continuation) {
+        List<Iota> stack = new ArrayList<>(image.getStack());
         if(stack.size() < 1){
             // need to mishap about not enough args
             MishapThrowerWrapper.throwMishap(new MishapNotEnoughArgs(1, 0));
-            return new OperationResult(continuation, stack, ravenmind, new ArrayList<OperatorSideEffect>());
+            return GloopAction.withStack(image, stack, continuation);
         }
         Iota firstArg = stack.get(stack.size()-1);
         stack.remove(stack.size()-1); // remove the first iota, whatever it is
@@ -54,7 +41,7 @@ public class OpHahaFunnyAssertQEDGetItLikeTheMathProofLol implements Action {
             if(stack.size() < 1){
                 // need to mishap about lack of second arg
                 MishapThrowerWrapper.throwMishap(new MishapNotEnoughArgs(2, 1));
-                return new OperationResult(continuation, stack, ravenmind, new ArrayList<OperatorSideEffect>());
+                return GloopAction.withStack(image, stack, continuation);
             }
             Iota secondArg = stack.get(stack.size()-1);
             stack.remove(stack.size()-1); // remove the second iota too if we're checking it
@@ -63,12 +50,12 @@ public class OpHahaFunnyAssertQEDGetItLikeTheMathProofLol implements Action {
             } else {
                 // need to mishap about wrong iota type
                 MishapThrowerWrapper.throwMishap(MishapInvalidIota.ofType(secondArg, stack.size()-2, "boolean"));
-                return new OperationResult(continuation, stack, ravenmind, new ArrayList<OperatorSideEffect>());
+                return GloopAction.withStack(image, stack, continuation);
             }
         }
         if(shouldMishap){
             MishapThrowerWrapper.throwMishap(new MishapAssertion(mishapLabelText));
         }
-        return new OperationResult(continuation, stack, ravenmind, new ArrayList<OperatorSideEffect>());
-    }   
+        return GloopAction.withStack(image, stack, continuation);
+    }
 }

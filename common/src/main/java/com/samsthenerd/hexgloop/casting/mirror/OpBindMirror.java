@@ -2,7 +2,6 @@ package com.samsthenerd.hexgloop.casting.mirror;
 
 import at.petrak.hexcasting.api.casting.OperatorUtils;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import at.petrak.hexcasting.api.casting.mishaps.MishapBadLocation;
 import java.util.List;
 import java.util.UUID;
@@ -13,11 +12,8 @@ import com.samsthenerd.hexgloop.casting.MishapThrowerWrapper;
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.NullIota;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
@@ -32,22 +28,8 @@ public class OpBindMirror implements ConstMediaAction {
     public int getArgc(){ return 1;}
 
     @Override
-    public int getMediaCost(){
+    public long getMediaCost(){
         return (temp ? 10 : 4 * MediaConstants.DUST_UNIT);
-    }
-
-    @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
     }
 
     @Override
@@ -60,7 +42,7 @@ public class OpBindMirror implements ConstMediaAction {
         }
         Vec3d pos = OperatorUtils.getVec3(args, 0, getArgc());
         if(context.isVecInRange(pos)){
-            BlockPos bPos = new BlockPos(pos);
+            BlockPos bPos = BlockPos.ofFloored(pos);
             BlockEntityPedestal pedestal = context.getWorld().getBlockEntity(bPos, HexGloopBEs.PEDESTAL_BE.get()).orElse(null);
             if(pedestal == null){
                 // need to mishap about no pedestal found,, agony
@@ -78,8 +60,4 @@ public class OpBindMirror implements ConstMediaAction {
         return List.of();
     }
 
-    @Override
-    public OperationResult operate(CastingEnvironment env, CastingImage image, SpellContinuation continuation){
-        return ConstMediaAction.DefaultImpls.operate(this, env, image, continuation);
-    }
 }

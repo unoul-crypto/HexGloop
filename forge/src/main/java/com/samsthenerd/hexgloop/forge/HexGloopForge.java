@@ -1,6 +1,7 @@
 package com.samsthenerd.hexgloop.forge;
 
 import com.samsthenerd.hexgloop.HexGloop;
+import com.samsthenerd.hexgloop.casting.HexGloopRegisterPatterns;
 import com.samsthenerd.hexgloop.HexGloopClient;
 import com.samsthenerd.hexgloop.forge.misc.BundleResourcePackForge;
 import com.samsthenerd.hexgloop.forge.misc.TrinketyImplForge;
@@ -43,6 +44,7 @@ public class HexGloopForge {
         MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, HexGloopCaps::attachBlockEntityCaps);
 
         HexGloop.onInitialize();
+        HexGloopRegisterPatterns.registerPatterns(modBus);
         HexGloop.GLOOPXPLAT = new GloopXPlatForge();
     }
 

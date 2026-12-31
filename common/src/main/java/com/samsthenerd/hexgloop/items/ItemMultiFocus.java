@@ -9,8 +9,8 @@ import com.samsthenerd.hexgloop.keybinds.HexGloopKeybinds;
 import com.samsthenerd.hexgloop.misc.wnboi.IotaProvider;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker;
 import com.samsthenerd.hexgloop.screens.IotaWheelScreen;
-import com.samsthenerd.wnboi.interfaces.KeyboundItem;
-import com.samsthenerd.wnboi.screen.AbstractContextWheelScreen;
+import com.samsthenerd.hexgloop.wheel.interfaces.KeyboundItem;
+import com.samsthenerd.hexgloop.wheel.screen.AbstractContextWheelScreen;
 
 import at.petrak.hexcasting.api.item.IotaHolderItem;
 import at.petrak.hexcasting.api.casting.iota.Iota;
@@ -18,8 +18,8 @@ import at.petrak.hexcasting.api.utils.NBTHelper;
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
 import at.petrak.hexcasting.common.lib.HexItems;
 import at.petrak.hexcasting.xplat.IClientXplatAbstractions;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.item.TooltipContext;
@@ -42,7 +42,7 @@ public class ItemMultiFocus extends Item implements KeyboundItem, IotaHolderItem
     ItemStack multifocus = null;
 
     @Override
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public KeyBinding getKeyBinding(){
         return HexGloopKeybinds.IOTA_WHEEL_KEYBIND;
     }
@@ -51,7 +51,7 @@ public class ItemMultiFocus extends Item implements KeyboundItem, IotaHolderItem
         super(settings);
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     @Override
     public AbstractContextWheelScreen getScreen(){
         Pair<ItemStack, Boolean> handItemResult = getHandItem();
@@ -67,7 +67,7 @@ public class ItemMultiFocus extends Item implements KeyboundItem, IotaHolderItem
         return IotaWheelScreen.CURRENT;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public Pair<ItemStack, Boolean> getHandItem(){
         ItemStack mainStack = MinecraftClient.getInstance().player.getMainHandStack();
         if(mainStack.getItem() instanceof ItemMultiFocus){

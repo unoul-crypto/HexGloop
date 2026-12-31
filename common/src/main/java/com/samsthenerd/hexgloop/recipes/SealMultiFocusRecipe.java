@@ -7,7 +7,9 @@ import com.samsthenerd.hexgloop.items.ItemMultiFocus;
 import at.petrak.hexcasting.common.items.storage.ItemFocus;
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
 import at.petrak.hexcasting.common.lib.HexItems;
-import net.minecraft.inventory.CraftingInventory;
+import net.minecraft.inventory.RecipeInputInventory;
+import net.minecraft.recipe.book.CraftingRecipeCategory;
+import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -22,12 +24,12 @@ public class SealMultiFocusRecipe extends SpecialCraftingRecipe{
     public static final SpecialRecipeSerializer<SealMultiFocusRecipe> SERIALIZER =
         new SpecialRecipeSerializer<SealMultiFocusRecipe>(SealMultiFocusRecipe::new);
 
-    public SealMultiFocusRecipe(Identifier id) {
-        super(id);
+    public SealMultiFocusRecipe(Identifier id, CraftingRecipeCategory category) {
+        super(id, category);
     }
 
     @Override
-    public boolean matches(CraftingInventory craftingInventory, World world) {
+    public boolean matches(RecipeInputInventory craftingInventory, World world) {
         if(craftingInventory.count(Items.HONEYCOMB) == 0){
             return false;
         }
@@ -72,7 +74,7 @@ public class SealMultiFocusRecipe extends SpecialCraftingRecipe{
 
 
     @Override
-    public ItemStack craft(CraftingInventory craftingInventory) {
+    public ItemStack craft(RecipeInputInventory craftingInventory, DynamicRegistryManager registries) {
         for(int s = 0; s < craftingInventory.size(); s++){
             ItemStack stack = craftingInventory.getStack(s);
             if(stack.getItem() instanceof ItemMultiFocus || stack.getItem() instanceof ItemSpellbook){
@@ -88,7 +90,7 @@ public class SealMultiFocusRecipe extends SpecialCraftingRecipe{
         return ItemStack.EMPTY;
     }
 
-    public DefaultedList<ItemStack> getRemainder(CraftingInventory inventory) {
+    public DefaultedList<ItemStack> getRemainder(RecipeInputInventory inventory) {
         DefaultedList<ItemStack> defaultedList = DefaultedList.ofSize(inventory.size(), ItemStack.EMPTY);
         for (int i = 0; i < defaultedList.size(); ++i) {
             Item item = inventory.getStack(i).getItem();

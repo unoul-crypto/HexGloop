@@ -4,7 +4,9 @@ import com.samsthenerd.hexgloop.items.HexGloopItems;
 import com.samsthenerd.hexgloop.items.ItemGloopDye;
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
-import net.minecraft.inventory.CraftingInventory;
+import net.minecraft.inventory.RecipeInputInventory;
+import net.minecraft.recipe.book.CraftingRecipeCategory;
+import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.item.DyeableItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -20,12 +22,12 @@ public class GloopDyeRecipe extends SpecialCraftingRecipe{
     public static final SpecialRecipeSerializer<GloopDyeRecipe> SERIALIZER =
         new SpecialRecipeSerializer<GloopDyeRecipe>(GloopDyeRecipe::new);
 
-    public GloopDyeRecipe(Identifier identifier) {
-        super(identifier);
+    public GloopDyeRecipe(Identifier identifier, CraftingRecipeCategory category) {
+        super(identifier, category);
     }
 
     @Override
-    public boolean matches(CraftingInventory craftingInventory, World world) {
+    public boolean matches(RecipeInputInventory craftingInventory, World world) {
         ItemStack itemStack = ItemStack.EMPTY;
         ItemStack gloopDyeStack = ItemStack.EMPTY;
         for (int i = 0; i < craftingInventory.size(); ++i) {
@@ -55,7 +57,7 @@ public class GloopDyeRecipe extends SpecialCraftingRecipe{
     }
 
     @Override
-    public ItemStack craft(CraftingInventory craftingInventory) {
+    public ItemStack craft(RecipeInputInventory craftingInventory, DynamicRegistryManager registries) {
         ItemStack itemStack = ItemStack.EMPTY;
         ItemStack gloopDyeStack = ItemStack.EMPTY;
         for (int i = 0; i < craftingInventory.size(); ++i) {
@@ -97,7 +99,7 @@ public class GloopDyeRecipe extends SpecialCraftingRecipe{
     }
 
     @Override
-    public DefaultedList<ItemStack> getRemainder(CraftingInventory inventory) {
+    public DefaultedList<ItemStack> getRemainder(RecipeInputInventory inventory) {
         DefaultedList<ItemStack> defaultedList = DefaultedList.ofSize(inventory.size(), ItemStack.EMPTY);
         for (int i = 0; i < defaultedList.size(); ++i) {
             Item item = inventory.getStack(i).getItem();

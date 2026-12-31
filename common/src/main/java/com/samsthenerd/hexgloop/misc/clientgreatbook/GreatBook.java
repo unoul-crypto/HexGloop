@@ -16,8 +16,8 @@ import com.samsthenerd.hexgloop.utils.patternmatching.PatternMatching;
 import at.petrak.hexcasting.api.PatternRegistry;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import dev.architectury.event.events.client.ClientLifecycleEvent;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ServerInfo;
 import net.minecraft.nbt.NbtCompound;
@@ -139,7 +139,7 @@ public class GreatBook {
         }
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static void registerLoadEvent(){
         ClientLifecycleEvent.CLIENT_LEVEL_LOAD.register(world -> {
             INSTANCE = load();

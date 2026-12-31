@@ -1,127 +1,70 @@
 plugins {
-    id "architectury-plugin" version "3.4-SNAPSHOT"
-    id "dev.architectury.loom" version "1.6.+" apply false
-    id "org.jetbrains.kotlin.jvm" version "1.7.10" apply false
+    id 'java'
+    id 'dev.architectury.loom' version '1.7.421'
 }
 
-architectury {
-    minecraft = rootProject.minecraft_version
+group = 'com.samsthenerd.hexgloop'
+version = mod_version
+base.archivesName = 'hexgloop-forge'
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
 }
 
-subprojects {
-    apply plugin: "org.jetbrains.kotlin.jvm"
-    apply plugin: "dev.architectury.loom"
-
-    loom {
-        silentMojangMappingsLicense()
-    }
-
-    dependencies {
-        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
-        // The following line declares the mojmap mappings, you may use other mappings as well
-        // mappings loom.officialMojangMappings()
-        // The following line declares the yarn mappings you may select this one as well.
-        mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-
-
-        // Required for mixin annotation processor
-        annotationProcessor "org.ow2.asm:asm:${project.asm_version}"
-        annotationProcessor "org.ow2.asm:asm-analysis:${project.asm_version}"
-        annotationProcessor "org.ow2.asm:asm-commons:${project.asm_version}"
-        annotationProcessor "org.ow2.asm:asm-tree:${project.asm_version}"
-        annotationProcessor "org.ow2.asm:asm-util:${project.asm_version}"
-    }
+sourceSets.main {
+    java.srcDirs = ['common/src/main/java', 'forge/src/main/java']
+    resources.srcDirs = ['common/src/main/resources', 'forge/src/main/resources']
+    resources.exclude 'architectury.common.json'
 }
 
-allprojects {
-    apply plugin: "java"
-    apply plugin: "architectury-plugin"
-    apply plugin: "maven-publish"
-
-    archivesBaseName = rootProject.archives_base_name
-    version = rootProject.mod_version
-    group = rootProject.maven_group
-
-    repositories {
-        // Add repositories to retrieve artifacts from in here.
-        // You should only use this when depending on other mods because
-        // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-        // See https://docs.gradle.org/current/userguide/declaring_repositories.html
-        // for more information about repositories.
-        maven { url 'https://jitpack.io' }
-        maven {
-            url "https://squiddev.cc/maven/"
-        }
-        maven { url "https://maven.terraformersmc.com/" }
-        maven { url "https://maven.terraformersmc.com/releases" }
-        maven { url "https://maven.shedaniel.me/" }
-        // Hex Casting Dependencies
-        maven { url "https://maven.blamejared.com/"}
-        maven {
-            name "MoreIotas (Temp until official release on modrinth)"
-            url "https://jordanplayz158.xyz/api/v4/projects/87/packages/maven"
-        }
-        maven {
-            name "serialization-hooks (dependent of MoreIotas)"
-            url "https://jordanplayz158.xyz/api/v4/projects/88/packages/maven"
-        }
-        maven {
-            name "entity reach"
-            url "https://maven.jamieswhiteshirt.com/libs-release/"
-        }
-        maven { url "https://mvn.devos.one/snapshots/" }
-        maven {
-            name = 'Ladysnake Mods'
-            url = 'https://maven.ladysnake.org/releases'
-        }
-        maven {
-            name = 'Kotlin for Forge'
-            url = 'https://thedarkcolour.github.io/KotlinForForge/'
-        }
-        maven {
-            url = "https://maven.theillusivec4.top/"
-        }
-        maven {
-            name = 'GeckoLib'
-            url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' 
-        }
-        exclusiveContent {
-            forRepository {
-                maven {
-                    name = "Modrinth"
-                    url = "https://api.modrinth.com/maven"
-                }
-            }
-            filter {
-                includeGroup "maven.modrinth"
-            }
-        }
+loom {
+    forge {
+        mixinConfig 'hexgloop-common.mixins.json'
+        mixinConfig 'hexgloop-forge.mixins.json'
     }
+    mixin.defaultRefmapName = 'hexgloop.refmap.json'
+}
 
-    tasks.withType(JavaCompile) {
-        options.encoding = "UTF-8"
-        options.release = 17
-    }
-
-    java {
-        withSourcesJar()
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
     }
 }
 
-ext.trimChangelog = { changelogString -> 
-    String changelogSec = ""
-    def lines = changelogString.split("\n")
-    Boolean going = false;
-    for (String line : lines){
-        if (line.startsWith("##") && !line.startsWith("###")){
-            if(going)
-                break
-            going = true;
-        }
-        if(going){
-            changelogSec += (line + "\n")
-        }
-    }
-    // println(changelogSec)
-    return changelogSec
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    forge "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // Exact Forge releases. Modrinth's version IDs distinguish loader builds.
+    modImplementation 'maven.modrinth:architectury-api:1MKTLiiG'
+    modImplementation 'maven.modrinth:hex-casting:e41256fb'
+    modImplementation 'maven.modrinth:hexal:PmrRTYFS'
+    modImplementation 'maven.modrinth:moreiotas:CEgmhGUx'
+    modImplementation 'maven.modrinth:patchouli:8Qyw08ld'
+    modImplementation 'maven.modrinth:curios:IPQlZkz1'
+    modImplementation 'maven.modrinth:paucal:HyBiJPtT'
+    modImplementation 'maven.modrinth:inline:H1jsvy53'
+    modImplementation 'maven.modrinth:cloth-config:t8TXrZvZ'
+    modImplementation 'maven.modrinth:kotlin-for-forge:hmeyC41q'
+
+    compileOnly 'org.jetbrains:annotations:24.0.1'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    implementation(annotationProcessor('io.github.llamalad7:mixinextras-common:0.4.1'))
+    include(implementation('io.github.llamalad7:mixinextras-forge:0.4.1'))
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '1500']
+}
+
+processResources {
+    inputs.property 'mod_version', mod_version
+    filesMatching('META-INF/mods.toml') { expand mod_version: project.version }
+}
+jar {
+    from('LICENSE.txt', 'COPYING', 'NOTICE.md')
 }

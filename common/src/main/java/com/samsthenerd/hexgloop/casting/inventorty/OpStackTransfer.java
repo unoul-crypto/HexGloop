@@ -8,15 +8,12 @@ import com.samsthenerd.hexgloop.casting.inventorty.InventortyUtils.AutoGrabbable
 import com.samsthenerd.hexgloop.casting.inventorty.InventortyUtils.GrabbableStack;
 
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
 import at.petrak.hexcasting.api.casting.iota.EntityIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.NullIota;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
 
 public class OpStackTransfer implements ConstMediaAction{
@@ -28,22 +25,8 @@ public class OpStackTransfer implements ConstMediaAction{
     public int getArgc(){ return 3;}
 
     @Override
-    public int getMediaCost(){
+    public long getMediaCost(){
         return 0;
-    }
-
-    @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
     }
 
     @Override
@@ -70,7 +53,7 @@ public class OpStackTransfer implements ConstMediaAction{
             GrabbableStack toGrabbable = InventortyUtils.getStackFromGrabbable(args.get(1), context, 1, getArgc());
             // HexGloop.logPrint("In OpStackTransfer:\n\ttoGrabbable: " + toGrabbable.getStack() + "\n\tfromGrabbable: " + fromGrabbable.getStack() +
             //     "\n\tcanTake: " + fromGrabbable.canTake(context.getCaster()) +
-            //     "\n\tcanInsert: " + toGrabbable.canInsert(fromGrabbable.getStack())); 
+            //     "\n\tcanInsert: " + toGrabbable.canInsert(fromGrabbable.getStack()));
             // let it find the slot it can go into
             if(toGrabbable == null){
                 return List.of(new DoubleIota(amtLeft));
@@ -81,10 +64,10 @@ public class OpStackTransfer implements ConstMediaAction{
                     return List.of(new DoubleIota(amtLeft));
                 }
             }
-            transferCount = Math.min(transferCount, 
-                toGrabbable.getMaxCount() - (toGrabbable.getStack().isEmpty() ? 0 : toGrabbable.getStack().getCount()) 
+            transferCount = Math.min(transferCount,
+                toGrabbable.getMaxCount() - (toGrabbable.getStack().isEmpty() ? 0 : toGrabbable.getStack().getCount())
             );
-            
+
             if(ItemStack.canCombine(fromGrabbable.getStack(), toGrabbable.getStack()) || toGrabbable.getStack().isEmpty()){
                 ItemStack takenStack = fromGrabbable.takeStack(transferCount, context.getCaster());
                 // HexGloop.logPrint("transferCount: " + transferCount + "; takenStack: " + takenStack + "; fromGrabbable: " + fromGrabbable.getStack());
@@ -95,9 +78,5 @@ public class OpStackTransfer implements ConstMediaAction{
         return maybeNewEnt == null ? List.of(new DoubleIota(amtLeft)) : List.of(new DoubleIota(amtLeft), new EntityIota(maybeNewEnt));
     }
 
-    @Override
-    public OperationResult operate(SpellContinuation continuation, List<Iota> stack, Iota ravenmind, CastingEnvironment castingContext){
-        return ConstMediaAction.DefaultImpls.operate(this, continuation, stack, ravenmind, castingContext);
-    }
-    
+
 }

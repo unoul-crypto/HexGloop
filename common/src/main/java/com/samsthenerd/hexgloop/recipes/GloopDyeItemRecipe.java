@@ -7,7 +7,9 @@
 // import com.samsthenerd.hexgloop.items.HexGloopItems;
 
 // import at.petrak.hexcasting.common.lib.HexItems;
-// import net.minecraft.inventory.CraftingInventory;
+// import net.minecraft.inventory.RecipeInputInventory;
+import net.minecraft.recipe.book.CraftingRecipeCategory;
+import net.minecraft.registry.DynamicRegistryManager;
 // import net.minecraft.item.Item;
 // import net.minecraft.item.ItemStack;
 // import net.minecraft.recipe.SpecialCraftingRecipe;
@@ -23,8 +25,8 @@
 
 //     public static final TagKey<Item> DYE_TAG = TagKey.of(Registry.ITEM_KEY, new Identifier("c", "dyes"));
     
-//     public GloopDyeItemRecipe(Identifier identifier) {
-//         super(identifier);
+//     public GloopDyeItemRecipe(Identifier identifier, CraftingRecipeCategory category) {
+//         super(identifier, category);
 //     }
 
 //     private int coordToIndex(int startX, int startY, int x, int y){
@@ -35,7 +37,7 @@
 //     private List<Integer> DYE_INDECES = Arrays.asList(1, 3, 5, 7);
 
 //     @Override
-//     public boolean matches(CraftingInventory craftingInventory, World world) {
+//     public boolean matches(RecipeInputInventory craftingInventory, World world) {
 //         int startX = -1;
 //         int startY = -1;
 //         List<Integer> filledGloopSlots = new ArrayList<Integer>();

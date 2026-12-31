@@ -4,8 +4,8 @@ import com.samsthenerd.hexgloop.items.ItemFidget;
 import com.samsthenerd.hexgloop.items.ItemFidget.FidgetSettings;
 import com.samsthenerd.hexgloop.keybinds.HexGloopKeybinds;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelProvider;
-import com.samsthenerd.wnboi.screen.AbstractContextWheelScreen;
-import com.samsthenerd.wnboi.screen.SpokeRenderer;
+import com.samsthenerd.hexgloop.wheel.screen.AbstractContextWheelScreen;
+import com.samsthenerd.hexgloop.wheel.screen.SpokeRenderer;
 
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;

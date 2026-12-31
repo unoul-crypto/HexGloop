@@ -1,0 +1,38 @@
+# Forge 1.20.1 port
+
+Work in progress. Do not install on a live server.
+
+## Target and provenance
+
+* Original baseline SamsTheNerd/HexGloop c2b5819, including features added after the 0.2.0 release.
+* Starting point JordanPlayz158/HexGloop 3aff083. The upstream commits are in its history.
+* Java 17, Forge 47.4.10, Hex Casting 0.11.4, Hexal 0.3.1, MoreIotas 0.1.2.
+* The server used for compatibility testing must be an isolated copy with a fresh world.
+* See NOTICE.md for attribution and licensing.
+
+## 2026-12-31 — first migration pass
+
+The root Gradle project targets the common and Forge source sets. Gradle 8.8 and
+Architectury Loom use Yarn 1.20.1 build 10. Run ./gradlew build using Java 17.
+Fabric is outside the port target. The original 1.19.2 WNBOI library has no
+1.20.1 release, so its wheel code is being adapted within the mod.
+
+Migrated spell results, media cost types, stack and ravenmind operations,
+recipe signatures and item type integration. Actions use a Forge deferred
+register under hexgloop. A source comparison against c2b5819 verified the IDs,
+angle signatures and starting directions of all 67 patterns.
+
+Partial javac diagnostics against locally Yarn-remapped Forge and installed mod
+JARs (annotation processing off) fell from 642 errors to 205 before the registry
+change. This is diagnostic only. The Gradle build, refmaps and runtime behavior
+remain unverified. Local scratch scripts and logs are under .gradle/port.
+
+## Remaining checks
+
+1. Finish compilation, validate the Gradle remapped JAR and source archive.
+2. Review each mixin against the new targets, including Inline text, circles,
+   mirrors, mishaps, spellcasting, recipes, book interaction and Curios.
+3. Validate data, recipes, tags, assets, translations and Patchouli pages.
+4. Start isolated Forge client, Forge dedicated server and Mohist. Test server
+   connections and check the feature set against the original mod.
+5. Record reproducible test results and provide a JAR with matching sources.

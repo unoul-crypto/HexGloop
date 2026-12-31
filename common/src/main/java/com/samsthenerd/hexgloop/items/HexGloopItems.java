@@ -9,7 +9,7 @@ import com.samsthenerd.hexgloop.misc.GloopBanners;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker.Label;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelTypes.PatternLabel;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelTypes.PatternLabel.PatternOptions;
-import com.samsthenerd.wnboi.utils.RenderUtils;
+import com.samsthenerd.hexgloop.wheel.utils.RenderUtils;
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.casting.math.HexDir;

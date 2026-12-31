@@ -14,8 +14,8 @@ import org.jetbrains.annotations.NotNull;
 import com.samsthenerd.hexgloop.misc.clientgreatbook.GreatBook;
 
 import at.petrak.hexcasting.api.casting.math.HexPattern;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
@@ -26,7 +26,7 @@ import vazkii.patchouli.common.book.Book;
 import vazkii.patchouli.common.item.ItemModBook;
 
 public class GetPatchouliPatterns {
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     @Nullable
     public static Book getHexBookInHand(){
         ItemStack stack = MinecraftClient.getInstance().player.getMainHandStack();
@@ -38,7 +38,7 @@ public class GetPatchouliPatterns {
         }
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     @NotNull
     public static Pair<HexPattern, HexPattern> getPatternsFromEntry(BookEntry entry, int spread){
         List<BookPage> pages = entry.getPages();
@@ -54,7 +54,7 @@ public class GetPatchouliPatterns {
         return patterns;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     @Nullable
     public static HexPattern getPatternFromPage(@Nullable BookPage page){
         if(page == null || page.sourceObject == null) return null;

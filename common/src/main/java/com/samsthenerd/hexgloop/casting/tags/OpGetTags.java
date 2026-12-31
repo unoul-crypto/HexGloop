@@ -5,14 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.ListIota;
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota;
-import net.minecraft.text.Text;
-import ram.talia.moreiotas.api.spell.iota.StringIota;
-
+import ram.talia.moreiotas.api.casting.iota.StringIota;
 
 // requires moreiotas and is better with hexal
 public class OpGetTags implements ConstMediaAction{
@@ -25,22 +21,8 @@ public class OpGetTags implements ConstMediaAction{
     public int getArgc(){ return 1;}
 
     @Override
-    public int getMediaCost(){
+    public long getMediaCost(){
         return 0;
-    }
-
-    @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
     }
 
     @Override
@@ -50,17 +32,12 @@ public class OpGetTags implements ConstMediaAction{
         for(String tag : TagUtils.getTagChecker(inputIota, context).getTags()){
             StringIota tagIota = null;
             try{
-                tagIota = new StringIota(tag);
+                tagIota = StringIota.make(tag);
                 tagList.add(tagIota);
             } catch(MishapInvalidIota e){}
         }
         return List.of(new ListIota(tagList));
     }
 
-    @Override
-    public OperationResult operate(SpellContinuation continuation, List<Iota> stack, Iota ravenmind, CastingEnvironment castingContext){
-        return ConstMediaAction.DefaultImpls.operate(this, continuation, stack, ravenmind, castingContext);
-    }
-    
-}
 
+}

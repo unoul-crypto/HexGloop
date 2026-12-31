@@ -13,7 +13,6 @@ import com.samsthenerd.hexgloop.blocks.HexGloopBlocks;
 import com.samsthenerd.hexgloop.blocks.iotic.HexGloopIoticProviders;
 import com.samsthenerd.hexgloop.casting.ContextModificationHandlers;
 import com.samsthenerd.hexgloop.casting.HexGloopDiscoverers;
-import com.samsthenerd.hexgloop.casting.HexGloopRegisterPatterns;
 import com.samsthenerd.hexgloop.items.HexGloopItems;
 import com.samsthenerd.hexgloop.misc.GloopBanners;
 import com.samsthenerd.hexgloop.misc.HexGloopGameEvents;
@@ -52,7 +51,6 @@ public class HexGloop {
         HexGloopBEs.register();
         HexGloopRecipes.register();
         HexGloopNetwork.register();
-        HexGloopRegisterPatterns.registerPatterns();
         HexGloopGameEvents.register();
         StringsToDirMap.init();
         LabelTypes.registerIotaLabelFunctions();

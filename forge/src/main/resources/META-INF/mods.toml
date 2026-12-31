@@ -1,14 +1,14 @@
 modLoader = "javafml"
-loaderVersion = "[43,)"
+loaderVersion = "[47,)"
 license = "LGPL-3.0-only"
-issueTrackerURL = "https://github.com/SamsTheNerd/HexGloop/issues"
+issueTrackerURL = "https://github.com/unoul-crypto/HexGloop/issues"
 showAsResourcePack = false
 
 [[mods]]
 modId = "hexgloop"
 version = "${mod_version}"
-displayName = "Hex Gloop"
-displayURL = "https://github.com/SamsTheNerd/HexGloop"
+displayName = "Hex Gloop (Unofficial Forge Port)"
+displayURL = "https://github.com/unoul-crypto/HexGloop"
 logoFile = "GloopIcon.png"
 authors = "samsthenerd"
 description = "A very gloopy hex addon"
@@ -16,34 +16,27 @@ description = "A very gloopy hex addon"
 [[dependencies.hexgloop]]
     modId="forge"
     mandatory=true
-    versionRange="[43,)"
+    versionRange="[47,)"
     ordering="NONE"
     side="BOTH"
 
   [[dependencies.hexgloop]]
     modId="minecraft"
     mandatory=true
-    versionRange="[1.19.2]"
+    versionRange="[1.20.1]"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.hexgloop]]
     modId="architectury"
     mandatory=true
-    versionRange="[6.5.82,)"
+    versionRange="[9.2.14,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.hexgloop]]
     modId="hexcasting"
     mandatory=true
-    versionRange="[0.10.3,)"
-    ordering="NONE"
-    side="BOTH"
-
-[[dependencies.hexgloop]]
-    modId="wnboi"
-    mandatory=true
-    versionRange="[0.0.3,)"
+    versionRange="[0.11.4,)"
     ordering="NONE"
     side="BOTH"

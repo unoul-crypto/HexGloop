@@ -14,6 +14,7 @@ import at.petrak.hexcasting.api.misc.MediaConstants;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.inventory.Inventory;
+import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.recipe.Ingredient;
@@ -52,8 +53,7 @@ public class DataGloopingRecipe implements Recipe<Inventory>, GloopingRecipe{
         String ingredientString = "";
         for(Pair<Ingredient, Integer> ingredient : ingredients){
             ingredientString += "\n\t\t -x" + ingredient.getRight();
-            for(Ingredient.Entry entry : ingredient.getLeft().entries){
-                for(ItemStack stack : entry.getStacks())
+            for(ItemStack stack : ingredient.getLeft().getMatchingStacks()){
                     ingredientString += "\n\t\t\t" + stack;
             }
         }
@@ -123,6 +123,10 @@ public class DataGloopingRecipe implements Recipe<Inventory>, GloopingRecipe{
         return result.copy();
     }
 
+    public ItemStack getOutput(DynamicRegistryManager registries) {
+        return getOutput();
+    }
+
     public ItemStack getOutput(){
         return result.copy();
     }
@@ -151,7 +155,7 @@ public class DataGloopingRecipe implements Recipe<Inventory>, GloopingRecipe{
     }
 
     @Override
-    public ItemStack craft(Inventory pContainer) {
+    public ItemStack craft(Inventory pContainer, DynamicRegistryManager registries) {
         return ItemStack.EMPTY;
     }
 
@@ -189,7 +193,7 @@ public class DataGloopingRecipe implements Recipe<Inventory>, GloopingRecipe{
             if(ingredients.isEmpty())
                 throw new IllegalStateException("No ingredients for recipe " + recipeID);
             ItemStack result = new ItemStack(JsonHelper.getItem(json, "result"));
-            int mediaCost = JsonHelper.getInt(json, "mediaCost", MediaConstants.CRYSTAL_UNIT);
+            int mediaCost = JsonHelper.getInt(json, "mediaCost", Math.toIntExact(MediaConstants.CRYSTAL_UNIT));
             int priority = JsonHelper.getInt(json, "priority", 0);
             return new DataGloopingRecipe(recipeID, ingredients, result, mediaCost, priority);
         }

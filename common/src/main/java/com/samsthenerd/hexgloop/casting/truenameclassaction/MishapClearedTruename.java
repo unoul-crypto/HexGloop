@@ -41,7 +41,7 @@ public class MishapClearedTruename extends Mishap {
 
     @NotNull
     public Text errorMessage(@NotNull CastingEnvironment ctx, @NotNull Mishap.Context errorCtx) {
-        return this.makeError(this.actionName(errorCtx.getAction()), refdPlayer);
+        return this.makeError(this.actionName(errorCtx.getName()), refdPlayer);
     }
 
 }

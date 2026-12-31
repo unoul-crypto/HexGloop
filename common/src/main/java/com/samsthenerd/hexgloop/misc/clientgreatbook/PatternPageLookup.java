@@ -14,8 +14,8 @@ import com.samsthenerd.hexgloop.utils.patternmatching.PatternMatching;
 
 import at.petrak.hexcasting.api.HexAPI;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.resource.language.I18n;
 import net.minecraft.text.LiteralTextContent;
 import net.minecraft.text.MutableText;
@@ -32,7 +32,7 @@ import vazkii.patchouli.client.book.text.Span;
 import vazkii.patchouli.common.book.Book;
 import vazkii.patchouli.common.book.BookRegistry;
 
-@Environment(EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class PatternPageLookup {
     // cache them up here
     private static final Map<Identifier, BookPage> foundPages = new HashMap<>();

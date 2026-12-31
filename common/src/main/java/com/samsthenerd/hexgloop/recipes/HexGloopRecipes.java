@@ -9,11 +9,11 @@ import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.RecipeType;
 import net.minecraft.recipe.SpecialRecipeSerializer;
 import net.minecraft.util.Identifier;
-import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKeys;
 
 public class HexGloopRecipes {
-    public static Registrar<RecipeSerializer<?> > recipeSerializers = HexGloop.REGISTRIES.get().get(Registry.RECIPE_SERIALIZER_KEY);
-    public static Registrar<RecipeType<?> > recipeTypes = HexGloop.REGISTRIES.get().get(Registry.RECIPE_TYPE_KEY);
+    public static Registrar<RecipeSerializer<?> > recipeSerializers = HexGloop.REGISTRIES.get().get(RegistryKeys.RECIPE_SERIALIZER);
+    public static Registrar<RecipeType<?> > recipeTypes = HexGloop.REGISTRIES.get().get(RegistryKeys.RECIPE_TYPE);
     
     public static RegistrySupplier<SpecialRecipeSerializer<SealMultiFocusRecipe>> SEAL_MULTI_FOCUS_RECIPE = 
         register("crafting_seal_multi_focus", SealMultiFocusRecipe.SERIALIZER);

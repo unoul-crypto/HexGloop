@@ -11,8 +11,9 @@ import com.samsthenerd.hexgloop.items.ItemSlateCanvas;
 
 import at.petrak.hexcasting.api.casting.castables.Action;
 import at.petrak.hexcasting.api.casting.eval.OperationResult;
+import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
+import com.samsthenerd.hexgloop.casting.GloopAction;
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
-import at.petrak.hexcasting.api.casting.eval.sideeffects.OperatorSideEffect;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.NullIota;
 import kotlin.collections.CollectionsKt;
@@ -21,7 +22,6 @@ import net.minecraft.block.MapColor.Brightness;
 import net.minecraft.item.FilledMapItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.map.MapState;
-import net.minecraft.text.Text;
 import net.minecraft.util.Pair;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.Vec3i;
@@ -32,21 +32,8 @@ public class OpPutColor implements Action{
     }
 
     @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
-    }
-
-    @Override
-    public OperationResult operate(SpellContinuation continuation, List<Iota> stack, Iota ravenmind, CastingEnvironment context){
+    public OperationResult operate(CastingEnvironment context, CastingImage image, SpellContinuation continuation) {
+        List<Iota> stack = new ArrayList<>(image.getStack());
         // potentially get an entity first -- deal with that later
         ItemStack mapStack = context.getHeldItemToOperateOn(itemstack -> itemstack.isOf(HexGloopItems.SLATE_CANVAS_ITEM.get())).component1();
 
@@ -61,11 +48,12 @@ public class OpPutColor implements Action{
             HexGloop.logPrint("mishap: " + mishap);
         }
 
+        if (stack.size() < 3) throw new at.petrak.hexcasting.api.casting.mishaps.MishapNotEnoughArgs(3, stack.size());
         List<Iota> args = CollectionsKt.takeLast(stack, 3);
-        
+
         Integer x = null;
         if(!(args.get(0) instanceof NullIota)){
-            x = OperatorUtils.getIntBetween(args, 0, 0, 127, 3);   
+            x = OperatorUtils.getIntBetween(args, 0, 0, 127, 3);
         }
         Integer y = null;
         if(!(args.get(1) instanceof NullIota)){
@@ -74,9 +62,9 @@ public class OpPutColor implements Action{
         byte closestColor = MapColor.CLEAR.getRenderColorByte(Brightness.NORMAL);
         if(!(args.get(2) instanceof NullIota)){
             Vec3d colorVec = OperatorUtils.getVec3(args, 2, 3);
-            closestColor = SlateCanvasUtils.getClosestMapColor(new Vec3i(colorVec.x, colorVec.y, colorVec.z), context.getCaster());
+            closestColor = SlateCanvasUtils.getClosestMapColor(net.minecraft.util.math.BlockPos.ofFloored(colorVec), context.getCaster());
         }
-        
+
         for(int i = 0; i < 3; i++){
             stack.remove(stack.size()-1);
         }
@@ -122,7 +110,7 @@ public class OpPutColor implements Action{
                 }
             }
         }
-        return new OperationResult(continuation, stack, ravenmind, new ArrayList<OperatorSideEffect>());
+        return GloopAction.withStack(image, stack, continuation);
     }
-    
+
 }

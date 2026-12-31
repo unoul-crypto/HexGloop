@@ -10,8 +10,6 @@ import com.samsthenerd.hexgloop.compat.moreIotas.MoreIotasMaybeIotas;
 import com.samsthenerd.hexgloop.items.HexGloopItems;
 
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.BooleanIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.NullIota;
@@ -40,7 +38,7 @@ public class OpGetCoinBinder implements ConstMediaAction {
     }
 
     @Override
-    public int getArgc(){ 
+    public int getArgc(){
         int argSum = 0;
         if(isCooler) argSum += 1; // get the entity
         if(checkEquals) argSum += 1; // get the thing to compare to
@@ -48,22 +46,8 @@ public class OpGetCoinBinder implements ConstMediaAction {
     }
 
     @Override
-    public int getMediaCost(){
+    public long getMediaCost(){
         return 0;
-    }
-
-    @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
     }
 
     @Override
@@ -71,12 +55,12 @@ public class OpGetCoinBinder implements ConstMediaAction {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getCastingEntity();
         ItemStack maybeCoinStack;
         if(!isCooler){
-            kotlin.Pair<ItemStack, Hand> result = context.getHeldItemToOperateOn(stack -> {
+            var result = context.getHeldItemToOperateOn(stack -> {
                 return stack.getItem() == HexGloopItems.CASTERS_COIN.get();
             });
-            maybeCoinStack = result.getFirst();
+            maybeCoinStack = result.stack();
             if(maybeCoinStack.getItem() != HexGloopItems.CASTERS_COIN.get()){
-                MishapThrowerWrapper.throwMishap(new MishapBadOffhandItem(maybeCoinStack, result.getSecond(), Text.translatable("hexcasting.mishap.bad_offhand_item.caster_bound")));
+                MishapThrowerWrapper.throwMishap(new MishapBadOffhandItem(maybeCoinStack, Text.translatable("hexcasting.mishap.bad_offhand_item.caster_bound")));
             }
         } else {
             ItemEntity ent = OperatorUtils.getItemEntity(args, checkEquals ? 1 : 0, getArgc());
@@ -99,8 +83,4 @@ public class OpGetCoinBinder implements ConstMediaAction {
         }
     }
 
-    @Override
-    public OperationResult operate(SpellContinuation continuation, List<Iota> stack, Iota ravenmind, CastingEnvironment castingContext){
-        return ConstMediaAction.DefaultImpls.operate(this, continuation, stack, ravenmind, castingContext);
-    }
 }

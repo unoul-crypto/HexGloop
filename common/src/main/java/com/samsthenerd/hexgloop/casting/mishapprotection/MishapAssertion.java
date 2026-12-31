@@ -44,7 +44,7 @@ public class MishapAssertion extends Mishap {
 
     @NotNull
     public Text errorMessage(@NotNull CastingEnvironment ctx, @NotNull Mishap.Context errorCtx) {
-        return this.makeError(this.actionName(errorCtx.getAction()), errorLabel);
+        return this.makeError(this.actionName(errorCtx.getName()), errorLabel);
     }
 
 }

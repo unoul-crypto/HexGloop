@@ -6,12 +6,12 @@ import com.samsthenerd.hexgloop.keybinds.HexGloopKeybinds;
 import com.samsthenerd.hexgloop.misc.SpellbookScreenInterface;
 import com.samsthenerd.hexgloop.misc.wnboi.SpellbookIotaProvider;
 import com.samsthenerd.hexgloop.screens.IotaWheelScreen;
-import com.samsthenerd.wnboi.interfaces.KeyboundItem;
-import com.samsthenerd.wnboi.screen.AbstractContextWheelScreen;
+import com.samsthenerd.hexgloop.wheel.interfaces.KeyboundItem;
+import com.samsthenerd.hexgloop.wheel.screen.AbstractContextWheelScreen;
 
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.option.KeyBinding;
@@ -21,7 +21,7 @@ import net.minecraft.util.Pair;
 @Mixin(ItemSpellbook.class)
 public class SpellbookWNBOI implements KeyboundItem, SpellbookScreenInterface{
     @Override
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public KeyBinding getKeyBinding(){
         return HexGloopKeybinds.IOTA_WHEEL_KEYBIND;
     }
@@ -33,7 +33,7 @@ public class SpellbookWNBOI implements KeyboundItem, SpellbookScreenInterface{
 
     ItemStack spellbook = null;
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     @Override
     public AbstractContextWheelScreen getScreen(){
         Pair<ItemStack, Boolean> spellbookResult = getSpellbook();
@@ -49,7 +49,7 @@ public class SpellbookWNBOI implements KeyboundItem, SpellbookScreenInterface{
         return IotaWheelScreen.CURRENT;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public Pair<ItemStack, Boolean> getSpellbook(){
         ItemStack mainStack = MinecraftClient.getInstance().player.getMainHandStack();
         if(mainStack.getItem() instanceof ItemSpellbook){

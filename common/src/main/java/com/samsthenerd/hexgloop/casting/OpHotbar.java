@@ -1,7 +1,7 @@
 package com.samsthenerd.hexgloop.casting;
 
+import at.petrak.hexcasting.api.casting.OperatorUtils;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,15 +11,12 @@ import com.samsthenerd.hexgloop.items.ItemAbstractPassThrough.PassThroughUseCont
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction;
-import at.petrak.hexcasting.api.casting.eval.OperationResult;
-import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.UpdateSelectedSlotS2CPacket;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 
 public class OpHotbar implements ConstMediaAction{
@@ -36,22 +33,8 @@ public class OpHotbar implements ConstMediaAction{
     public int getArgc(){ return isFlip || isRead ? 0 : 1;}
 
     @Override
-    public int getMediaCost(){
+    public long getMediaCost(){
         return isFlip || !isRead ? MediaConstants.DUST_UNIT / 8 : 0;
-    }
-
-    @Override
-    public boolean isGreat(){ return false;}
-
-    @Override
-    public boolean getCausesBlindDiversion(){ return false;}
-
-    @Override 
-    public boolean getAlwaysProcessGreatSpell(){ return false;}
-
-    @Override
-    public Text getDisplayName(){ 
-        return DefaultImpls.getDisplayName(this);
     }
 
     @Override
@@ -86,11 +69,5 @@ public class OpHotbar implements ConstMediaAction{
         return new ArrayList<>();
     }
 
-    @Override
-    public OperationResult operate(CastingEnvironment env, CastingImage image, SpellContinuation continuation){
-        return ConstMediaAction.DefaultImpls.operate(this, env, image, continuation);
-    }
-    
+
 }
-
-
