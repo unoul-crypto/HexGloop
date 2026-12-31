@@ -23,6 +23,20 @@ dependencies and test commands. Earlier checkpoints below are historical.
   sources JAR. The runtime excludes the fixture. The distributable ZIP
   contains sources, the test fixture, the build scripts and the wrapper.
 
+## Release build verification
+
+Runtime SHA-256 for the tested JAR:
+`fd8fb5ea6071f241cd694fe1d04a580c804c90fa3e025284439c99cbda736fa3`
+
+The Forge 47.4.6 client joined a Forge 47.4.10 dedicated server and Mohist
+3a134d42 (Forge 47.4.6) with byte-identical copies of the release JAR.
+The mod set in README.md included stock Hexal 0.3.1. On both servers the
+player received a Syncetrix, the recipe was revoked and unlocked again,
+and a command placed and removed the block. The servers shut down while
+the client was connected and saved all dimensions. The four final client
+and server logs contained no ERROR-level messages. These local runs used
+offline authentication, isolated worlds and no other server plugins.
+
 ## Suggested manual checks
 
 * Draw a selection of patterns with a staff and the casting ring. Inspect
