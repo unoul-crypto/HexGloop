@@ -15,7 +15,7 @@ import com.samsthenerd.hexgloop.casting.mishapprotection.CatchMishapFrame;
 @Mixin(value = CastingVM.class, remap = false)
 public class MixinRedirectMishaps {
     @WrapOperation(method = "queueExecuteAndWrapIotas", at = @At(value = "INVOKE",
-            target = "Lat/petrak/hexcasting/api/casting/eval/vm/ContinuationFrame;evaluate(Lat/petrak/hexcasting/api/casting/eval/vm/SpellContinuation;Lnet/minecraft/server/world/ServerWorld;Lat/petrak/hexcasting/api/casting/eval/vm/CastingVM;)Lat/petrak/hexcasting/api/casting/eval/CastResult;"))
+            remap = false, target = "Lat/petrak/hexcasting/api/casting/eval/vm/ContinuationFrame;evaluate"))
     private CastResult hexgloop$catchMishaps(ContinuationFrame frame, SpellContinuation next,
             ServerWorld world, CastingVM vm, Operation<CastResult> original) {
         CastResult result = original.call(frame, next, world, vm);

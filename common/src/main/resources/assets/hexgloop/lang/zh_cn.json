@@ -249,16 +249,16 @@
     "hexgloop.page.casting_ring.1": "我注意到我的咒术倾向于使用在我副手中的物品，也许在我双手都空出时这种倾向会有作用？",
 
     "hexgloop.entry.casting_potion": "施法药水",
-    "hexgloop.page.casting_potion.0": "我发现以$(l:items/amethyst#dust)紫水晶粉$(/l)（或任意$(l:items/pigments)染色剂$(/l)）和浓稠的药水为材料可酿造出一种能向咒术中引导媒质的药水。$(br2)可用$(l:hexgloop:patterns/spells/craft_potion)合成药水$(/l)法术合成这种药水。",
+    "hexgloop.page.casting_potion.0": "我发现以$(l:items/amethyst#dust)紫水晶粉$(/l)（或任意$(l:items/pigments)染色剂$(/l)）和浓稠的药水为材料可酿造出一种能向咒术中引导媒质的药水。$(br2)可用$(l:hexcasting:patterns/spells/craft_potion)合成药水$(/l)法术合成这种药水。",
 
     "hexgloop.entry.fidgets": "指记",
-    "hexgloop.page.fidgets.0": "我偶然发现了些极为有意思的装置！$(br2)我称这些装置为“指记”，它们能将我的思维以可被咒术探察的形态引导入咒术。我可和法术书一样与它交互，只是没有存储 iota 的功能。访问这些思维的方式参见$(l:hexgloop:patterns/minds_orchard)意识果园$(/l)部分。",
+    "hexgloop.page.fidgets.0": "我偶然发现了些极为有意思的装置！$(br2)我称这些装置为“指记”，它们能将我的思维以可被咒术探察的形态引导入咒术。我可和法术书一样与它交互，只是没有存储 iota 的功能。访问这些思维的方式参见$(l:hexcasting:patterns/minds_orchard)意识果园$(/l)部分。",
     "hexgloop.page.fidgets.pen": "一种只能在两种状态间切换的简单装置。不过切换时发出的咔哒声还算好听。",
     "hexgloop.page.fidgets.amogus": "起初我觉得这物品很可疑，不过如今我已经把我的担心全部踢出去了。这个奇异的装置会发出最令人开心的啪啪声，且能以六种状态引导我的思维。",
     "hexgloop.page.fidgets.dreidel": "我用黏土造出了这个小玩意！它有四个面，能在四种状态间切换。",
 
     "hexgloop.entry.trinket_focus": "饰品型核心",
-    "hexgloop.page.trinket_focus.0": "我有了一种配饰的强烈欲望。这些饰品和普通的核心功能一致，区别在于我能佩戴它们并能使用$(l:hexgloop:patterns/trinket_focus_patterns)饰品型核心图案$(/l)。$(br2)$(o)[凝浆开发者笔记：Fabric 需安装 Trinkets，Forge 需安装 Curios 才能佩戴这些物品。不过没有安装时也可将其用作核心。]$()",
+    "hexgloop.page.trinket_focus.0": "我有了一种配饰的强烈欲望。这些饰品和普通的核心功能一致，区别在于我能佩戴它们并能使用$(l:hexcasting:patterns/trinket_focus_patterns)饰品型核心图案$(/l)。$(br2)$(o)[凝浆开发者笔记：Fabric 需安装 Trinkets，Forge 需安装 Curios 才能佩戴这些物品。不过没有安装时也可将其用作核心。]$()",
     "hexgloop.page.trinket_focus.pendant": "一种时尚的吊坠，适用于希望保存在心里的 iota。",
     "hexgloop.page.trinket_focus.ring": "由下界最强韧的金属铸成的戒指。专为最重要的 iota 设计。",
 
@@ -269,7 +269,7 @@
     "hexgloop.page.gloop.energizer": "这个机器应当足够强力，能将媒质引导入周围的水中而进一步导入反应物中。可用漏斗一类的装置送入媒质。其启动时应常态每秒消耗 1 个紫水晶粉，而反应一次则需消耗 10 个紫水晶粉。$(br2)只需要再有触发反应的方式就可以了……也许可以请求自然给予灵光一“闪”？",
 
     "hexgloop.entry.multi_focus": "多重核心",
-    "hexgloop.page.multi_focus.0": "我能感受到紫晶凝浆对我意识的拉扯，也许我能拉扯回来？$(br2)由紫晶凝浆制成的多重核心能在单个物品中存有多个 iota，并可通过$(l)$(k:key.hexgloop.open_iota_wheel)$()快速取用，比较像一本小型法术书。更多组织整理的技巧参见有关$(l:hexgloop:patterns/labels)标签$(/l)的笔记。",
+    "hexgloop.page.multi_focus.0": "我能感受到紫晶凝浆对我意识的拉扯，也许我能拉扯回来？$(br2)由紫晶凝浆制成的多重核心能在单个物品中存有多个 iota，并可通过$(l)$(k:key.hexgloop.open_iota_wheel)$()快速取用，比较像一本小型法术书。更多组织整理的技巧参见有关$(l:hexcasting:patterns/labels)标签$(/l)的笔记。",
     "hexgloop.page.multi_focus.1": "$(o)我仿佛能听见它那和猫一样的呼噜声了。$()",
 
     "hexgloop.entry.gloop_dye": "凝浆染料",
@@ -282,12 +282,12 @@
     "hexgloop.page.labels.2": "根据所给 iota 为我副手中可标签物品所选槽位分配标签。",
 
     "hexgloop.entry.minds_orchard": "意识果园",
-    "hexgloop.page.minds_orchard.0": "我发现如果我能在意识中存下一个足够具体的想法，就可用如下图案将其摘入咒术中。类似$(l:hexgloop:items/fidgets)指记$(/l)的事物应该有助于引导思维。$(br2)我意识果园中存储的值必然是包含至少一个数的列表。不过我还没找到在其中存储多个数的方法。",
+    "hexgloop.page.minds_orchard.0": "我发现如果我能在意识中存下一个足够具体的想法，就可用如下图案将其摘入咒术中。类似$(l:hexcasting:items/fidgets)指记$(/l)的事物应该有助于引导思维。$(br2)我意识果园中存储的值必然是包含至少一个数的列表。不过我还没找到在其中存储多个数的方法。",
     "hexgloop.page.minds_orchard.1": "从我的意识果园中摘出一个代表我思维索引的数。",
     "hexgloop.page.minds_orchard.2": "从我的意识果园中摘出包含思维索引的列表。",
 
     "hexgloop.entry.trinket_focus_patterns": "饰品型核心图案",
-    "hexgloop.page.trinket_focus_patterns.0": "这些图案在有助于与$(l:hexgloop:items/trinket_focus)饰品型核心$(/l)交互。通常状况下它们和其他读写图案功能类似。",
+    "hexgloop.page.trinket_focus_patterns.0": "这些图案在有助于与$(l:hexcasting:items/trinket_focus)饰品型核心$(/l)交互。通常状况下它们和其他读写图案功能类似。",
     "hexgloop.page.trinket_focus_patterns.read_pendant": "复制我所佩戴的吊坠中的 iota，并将其压入栈顶。",
     "hexgloop.page.trinket_focus_patterns.write_pendant": "移除栈顶 iota，并将其写入我所佩戴的吊坠。",
     "hexgloop.page.trinket_focus_patterns.check_read_pendant": "如果我所佩戴的吊坠中存有可被读取的 iota，返回 True。否则返回 False。",
@@ -304,7 +304,7 @@
     "hexgloop.page.trinket_focus_patterns.check_write_ring": "如果能将 iota 写入我所佩戴的戒指，返回 True。否则返回 False。",
 
     "hexgloop.entry.craft_potion": "合成施法药水",
-    "hexgloop.page.craft_potion.0": "合成一瓶$(l:hexgloop:items/casting_potion)施法药水$(/l)。消耗大约 1 个紫水晶碎片。",
+    "hexgloop.page.craft_potion.0": "合成一瓶$(l:hexcasting:items/casting_potion)施法药水$(/l)。消耗大约 1 个紫水晶碎片。",
 
 
     "hexgloop.entry.redstone": "红石",
@@ -407,12 +407,12 @@
     "hexgloop.page.gloopifact.8": "检验内部核心是否可读取。",
     "hexgloop.page.gloopifact.9": "检验所给 iota 是否可写入内部核心。",
 
-    "hexgloop.page.hand_mirror.0": "被施以咒术的手镜，它会$(l:hexgloop:patterns/spells/reflection)映射$(/l)出任何写入的物品实体。用支座放置物品应该比较方便。$(br2)与其他只能由咒术触及的影像不同，手镜的影像具有某种物质性，我能像物品就在我手中一样使用它们。",
+    "hexgloop.page.hand_mirror.0": "被施以咒术的手镜，它会$(l:hexcasting:patterns/spells/reflection)映射$(/l)出任何写入的物品实体。用支座放置物品应该比较方便。$(br2)与其他只能由咒术触及的影像不同，手镜的影像具有某种物质性，我能像物品就在我手中一样使用它们。",
     "hexgloop.page.hand_mirror.craft": "",
     
     "hexgloop.page.pedestal.0": "我似乎总是会找不到我丢在地上的物品。$(br2)支座能够装有单个物品组。该物品组会被固定在原位，但我的咒术仍会将其视为地上的物品。它似乎会拾取掉落在其上的物品，对漏斗等设备的响应也贴合我的预想。$(br2)我感觉这些支座中可能蕴含着更多魔法。",
     "hexgloop.page.pedestal.1": "坚实",
-    "hexgloop.page.pedestal.2": "支座中嵌入的小片镜子允许我与其绑定，从而查看其$(l:hexgloop:patterns/spells/reflection)影像$(/l)。",
+    "hexgloop.page.pedestal.2": "支座中嵌入的小片镜子允许我与其绑定，从而查看其$(l:hexcasting:patterns/spells/reflection)影像$(/l)。",
 
     "hexgloop.page.inventorty.0": "我找到了我见过最可爱的猫猫！它似乎喜欢待在我的口袋里和物品玩耍。也许我能教它怎么玩耍更能帮到他人？$(br2)我成功教会它施法了！给予它一个图案列表再轻抚它即可。这种操作和使用收纳袋相似得出奇。它们开始施法时的栈带有一些额外信息，首先是代表我是否拿起物品栏小猫的布尔值，然后是代表它所处或所看物品栏槽位的数。",
     "hexgloop.page.inventorty.1": "有部分图案只能由物品栏小猫绘制，这些图案大多都需要“槽位”（'slot'）参数。“槽位”并不指代某种实际的 iota 类型，而是可被物品栏小猫视作槽位的任意 iota：$(li)代表 GUI 中各槽位索引的非负数。箱子等容器中的槽位则由槽位索引 + 容器索引 * 1000 表示。$(li)施法者周围的物品实体。$(li)-2 代表施法时鼠标所选物品的槽位。$(li)-1000 * (物品栏与容器索引 + 1) 代表对应物品栏或容器中首个可用的目标槽位。",

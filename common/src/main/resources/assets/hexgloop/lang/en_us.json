@@ -280,16 +280,16 @@
     "hexgloop.page.casting_ring.1": "I've noticed that my hexes prefer to use items in my offhand, perhaps this will be useful with both of my hands free?",
 
     "hexgloop.entry.casting_potion": "Casting Potion",
-    "hexgloop.page.casting_potion.0": "I've found that brewing $(l:items/amethyst#dust)amethyst dust$(/l) (or any $(l:items/pigments)pigment$(/l)) into a thick potion will give me a potion that is able to channel media into casting hexes.$(br2)I can craft the potion using the $(l:hexgloop:patterns/spells/craft_potion)Craft Potion$(/l) spell.",
+    "hexgloop.page.casting_potion.0": "I've found that brewing $(l:items/amethyst#dust)amethyst dust$(/l) (or any $(l:items/pigments)pigment$(/l)) into a thick potion will give me a potion that is able to channel media into casting hexes.$(br2)I can craft the potion using the $(l:hexcasting:patterns/spells/craft_potion)Craft Potion$(/l) spell.",
 
     "hexgloop.entry.fidgets": "Fidgets",
-    "hexgloop.page.fidgets.0": "I've happened upon the most joyous of devices !$(br2)These devices, which I've been calling fidgets, help me channel my thoughts into a form detectable in my hexes. I can interact with them in much the same way as I would with a spellbook, minus the iota storage of course. For accessing these thoughts, see the section on $(l:hexgloop:patterns/minds_orchard)Mind's Orchard$(/l)",
+    "hexgloop.page.fidgets.0": "I've happened upon the most joyous of devices !$(br2)These devices, which I've been calling fidgets, help me channel my thoughts into a form detectable in my hexes. I can interact with them in much the same way as I would with a spellbook, minus the iota storage of course. For accessing these thoughts, see the section on $(l:hexcasting:patterns/minds_orchard)Mind's Orchard$(/l)",
     "hexgloop.page.fidgets.pen": "A simple device that only toggles between two states. It has a nice clicky noise though.",
     "hexgloop.page.fidgets.amogus": "At first I was suspicious of this item, but I have now ejected all of my concerns. This whimsical device makes the most delightful popping noises, and lets me channel my thoughts through six states.",
     "hexgloop.page.fidgets.dreidel": "I made it out of clay ! It has four sides letting me fidget between four states.",
 
     "hexgloop.entry.trinket_focus": "Trinkety Foci",
-    "hexgloop.page.trinket_focus.0": "I have been overcome by a strong desire to accessorize. These trinkets act just like normal foci but I can wear them and use the $(l:hexgloop:patterns/trinket_focus_patterns)Trinkety Focus Patterns$(/l)$(br2)$(o)[Gloopy Dev Note: you need trinkets on fabric or curios on forge to wear these. You can still use them as foci otherwise though]$()",
+    "hexgloop.page.trinket_focus.0": "I have been overcome by a strong desire to accessorize. These trinkets act just like normal foci but I can wear them and use the $(l:hexcasting:patterns/trinket_focus_patterns)Trinkety Focus Patterns$(/l)$(br2)$(o)[Gloopy Dev Note: you need trinkets on fabric or curios on forge to wear these. You can still use them as foci otherwise though]$()",
     "hexgloop.page.trinket_focus.pendant": "A fashionable pendant, good for iotas you want to keep close to your heart.",
     "hexgloop.page.trinket_focus.ring": "A ring forged from the strongest nether metals. For the most important iotas.",
 
@@ -300,7 +300,7 @@
     "hexgloop.page.gloop.energizer": "This machine should be strong enough to channel the media through nearby water and into my reactants. I can use a device such as a hopper to feed media in. $(br2)Now I just need a way to trigger the reaction.. perhaps I can look up to nature for a strike of inspiration ?",
 
     "hexgloop.entry.multi_focus": "Multi Focus",
-    "hexgloop.page.multi_focus.0": "I can feel the gloop pulling at my mind, maybe I can pull back?$(br2)A gloop constructed multi focus should let me hold multiple iotas in a single item and access them quickly with $(l)$(k:key.hexgloop.open_iota_wheel)$(), sort of like a smaller spellbook. For more organizational techniques I should check my notes on $(l:hexgloop:patterns/labels)labels$(/l)",
+    "hexgloop.page.multi_focus.0": "I can feel the gloop pulling at my mind, maybe I can pull back?$(br2)A gloop constructed multi focus should let me hold multiple iotas in a single item and access them quickly with $(l)$(k:key.hexgloop.open_iota_wheel)$(), sort of like a smaller spellbook. For more organizational techniques I should check my notes on $(l:hexcasting:patterns/labels)labels$(/l)",
     "hexgloop.page.multi_focus.1": "$(o)I can almost hear it purring..$()",
 
     "hexgloop.entry.gloop_dye": "Gloop Dye",
@@ -313,12 +313,12 @@
     "hexgloop.page.labels.2": "Assigns a label based on the given iota to the currently selected slot of a labelable item in my offhand.",
 
     "hexgloop.entry.minds_orchard": "Mind's Orchard",
-    "hexgloop.page.minds_orchard.0": "I've found that if I can hold a concrete enough idea in my mind then I can use these patterns to pick it into my hexes. Something like a $(l:hexgloop:items/fidgets)fidget$(/l) should help me channel my thoughts.$(br2)The value stored in my orchard will always be a list with atleast one number. I haven't yet found a way to store multiple numbers in this list though..",
+    "hexgloop.page.minds_orchard.0": "I've found that if I can hold a concrete enough idea in my mind then I can use these patterns to pick it into my hexes. Something like a $(l:hexcasting:items/fidgets)fidget$(/l) should help me channel my thoughts.$(br2)The value stored in my orchard will always be a list with atleast one number. I haven't yet found a way to store multiple numbers in this list though..",
     "hexgloop.page.minds_orchard.1": "Picks a number from my mind's orchard representing the index of my thought.",
     "hexgloop.page.minds_orchard.2": "Picks values from my orchard as a list.",
 
     "hexgloop.entry.trinket_focus_patterns": "Trinkety Foci Patterns",
-    "hexgloop.page.trinket_focus_patterns.0": "These patterns are useful for interacting with $(l:hexgloop:items/trinket_focus)Trinkety Foci$(/l). Generally they behave very similarly to the other reading and writing patterns.",
+    "hexgloop.page.trinket_focus_patterns.0": "These patterns are useful for interacting with $(l:hexcasting:items/trinket_focus)Trinkety Foci$(/l). Generally they behave very similarly to the other reading and writing patterns.",
     "hexgloop.page.trinket_focus_patterns.read_pendant": "Copy the iota stored in a pendant I'm wearing and add it to the stack",
     "hexgloop.page.trinket_focus_patterns.write_pendant": "Remove the top iota from the stack, and save it into the pendant I'm wearing",
     "hexgloop.page.trinket_focus_patterns.check_read_pendant": "If the pendant I'm wearing holds an iota I can read, returns True. Otherwise, returns False.",
@@ -335,7 +335,7 @@
     "hexgloop.page.trinket_focus_patterns.check_write_ring": "If I could save an iota into a ring I'm wearing, returns True. Otherwise, returns False.",
 
     "hexgloop.entry.craft_potion": "Craft Casting Potion",
-    "hexgloop.page.craft_potion.0": "Crafts a $(l:hexgloop:items/casting_potion)Casting Potion$(/l). Costs about 1 shard.",
+    "hexgloop.page.craft_potion.0": "Crafts a $(l:hexcasting:items/casting_potion)Casting Potion$(/l). Costs about 1 shard.",
 
 
     "hexgloop.entry.redstone": "Redstone",
@@ -438,12 +438,12 @@
     "hexgloop.page.gloopifact.8": "Returns whether or not the internal focus can be read",
     "hexgloop.page.gloopifact.9": "Returns whether or not the given iota can be written to the internal focus.",
 
-    "hexgloop.page.hand_mirror.0": "A hexxed hand mirror, it will $(l:hexgloop:patterns/spells/reflection)reflect$(/l) any item entity written to it. Using a pedestal to hold my item may be convenient. $(br2)Unlike other reflections, which can only be touched by my hexes, the reflections from the hand mirror have a physicality to them that lets me use them as if they were really in my hand.",
+    "hexgloop.page.hand_mirror.0": "A hexxed hand mirror, it will $(l:hexcasting:patterns/spells/reflection)reflect$(/l) any item entity written to it. Using a pedestal to hold my item may be convenient. $(br2)Unlike other reflections, which can only be touched by my hexes, the reflections from the hand mirror have a physicality to them that lets me use them as if they were really in my hand.",
     "hexgloop.page.hand_mirror.craft": "",
     
     "hexgloop.page.pedestal.0": "I always seem to lose track of my dropped items.$(br2)The pedestal can hold a single item stack in place for me. This item stack is locked in place but my hexes can still interact with it as if it were dropped on the ground. It appears to pick up items dropped on it and respond how I would expect to devices such as hoppers.$(br2)I sense these pedestals may have more magic about them..",
     "hexgloop.page.pedestal.1": "Solid",
-    "hexgloop.page.pedestal.2": "The mirrored panels inlayed in the pedestal allow me to bind myself to it and see its $(l:hexgloop:patterns/spells/reflection)reflection$(/l)",
+    "hexgloop.page.pedestal.2": "The mirrored panels inlayed in the pedestal allow me to bind myself to it and see its $(l:hexcasting:patterns/spells/reflection)reflection$(/l)",
 
     "hexgloop.page.inventorty.0": "I have found the cutest little kitten ! It seems to quite like sitting in my pockets, playing with items. Perhaps I can teach it to do so in a more helpful manner ?$(br2)I've taught it to cast ! I can give it a list of patterns to cast when pet in my inventory, a similar motion to using a bundle strangely enough. The stack of these casts will start with some additional information, first a boolean for if I'm holding the inventorty and then a number indicating the inventory slot it's in or looking at.",
     "hexgloop.page.inventorty.1": "There are a number of patterns that can only be cast from an inventorty, many of them refer to a 'slot' type. This isn't an actual iota type but a shorthand for iotas that refer to a slot the inventorty can access:$(li)Non-negative numbers reference a specific slot in the open screen by their index. Slots in a separate inventory, such as a chest, are marked by their index + the inventory index * 1000.$(li)Item Entities near the caster.$(li)-2 for the inventory cursor slot$(li)-1000*(inventory index + 1) for the first available destination slot in that inventory.",

@@ -15,7 +15,7 @@
         "text": "hexgloop.page.hex_tools.1"
       },
       {
-        "type": "hexgloop:itemflay",
+        "type": "hexcasting:itemflay",
         "recipe": "hexgloop:hex_blade",
         "text": "hexgloop.page.hex_blade.0"
       },
@@ -28,7 +28,7 @@
         "text": "hexgloop.page.hex_blade.1"
       },
       {
-        "type": "hexgloop:itemflay",
+        "type": "hexcasting:itemflay",
         "recipe": "hexgloop:hex_pickaxe",
         "text": "hexgloop.page.hex_pickaxe.0"
       },

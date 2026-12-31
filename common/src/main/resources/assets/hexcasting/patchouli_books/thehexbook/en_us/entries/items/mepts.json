@@ -11,7 +11,7 @@
         "text": "hexgloop.page.mepts.0"
       },
       {
-        "type": "hexgloop:gloopcipe",
+        "type": "hexcasting:gloopcipe",
         "recipe": "hexgloop:mept_log",
         "text": "hexgloop.page.mepts.1"
       }

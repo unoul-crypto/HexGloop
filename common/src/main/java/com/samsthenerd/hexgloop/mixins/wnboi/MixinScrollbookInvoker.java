@@ -10,6 +10,6 @@ import net.minecraft.util.Hand;
 
 @Mixin(MsgShiftScrollC2S.class)
 public interface MixinScrollbookInvoker {
-    @Invoker("spellbook")
+    @Invoker(value = "spellbook", remap = false)
     public void invokeHandleSpellbook(ServerPlayerEntity sender, Hand hand, ItemStack stack, double delta);
 }

@@ -16,12 +16,12 @@
         "text": "hexgloop.page.gloop.energizer"
       },
       {
-        "type": "hexgloop:gloopcipe",
+        "type": "hexcasting:gloopcipe",
         "recipe": "hexgloop:gloop",
         "text": "hexgloop.page.gloop.1"
       },
       {
-        "type": "hexgloop:gloopcipe",
+        "type": "hexcasting:gloopcipe",
         "recipe": "hexgloop:synchronous_gloop",
         "text": "hexgloop.page.gloop.2"
       }

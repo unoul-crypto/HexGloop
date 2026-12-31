@@ -21,9 +21,9 @@ import net.minecraft.item.ItemStack;
 
 @Mixin(OpWrite.class)
 public class MixinBindCaster {
-    @WrapOperation(method ="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingContext;)Lkotlin/Triple;",
-    // at = @At(value="INVOKE", target="at/petrak/hexcasting/api/addldata/ADIotaHolder.readIota (Lnet/minecraft/server/world/ServerWorld;)Lat/petrak/hexcasting/api/spell/iota/Iota;", ordinal=2))
-    at = @At(value="INVOKE", target="at/petrak/hexcasting/xplat/IXplatAbstractions.findDataHolder (Lnet/minecraft/item/ItemStack;)Lat/petrak/hexcasting/api/addldata/ADIotaHolder;", ordinal=2))
+    @WrapOperation(method = "execute", remap = false,
+
+    at = @At(value="INVOKE", remap = false, target = "Lat/petrak/hexcasting/xplat/IXplatAbstractions;findDataHolder"))
     private ADIotaHolder bindCoinToCaster(IXplatAbstractions abstractionInstance, ItemStack stack, Operation<ADIotaHolder> original, @NotNull List<? extends Iota> args, @NotNull CastingEnvironment ctx){
         ADIotaHolder holder = original.call(abstractionInstance, stack);
         HexGloop.logPrint("in MixinBindCaster");

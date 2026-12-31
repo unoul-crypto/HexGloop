@@ -2,7 +2,6 @@ package com.samsthenerd.hexgloop.mixins.wnboi;
 
 import at.petrak.hexcasting.common.msgs.MsgShiftScrollC2S;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -22,11 +21,7 @@ import net.minecraft.util.Hand;
 
 @Mixin(MsgShiftScrollC2S.class)
 public class MixinHandleScrolling{
-    @Shadow
-    protected boolean invertSpellbook;
-    
-
-    @Inject(at = @At("TAIL"), method = "handleForHand(Lnet/minecraft/server/network/ServerPlayerEntity;Lnet/minecraft/util/Hand;D)V")
+    @Inject(at = @At("TAIL"), method = "handleForHand", remap = false)
 	private void handleForHand(ServerPlayerEntity sender, Hand hand, double delta, CallbackInfo info) {
         if(delta != 0){
             ItemStack stack = sender.getStackInHand(hand);
@@ -44,10 +39,6 @@ public class MixinHandleScrolling{
 
     // i love stealing hex code :D
     public void handleMultiFocusScroll(ServerPlayerEntity sender, Hand hand, ItemStack stack, double delta) {
-        if (invertSpellbook) {
-            delta = -delta;
-        }
-        
         var newIdx = ItemMultiFocus.rotatePageIdx(stack, delta < 0.0);
 
         var len = ItemSpellbook.highestPage(stack);
@@ -87,10 +78,6 @@ public class MixinHandleScrolling{
     }
 
     public void handleFidgetScroll(ServerPlayerEntity sender, Hand hand, ItemStack stack, double delta) {
-        if (invertSpellbook) {
-            delta = -delta;
-        }
-        
         var newIdx = ItemFidget.rotatePageIdx(stack, delta < 0.0);
 
         ((IOrchard)sender).setOrchardValue(newIdx);

@@ -62,3 +62,27 @@ remain unverified. Local scratch scripts and logs are under .gradle/port.
   Check all injections, including remap=false targets, at runtime. Start with a
   fresh, local-only Forge server with Caelus and GeckoLib in addition to the
   build dependencies, then test the client and Mohist separately.
+
+## 2026-12-31 - isolated server startup (port.4)
+
+* Dedicated Forge 47.4.10 reached Done twice with Hex Casting 0.11.4,
+  the unmodified Hexal 0.3.1 and MoreIotas 0.1.2. Mohist 3a134d42
+  (Forge 47.4.6) reached Done twice as well. Both were restricted to
+  loopback on separate ports, with isolated worlds and no live plugins.
+  These startup tests ran list and stop, without a player connection.
+* Moved mirrors to the shared player stack lookup and replacement API.
+  StaffCastEnv now processes patterns and inventory media without the
+  old staff check. The ring still needs an in-game check. Packaged item
+  casts get their actual source stack for frog and inventory casts.
+* Migrated truename locks, item handling, scroll packets and flaying hooks.
+  For unique Hex Casting calls use owner and method name, since the Yarn
+  types in remap=false descriptors are not translated for production.
+* First launches reported errors for the removed Patchouli extension API,
+  optional Spectrum recipes and the renamed empty directrix. Moved all
+  47 pages and templates into the Hex Casting resource namespace, gated
+  Spectrum recipes and corrected the ingredient. Mohist reached Done on
+  the new layout. Repeat Forge on that revision and check client book links.
+* First isolated Forge 47.4.6 client launch encountered an outdated
+  ModelTransformation mode descriptor in MixinClientTPHandRender.
+  Fix this before testing client startup and multiplayer. Other pending
+  checks include gameplay and the locally patched Hexal build.

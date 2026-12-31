@@ -10,7 +10,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import net.minecraft.item.ItemStack;
 
-@Mixin(targets="at.petrak.hexcasting.common.casting.actions.spells.OpMakePackagedSpell$Spell")
+@Mixin(targets="at.petrak.hexcasting.common.casting.actions.spells.OpMakePackagedSpell$Spell", remap = false)
 public class MixinSplitCastingCost {
 
     @Shadow
@@ -18,15 +18,11 @@ public class MixinSplitCastingCost {
     private ItemStack stack;
 
 
-    @WrapOperation(
-        method="cast(Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)V",
-        at=@At(value="INVOKE", target="at/petrak/hexcasting/api/utils/MediaHelper.extractMedia$default (Lnet/minecraft/item/ItemStack;IZZILjava/lang/Object;)I")
-    )
-    private int splitMediaCost(ItemStack mediaStack, int cost, boolean drainForBatteries, 
-        boolean godKnowsWhatIHateKotlin, int noIdeaSomeInt, Object yeahSureHaveAnObjectWhyNot,
-        Operation<Integer> original){
-        int mediaCost = original.call(mediaStack, cost, drainForBatteries, godKnowsWhatIHateKotlin, noIdeaSomeInt, yeahSureHaveAnObjectWhyNot);
-        int count = stack.getCount();
-        return mediaCost / count;
+    @WrapOperation(method = "cast", at = @At(value = "INVOKE",
+            remap = false, target = "Lat/petrak/hexcasting/api/utils/MediaHelper;extractMedia$default"))
+    private long hexgloop$splitMediaCost(ItemStack mediaStack, long cost, boolean battery, boolean simulate,
+                                         int mask, Object marker, Operation<Long> original) {
+        long media = original.call(mediaStack, cost, battery, simulate, mask, marker);
+        return media / Math.max(1, stack.getCount());
     }
 }

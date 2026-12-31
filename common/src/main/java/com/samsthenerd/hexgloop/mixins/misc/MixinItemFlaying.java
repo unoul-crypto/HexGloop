@@ -49,7 +49,7 @@ import net.minecraft.util.math.Vec3d;
 public class MixinItemFlaying {
 
     @WrapOperation(method="execute",
-    at=@At(value="INVOKE", target="Lat/petrak/hexcasting/api/casting/OperatorUtils;getMob(Ljava/util/List;II)Lnet/minecraft/entity/mob/MobEntity;"))
+    at=@At(value="INVOKE", remap = false, target = "Lat/petrak/hexcasting/api/casting/OperatorUtils;getMob"))
     public MobEntity findDifferentSacrifice(List<? extends Iota> args, int index, int argc, Operation<MobEntity> original,
         List<? extends Iota> methodArgsIgnore, CastingEnvironment ctx, @Share("itement") LocalRef<ItemEntity> itemEntRef){
         itemEntRef.set(null); // just reset it in case it still has anything from the last call
@@ -146,7 +146,7 @@ public class MixinItemFlaying {
         }
 
         @WrapOperation(method="cast",
-        at=@At(value="INVOKE", target="Lat/petrak/hexcasting/api/HexAPI;brainsweep(Lnet/minecraft/entity/mob/MobEntity;)V"))
+        at=@At(value="INVOKE", remap = false, target = "Lat/petrak/hexcasting/api/HexAPI;brainsweep"))
         public void wrapBrainsweep(HexAPI api, MobEntity sacrifice, Operation<Void> original, CastingEnvironment ctx){
             if(sacrificeProvider == null){
                 original.call(api, sacrifice);
@@ -163,7 +163,7 @@ public class MixinItemFlaying {
         }
 
         @WrapOperation(method="cast",
-        at=@At(value="INVOKE", target="Lat/petrak/hexcasting/ktxt/AccessorWrappers;tellWitnessesThatIWasMurdered(Lnet/minecraft/entity/passive/VillagerEntity;Lnet/minecraft/entity/Entity;)V"))
+        at=@At(value="INVOKE", remap = false, target = "Lat/petrak/hexcasting/ktxt/AccessorWrappers;tellWitnessesThatIWasMurdered"))
         public void maybeCancelNotifyDeath(VillagerEntity sacrifice, Entity murderer, Operation<Void> original, CastingEnvironment ctx){
             if(sacrificeProvider != null){
                 ItemStack providerStack = sacrificeProvider.getStack();

@@ -19,7 +19,7 @@
         "text": "hexgloop.page.mind_jar.0"
       },
       {
-        "type": "hexgloop:itemflay",
+        "type": "hexcasting:itemflay",
         "recipe": "hexgloop:mind_jar"
       },
       {

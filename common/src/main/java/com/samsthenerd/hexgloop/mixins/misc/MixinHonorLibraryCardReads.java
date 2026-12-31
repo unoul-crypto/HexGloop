@@ -20,15 +20,12 @@ import net.minecraft.world.World;
     //"ram/talia/hexal/common/casting/actions/everbook/OpEverbookWrite"
 })
 public class MixinHonorLibraryCardReads {
-    @WrapOperation(method = {
-        "execute(Ljava/util/List;Lat/petrak/hexcasting/api/casting/eval/CastingEnvironment;)Ljava/util/List;",
-        //"execute(Ljava/util/List;Lat/petrak/hexcasting/api/casting/eval/CastingEnvironment;)Lkotlin/Triple;"
-    },
-    at = @At(value = "INVOKE", target="at/petrak/hexcasting/api/casting/eval/CastingEnvironment.getWorld ()Lnet/minecraft/server/world/ServerWorld;"))
+    @WrapOperation(method = "execute", remap = false,
+    at = @At(value = "INVOKE", remap = false, target = "Lat/petrak/hexcasting/api/casting/eval/CastingEnvironment;getWorld"))
     public ServerWorld getAlternateLibraryDim(CastingEnvironment ctx, Operation<ServerWorld> original){
         ServerWorld originalWorld = original.call(ctx);
-        if(ctx.getCastingEntity() == null) return originalWorld;
-        PlayerInventory pInv = ((ServerPlayerEntity) ctx.getCastingEntity()).getInventory();
+        if (!(ctx.getCastingEntity() instanceof ServerPlayerEntity player)) return originalWorld;
+        PlayerInventory pInv = player.getInventory();
         for(int i = 0; i < pInv.size(); i++){
             ItemStack stack = pInv.getStack(i);
             if(stack.getItem() instanceof ItemLibraryCard libCard){

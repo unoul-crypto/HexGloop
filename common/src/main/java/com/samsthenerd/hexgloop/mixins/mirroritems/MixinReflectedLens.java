@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(LivingEntity.class)
 public abstract class MixinReflectedLens {
-    @ModifyReturnValue(method = "getAttributeValue", at = @At("RETURN"))
+    @ModifyReturnValue(method = "getAttributeValue(Lnet/minecraft/entity/attribute/EntityAttribute;)D", at = @At("RETURN"))
     private double hexgloop$zoom(double value, EntityAttribute attribute) {
         if (!((Object)this instanceof PlayerEntity player)) return value;
         if (attribute == HexAttributes.GRID_ZOOM) {

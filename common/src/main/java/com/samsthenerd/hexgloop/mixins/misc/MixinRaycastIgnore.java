@@ -25,8 +25,8 @@ import net.minecraft.world.RaycastContext.ShapeType;
     OpBlockAxisRaycast.class
 })
 public class MixinRaycastIgnore {
-    @WrapOperation(method="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)Ljava/util/List;",
-    at=@At(value="INVOKE", target="net/minecraft/server/world/ServerWorld.raycast (Lnet/minecraft/world/RaycastContext;)Lnet/minecraft/util/hit/BlockHitResult;"))
+    @WrapOperation(method = "execute", remap = false,
+    at=@At(value="INVOKE", remap = true, target="Lnet/minecraft/server/world/ServerWorld;raycast(Lnet/minecraft/world/RaycastContext;)Lnet/minecraft/util/hit/BlockHitResult;"))
     public BlockHitResult ignoreBlockRaycast(ServerWorld world, RaycastContext context, Operation<BlockHitResult> original, List<Iota> args, CastingEnvironment ctx){
         BlockHitResult hitResult = original.call(world, context);
         while(hitResult.getType() == BlockHitResult.Type.BLOCK 

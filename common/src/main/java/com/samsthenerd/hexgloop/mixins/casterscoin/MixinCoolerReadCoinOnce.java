@@ -25,8 +25,8 @@ import net.minecraft.server.world.ServerWorld;
 
 @Mixin(OpTheCoolerRead.class)
 public class MixinCoolerReadCoinOnce {
-    @WrapOperation(method ="execute(Ljava/util/List;Lat/petrak/hexcasting/api/casting/eval/CastingEnvironment;)Ljava/util/List;",
-    at = @At(value="INVOKE", target="at/petrak/hexcasting/api/addldata/ADIotaHolder.readIota (Lnet/minecraft/server/world/ServerWorld;)Lat/petrak/hexcasting/api/casting/iota/Iota;", ordinal=0))
+    @WrapOperation(method = "execute", remap = false,
+    at = @At(value="INVOKE", remap = false, target = "Lat/petrak/hexcasting/api/addldata/ADIotaHolder;readIota", ordinal=0))
     private Iota readCoinOnce(ADIotaHolder holder, ServerWorld world, Operation<Iota> original, @NotNull List<? extends Iota> args, @NotNull CastingEnvironment ctx){
         Iota iota = original.call(holder, world);
         Entity ent = OperatorUtils.getEntity(args, 0, ((OpTheCoolerRead)(Object)(this)).getArgc());

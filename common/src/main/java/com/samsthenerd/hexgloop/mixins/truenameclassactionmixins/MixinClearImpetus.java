@@ -30,7 +30,7 @@ public class MixinClearImpetus implements ISetImpetusKey {
         this.keyUuid = keyUuid;
     }
 
-    @Inject(method = "castSpell()V", at = @At("HEAD"), remap = false, cancellable = true)
+    @Inject(method = "startExecution", at = @At("HEAD"), remap = false, cancellable = true)
     public void CheckLockBeforeCircleCast(CallbackInfo ci) {
         BlockEntityAbstractImpetus impetus = (BlockEntityAbstractImpetus) (Object) this;
         // only do this check since we don't get the key uuid for other impetus types rn
@@ -60,14 +60,14 @@ public class MixinClearImpetus implements ISetImpetusKey {
         }
     }
 
-    @Inject(method = "saveModData(Lnet/minecraft/nbt/NbtCompound;)V", at = @At("TAIL"))
+    @Inject(method = "saveModData", remap = false, at = @At("TAIL"))
     public void SaveImpetusKeyUuid(NbtCompound nbt, CallbackInfo ci) {
         if (keyUuid != null) {
             nbt.putUuid(KEY_UUID_KEY, keyUuid);
         }
     }
 
-    @Inject(method = "loadModData(Lnet/minecraft/nbt/NbtCompound;)V", at = @At("TAIL"))
+    @Inject(method = "loadModData", remap = false, at = @At("TAIL"))
     public void LoadImpetusKeyUuid(NbtCompound nbt, CallbackInfo ci) {
         if (nbt.containsUuid(KEY_UUID_KEY)) {
             keyUuid = nbt.getUuid(KEY_UUID_KEY);

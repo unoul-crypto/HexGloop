@@ -1,4 +1,5 @@
 {
+  "conditions": [ { "type": "forge:mod_loaded", "modid": "spectrum" } ],
   "type": "spectrum:potion_workshop_crafting",
   "required_advancement": "spectrum:midgame/brew_potion_in_potion_workshop",
   "secret": true,

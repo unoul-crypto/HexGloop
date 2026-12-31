@@ -23,9 +23,9 @@ public class MixinReadCoinOnce {
     // there was an issue with MixinCoolerReadCoinOnce where it was emptying the item stack before reading it. 
     // it *seems* to not be an issue here, I'm guessing the behind the scenes hex stuff just doesn't check for 0 count when reading straight from an item?
     // anyways, just something to look out for if it pops up again.
-    @WrapOperation(method ="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingContext;)Ljava/util/List;",
-    // at = @At(value="INVOKE", target="at/petrak/hexcasting/api/addldata/ADIotaHolder.readIota (Lnet/minecraft/server/world/ServerWorld;)Lat/petrak/hexcasting/api/spell/iota/Iota;", ordinal=2))
-    at = @At(value="INVOKE", target="at/petrak/hexcasting/xplat/IXplatAbstractions.findDataHolder (Lnet/minecraft/item/ItemStack;)Lat/petrak/hexcasting/api/addldata/ADIotaHolder;", ordinal=2))
+    @WrapOperation(method = "execute", remap = false,
+
+    at = @At(value="INVOKE", remap = false, target = "Lat/petrak/hexcasting/xplat/IXplatAbstractions;findDataHolder"))
     private ADIotaHolder readCoinOnce(IXplatAbstractions abstractionInstance, ItemStack stack, Operation<ADIotaHolder> original, @NotNull List<? extends Iota> args, @NotNull CastingEnvironment ctx){
         ItemStack cloneStack = stack.copy();
         // get the holder based off of a duplicate stack so we can return the proper ADIotaHolder while still decrementing the count
