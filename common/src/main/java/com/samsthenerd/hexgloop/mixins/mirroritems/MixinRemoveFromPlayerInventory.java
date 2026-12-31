@@ -36,7 +36,7 @@ public class MixinRemoveFromPlayerInventory {
         if(stackAtSlot == player.getMainHandStack()) hand = Hand.MAIN_HAND;
         if(stackAtSlot == player.getOffHandStack()) hand = Hand.OFF_HAND;
         if(stackAtSlot.getItem() instanceof ItemAbstractPassThrough passItem && hand != null){
-            ItemStack storedItem = passItem.getStoredItem(stackAtSlot, player, player.world, hand);
+            ItemStack storedItem = passItem.getStoredItem(stackAtSlot, player, player.getWorld(), hand);
             if(storedItem != null && storedItem == stackToRemove){
                 passItem.setStoredItem(stackAtSlot, player, player.getWorld(), hand, ItemStack.EMPTY);
             }

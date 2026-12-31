@@ -27,7 +27,7 @@ public class MixinSorryChloeNoWispNonsense {
     public void NullifyCasterIfLockChanged(CallbackInfoReturnable<PlayerEntity> cir) {
         PlayerEntity player = cir.getReturnValue();
         if(player instanceof ServerPlayerEntity sPlayer){
-            ServerWorld world = sPlayer.getWorld();
+            ServerWorld world = sPlayer.getServerWorld();
             if(world == null) return;
             MinecraftServer server = world.getServer();
             if(server == null) return;
@@ -43,7 +43,7 @@ public class MixinSorryChloeNoWispNonsense {
     public void SetDefaultUUIDKey(PlayerEntity player, CallbackInfo ci){
         if(keyUuid != null) return;
         if(player instanceof ServerPlayerEntity sPlayer){
-            ServerWorld world = sPlayer.getWorld();
+            ServerWorld world = sPlayer.getServerWorld();
             if(world == null) return;
             MinecraftServer server = world.getServer();
             if(server == null) return;

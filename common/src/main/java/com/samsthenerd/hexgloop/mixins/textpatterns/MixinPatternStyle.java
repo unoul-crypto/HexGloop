@@ -189,7 +189,7 @@ public class MixinPatternStyle implements PatternStyle{
 
             HexDir startDir = HexDir.fromString(startDirString);
             HexPattern pattern = HexPattern.fromAngles(angleSigString, startDir);
-            return initialStyle.withPattern(pattern).setHidden(hiddenFromJson);
+            return ((PatternStyle) ((PatternStyle) initialStyle).withPattern(pattern)).setHidden(hiddenFromJson);
 		}
 
 		@ModifyReturnValue(method = "serialize", at = @At("RETURN"))

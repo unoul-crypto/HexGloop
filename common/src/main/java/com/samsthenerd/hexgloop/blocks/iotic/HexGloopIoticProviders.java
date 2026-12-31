@@ -68,6 +68,9 @@ public class HexGloopIoticProviders {
     }
 
     public static class ReadAndWriteIotaHolder implements ADIotaHolder{
+        @Override
+        public boolean writeable() { return true; }
+
         private Supplier<Iota> iotaProvider;
         private Predicate<Iota> iotaPredicate;
         private Consumer<Iota> iotaConsumer;
@@ -97,6 +100,9 @@ public class HexGloopIoticProviders {
     }
 
     public static class ReadOnlyIotaHolder implements ADIotaHolder{
+        @Override
+        public boolean writeable() { return false; }
+
         private Iota iota;
         public ReadOnlyIotaHolder(Iota iota){
             this.iota = iota;

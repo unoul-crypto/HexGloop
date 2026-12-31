@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -29,8 +29,8 @@ import at.petrak.hexcasting.api.casting.RenderedSpell;
 import at.petrak.hexcasting.api.casting.iota.EntityIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.common.casting.actions.spells.great.OpBrainsweep;
-import at.petrak.hexcasting.common.misc.Brainsweeping;
-import kotlin.Triple;
+import at.petrak.hexcasting.api.HexAPI;
+import at.petrak.hexcasting.api.casting.castables.SpellAction;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
@@ -45,14 +45,13 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
-@Mixin(OpBrainsweep.class)
+@Mixin(value = OpBrainsweep.class, remap = false)
 public class MixinItemFlaying {
 
-    @WrapOperation(method="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)Lkotlin/Triple;",
-    at=@At(value="INVOKE", target="at/petrak/hexcasting/api/spell/OperatorUtils.getVillager (Ljava/util/List;II)Lnet/minecraft/entity/passive/VillagerEntity;"))
-    public VillagerEntity findDifferentSacrifice(List<? extends Iota> args, int index, int argc, Operation<VillagerEntity> original, 
+    @WrapOperation(method="execute",
+    at=@At(value="INVOKE", target="Lat/petrak/hexcasting/api/casting/OperatorUtils;getMob(Ljava/util/List;II)Lnet/minecraft/entity/mob/MobEntity;"))
+    public MobEntity findDifferentSacrifice(List<? extends Iota> args, int index, int argc, Operation<MobEntity> original,
         List<? extends Iota> methodArgsIgnore, CastingEnvironment ctx, @Share("itement") LocalRef<ItemEntity> itemEntRef){
-        // i mean it should always be zero but still
         itemEntRef.set(null); // just reset it in case it still has anything from the last call
         if(index >= 0 && index < args.size()){
             Iota sacrificeIota = args.get(index);
@@ -70,62 +69,38 @@ public class MixinItemFlaying {
         return original.call(args, index, argc);
     }
 
-    // @Inject(method="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)Lkotlin/Triple;",
-    // at=@At("RETURN"))
-    // public void brainsweepItem(@NotNull List<? extends Iota> args, @NotNull CastingEnvironment ctx,
-    //     CallbackInfo ci, @Share("itement") LocalRef<ItemEntity> itemEntRef){
-    //     ItemEntity itemEnt = itemEntRef.get();
-    //     if(itemEnt == null) return;
-    //     ItemStack stack = itemEnt.getStack();
-    //     // it should be, but still just to safely cast
-    //     if(stack.getItem() instanceof IFlayableItem flayable){
-    //         flayable.handleBrainsweep(stack, itemEnt, ctx);
-    //     }
-    // }
 
-    // @WrapOperation(method="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)Lkotlin/Triple;",
-    // at=@At(value="INVOKE", target="kotlin/Triple.<init> (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V"), remap=false)
-    // public void addSacrificeProviderToSpell(Triple<Object, Object, Object> originalTriple, Object spell, Object cost, Object particleSprays, 
-    //     Operation<Void> original, @Share("itement") LocalRef<ItemEntity> itemEntRef){
 
-    //     ItemEntity itemEnt = itemEntRef.get();
-    //     if(spell instanceof BrainsweepSpellInvoker spellMixin && itemEnt != null){
-    //         spellMixin.setSacrificeProvider(itemEnt);
-    //     }
-    //     original.call(originalTriple, spell, cost, particleSprays);
-    // }
 
-    @ModifyArg(method="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)Lkotlin/Triple;",
-    at=@At(value="INVOKE", target="kotlin/Triple.<init> (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V"), remap=false, index=0)
-    public Object addSacrificeProviderToSpell(Object spell, @Share("itement") LocalRef<ItemEntity> itemEntRef){
-        ItemEntity itemEnt = itemEntRef.get();
-        if(spell instanceof BrainsweepSpellInvoker spellMixin && itemEnt != null){
-            spellMixin.setSacrificeProvider(itemEnt);
+    @ModifyReturnValue(method = "execute", at = @At("RETURN"))
+    private SpellAction.Result hexgloop$attachProvider(SpellAction.Result result,
+            @Share("itement") LocalRef<ItemEntity> provider) {
+        if (result.getEffect() instanceof BrainsweepSpellInvoker spell && provider.get() != null) {
+            spell.setSacrificeProvider(provider.get());
         }
-        return spell;
+        return result;
     }
 
-
-    @Inject(method="execute(Ljava/util/List;Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)Lkotlin/Triple;", cancellable=true,
-    at=@At(value="INVOKE", target="net/minecraft/server/world/ServerWorld.getBlockState (Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState;"))
+    @Inject(method="execute", cancellable=true,
+    at=@At(value="INVOKE", remap=true, target="Lnet/minecraft/server/world/ServerWorld;getBlockState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState;"))
     public void tryFlayIntoDynamicBlockTarget(@NotNull List<? extends Iota> args, @NotNull CastingEnvironment ctx,
-        CallbackInfoReturnable< Triple<RenderedSpell, Integer, List<ParticleSpray>> > cir, 
-        @Local(ordinal = 0) BlockPos pos, @Local(ordinal=0) VillagerEntity sacrifice, @Share("itement") LocalRef<ItemEntity> itemEntRef){
+        CallbackInfoReturnable<SpellAction.Result> cir,
+        @Local(ordinal = 0) BlockPos pos, @Local(ordinal=0) MobEntity mob, @Share("itement") LocalRef<ItemEntity> itemEntRef){
 
+        if (!(mob instanceof VillagerEntity sacrifice)) return;
         BlockState state = ctx.getWorld().getBlockState(pos);
         if(!(state.getBlock() instanceof IDynamicFlayTarget target)) return;
-        // maybe move this into a spell ?
         boolean accepted = target.canAcceptMind(sacrifice, pos, ctx);
         if(accepted){
-            cir.setReturnValue(new Triple<>(
+            cir.setReturnValue(new SpellAction.Result(
                 new FlaySpell(sacrifice, pos, itemEntRef.get()),
                 10 * MediaConstants.CRYSTAL_UNIT,
-                List.of(ParticleSpray.cloud(sacrifice.getPos(), 1.0, 20), ParticleSpray.burst(Vec3d.ofCenter(pos), 0.3, 100))
+                List.of(ParticleSpray.cloud(sacrifice.getPos(), 1.0, 20), ParticleSpray.burst(Vec3d.ofCenter(pos), 0.3, 100)), 1L
             ));
         }
     }
 
-    private class FlaySpell implements RenderedSpell{
+    private static class FlaySpell implements RenderedSpell{
         private VillagerEntity sacrifice;
         private BlockPos pos;
         private ItemEntity sacrificeProvider;
@@ -136,16 +111,14 @@ public class MixinItemFlaying {
             this.sacrificeProvider = sacrificeProvider;
         }
         public void cast(CastingEnvironment ctx) {
-            // ctx.getWorld().setBlockAndUpdate(pos, BrainsweepRecipe.copyProperties(state, recipe.result))
             BlockState state = ctx.getWorld().getBlockState(pos);
             if(!(state.getBlock() instanceof IDynamicFlayTarget target)) return;
             target.absorbVillagerMind(sacrifice, pos, ctx);
 
-            // handle the actual sacrifice
             if(sacrificeProvider == null){
-                Brainsweeping.brainsweep(sacrifice);
-                if (HexConfig.server().doVillagersTakeOffenseAtMindMurder()) {
-                    // sacrifice.notifyDeath(ctx.getCaster());
+                HexAPI.instance().brainsweep(sacrifice);
+                if (HexConfig.server().doVillagersTakeOffenseAtMindMurder() && ctx.getCastingEntity() != null) {
+                    at.petrak.hexcasting.ktxt.AccessorWrappers.tellWitnessesThatIWasMurdered(sacrifice, ctx.getCastingEntity());
                 }
                 ctx.getWorld().playSound((PlayerEntity)null, sacrifice.getBlockPos(), SoundEvents.ENTITY_VILLAGER_DEATH, SoundCategory.AMBIENT, 0.8f, 1f);
             } else {
@@ -164,7 +137,7 @@ public class MixinItemFlaying {
     }
 
 
-    @Mixin(targets="at.petrak.hexcasting.common.casting.actions.spells.great.OpBrainsweep$Spell")
+    @Mixin(targets="at.petrak.hexcasting.common.casting.actions.spells.great.OpBrainsweep$Spell", remap = false)
     public static class MixinBrainsweepSpell implements BrainsweepSpellInvoker{
         private ItemEntity sacrificeProvider = null;
 
@@ -172,11 +145,11 @@ public class MixinItemFlaying {
             sacrificeProvider = provider;
         }
 
-        @WrapOperation(method="cast(Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)V",
-        at=@At(value="INVOKE", target="at/petrak/hexcasting/common/misc/Brainsweeping.brainsweep (Lnet/minecraft/entity/mob/MobEntity;)V"))
-        public void wrapBrainsweep(MobEntity sacrifice, Operation<Void> original, CastingEnvironment ctx){
+        @WrapOperation(method="cast",
+        at=@At(value="INVOKE", target="Lat/petrak/hexcasting/api/HexAPI;brainsweep(Lnet/minecraft/entity/mob/MobEntity;)V"))
+        public void wrapBrainsweep(HexAPI api, MobEntity sacrifice, Operation<Void> original, CastingEnvironment ctx){
             if(sacrificeProvider == null){
-                original.call(sacrifice);
+                original.call(api, sacrifice);
             } else {
                 ItemStack providerStack = sacrificeProvider.getStack();
                 if(providerStack.getItem() instanceof IFlayableItem flayableItem){
@@ -189,8 +162,8 @@ public class MixinItemFlaying {
             }
         }
 
-        @WrapOperation(method="cast(Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)V",
-        at=@At(value="INVOKE", target="at/petrak/hexcasting/ktxt/AccessorWrappers.tellWitnessesThatIWasMurdered (Lnet/minecraft/entity/passive/VillagerEntity;Lnet/minecraft/entity/Entity;)V"))
+        @WrapOperation(method="cast",
+        at=@At(value="INVOKE", target="Lat/petrak/hexcasting/ktxt/AccessorWrappers;tellWitnessesThatIWasMurdered(Lnet/minecraft/entity/passive/VillagerEntity;Lnet/minecraft/entity/Entity;)V"))
         public void maybeCancelNotifyDeath(VillagerEntity sacrifice, Entity murderer, Operation<Void> original, CastingEnvironment ctx){
             if(sacrificeProvider != null){
                 ItemStack providerStack = sacrificeProvider.getStack();
@@ -198,12 +171,12 @@ public class MixinItemFlaying {
                     if(!flayableItem.wasMurderous(providerStack, sacrificeProvider, ctx)) return;
                 }
             }
-            original.call(sacrifice);
+            original.call(sacrifice, murderer);
         }
 
 
-        @WrapOperation(method="cast(Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment;)V",
-        at=@At(value="INVOKE", target="net/minecraft/server/world/ServerWorld.playSoundFromEntity (Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/entity/Entity;Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"))
+        @WrapOperation(method="cast",
+        at=@At(value="INVOKE", remap=true, target="Lnet/minecraft/server/world/ServerWorld;playSoundFromEntity(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/entity/Entity;Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"))
         public void maybeDontMakeVillagerDeathNoise(ServerWorld world, PlayerEntity player, Entity entity, SoundEvent soundEvent, SoundCategory soundCategory, float probablyVolume, float probablyPitch, Operation<Void> original, CastingEnvironment ctx){
             if(sacrificeProvider != null && soundEvent.equals(SoundEvents.ENTITY_VILLAGER_DEATH)){
                 ItemStack providerStack = sacrificeProvider.getStack();

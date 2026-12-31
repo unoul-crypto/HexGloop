@@ -44,7 +44,7 @@ public class HUDOverlay {
         buffer.vertex(atX, atY, 0).texture(getMinU(), getMinV()).next();
 
         RenderSystem.setShaderTexture(0, textureId);
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShader(GameRenderer::getPositionTexProgram);
 
         tess.draw();
     }

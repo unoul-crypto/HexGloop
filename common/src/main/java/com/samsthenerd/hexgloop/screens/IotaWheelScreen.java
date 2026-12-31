@@ -13,7 +13,7 @@ import com.samsthenerd.hexgloop.wheel.screen.SpokeRenderer;
 
 import at.petrak.hexcasting.common.lib.hex.HexIotaTypes;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.text.Text;
 
@@ -60,7 +60,7 @@ public class IotaWheelScreen extends AbstractContextWheelScreen{
     }
 
     @Override
-    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
+    public void render(DrawContext matrices, int mouseX, int mouseY, float delta) {
         // HexGloop.logPrint("currentSlot: " + (iotaProvider.currentSlot()-1) + ", perPage: " + iotaProvider.perPage() + ", onPage: " + onPage);
         super.render(matrices, mouseX, mouseY, delta);
     }
@@ -95,10 +95,10 @@ public class IotaWheelScreen extends AbstractContextWheelScreen{
     }
 
     @Override
-    protected void doRenderTooltip(MatrixStack matrices, int mouseX, int mouseY){
+    protected void doRenderTooltip(DrawContext matrices, int mouseX, int mouseY){
         NbtCompound iotaNBT = iotaProvider.getIotaNBT(selectedSection + onPage*iotaProvider.perPage());
         if(iotaNBT == null){
-            this.renderTooltip(matrices, Text.of("Empty"), mouseX, mouseY);
+            matrices.drawTooltip(textRenderer, Text.of("Empty"), mouseX, mouseY);
         } else {
             List<Text> tooltip = new ArrayList<Text>();
             tooltip.add(IotaType.getDisplay(iotaNBT));
@@ -106,7 +106,7 @@ public class IotaWheelScreen extends AbstractContextWheelScreen{
             if(name != null){
                 tooltip.add(name);
             }
-            this.renderTooltip(matrices, tooltip, mouseX, mouseY);
+            matrices.drawTooltip(textRenderer, tooltip, mouseX, mouseY);
         }
     }
 

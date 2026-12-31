@@ -16,10 +16,10 @@ public class ItemFlayProcessor implements IComponentProcessor {
     private ItemFlayingRecipe recipe;
 
     @Override
-    public void setup(IVariableProvider vars) {
+    public void setup(net.minecraft.world.World world, IVariableProvider vars) {
         var id = new Identifier(vars.get("recipe").asString());
 
-        var recman = MinecraftClient.getInstance().world.getRecipeManager();
+        var recman = world.getRecipeManager();
         var brainsweepings = recman.listAllOfType(ItemFlayingRecipe.Type.INSTANCE);
         for (var poisonApples : brainsweepings) {
             if (poisonApples.getId().equals(id)) {
@@ -30,7 +30,7 @@ public class ItemFlayProcessor implements IComponentProcessor {
     }
 
     @Override
-    public IVariable process(String key) {
+    public IVariable process(net.minecraft.world.World world, String key) {
         if (this.recipe == null) {
             return null;
         }
@@ -48,11 +48,11 @@ public class ItemFlayProcessor implements IComponentProcessor {
             }
 
             case "entity" -> {
-                var profession = Objects.requireNonNullElse(this.recipe.villagerIn.profession(),
+                var profession = Objects.requireNonNullElse(this.recipe.villagerIn.profession,
                     new Identifier("toolsmith"));
-                var biome = Objects.requireNonNullElse(this.recipe.villagerIn.biome(),
+                var biome = Objects.requireNonNullElse(this.recipe.villagerIn.biome,
                     new Identifier("plains"));
-                var level = this.recipe.villagerIn.minLevel();
+                var level = this.recipe.villagerIn.minLevel;
                 var iHatePatchouli = String.format(
                     "minecraft:villager{VillagerData:{profession:'%s',type:'%s',level:%d}}",
                     profession, biome, level);

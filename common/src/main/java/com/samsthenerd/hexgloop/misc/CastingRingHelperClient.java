@@ -17,7 +17,7 @@ public class CastingRingHelperClient {
         if(!HexGloop.TRINKETY_INSTANCE.isCastingRingEquipped(client.player)) return;
         PacketByteBuf buf = new PacketByteBuf(Unpooled.buffer());
         if (client.player.isSneaking()) {
-            client.player.playSound(HexSounds.FAIL_PATTERN, 1f, 1f);
+            client.player.playSound(HexSounds.CAST_FAILURE, 1f, 1f);
             // need to add a packet to the server to clear it
             buf.writeBoolean(true);
         } else {

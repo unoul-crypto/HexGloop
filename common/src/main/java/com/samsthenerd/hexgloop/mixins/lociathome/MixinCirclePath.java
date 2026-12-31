@@ -13,16 +13,12 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(CircleExecutionState.class)
-public interface MixinCirclePath {
-    @org.spongepowered.asm.mixin.gen.Invoker(value = "getTickSpeed", remap = false)
-    int hexgloop$baseTickSpeed();
-
-    // The preflight scan must include remote exits in the circle's bounding box.
+public abstract class MixinCirclePath {
     @WrapOperation(method = "createNew", remap = false, at = @At(value = "INVOKE", remap = true,
         target = "Lnet/minecraft/util/math/BlockPos;offset(Lnet/minecraft/util/math/Direction;)Lnet/minecraft/util/math/BlockPos;",
         ordinal = 1))
     private static BlockPos hexgloop$scanExit(BlockPos pos, Direction dir, Operation<BlockPos> original,
-                                             BlockEntityAbstractImpetus impetus) {
+                                             @com.llamalad7.mixinextras.sugar.Local(argsOnly = true) BlockEntityAbstractImpetus impetus) {
         var world = impetus.getWorld();
         var state = world.getBlockState(pos);
         if (state.getBlock() instanceof IRedirectLocus redirect) {

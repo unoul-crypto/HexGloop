@@ -21,7 +21,7 @@ public class MixinClientSlateyFrame {
     )
     public void makeItSlatey(ItemFrameEntity entity, ItemStack stack, CallbackInfoReturnable<ModelIdentifier> cir){
         if(stack.isOf(HexGloopItems.SLATE_CANVAS_ITEM.get())){
-            cir.setReturnValue(new ModelIdentifier("hexgloop:slate_frame", "map=true"));
+            cir.setReturnValue(new ModelIdentifier(new net.minecraft.util.Identifier("hexgloop:slate_frame"), "map=true"));
         }
     }
 }

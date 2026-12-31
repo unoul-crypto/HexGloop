@@ -27,7 +27,7 @@ public class SampleHex{
     // air if it can be spawned on any item
     public Set<? extends Item> forItems = Set.of(Items.AIR);
     public Set<FrozenPigment> pigments = null;
-    public int mediaAmt = MediaConstants.SHARD_UNIT * 8;
+    public long mediaAmt = MediaConstants.SHARD_UNIT * 8;
 
     public Set<String> mods = new HashSet<>();
 
@@ -73,7 +73,7 @@ public class SampleHex{
         return this;
     }
     
-    public SampleHex withMediaAmt(int amt){
+    public SampleHex withMediaAmt(long amt){
         this.mediaAmt = amt;
         return this;
     }

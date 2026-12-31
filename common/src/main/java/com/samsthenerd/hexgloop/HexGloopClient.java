@@ -4,7 +4,6 @@ import at.petrak.hexcasting.api.casting.iota.IotaType;
 import java.text.DecimalFormat;
 import java.util.List;
 import java.util.Random;
-import java.util.function.Consumer;
 
 import com.mojang.datafixers.util.Pair;
 import com.samsthenerd.hexgloop.blockentities.BERConjuredRedstone;
@@ -49,7 +48,6 @@ import at.petrak.hexcasting.common.items.magic.ItemPackagedHex;
 import at.petrak.hexcasting.common.lib.HexItems;
 import at.petrak.hexcasting.common.lib.hex.HexIotaTypes;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
-import dev.architectury.event.events.client.ClientTextureStitchEvent;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
@@ -59,9 +57,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.item.ClampedModelPredicateProvider;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.Tessellator;
-import net.minecraft.client.render.TexturedRenderLayers;
-import net.minecraft.client.texture.SpriteAtlasTexture;
-import net.minecraft.client.texture.TextureStitcher;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.passive.FrogVariant;
@@ -80,8 +75,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import vazkii.patchouli.common.book.Book;
-import vazkii.patchouli.common.book.BookRegistry;
 
 public class HexGloopClient {
     public static Random random = new Random();
@@ -92,7 +85,6 @@ public class HexGloopClient {
 
     public static void onInitializeClient() {
         HexGloop.logPrint("Initializing HexGloopClient");
-        addToTextureAtlas();
         HexGloopNetwork.registerClientSideOnly();
         registerModelPredicates();
         registerColorProviders();
@@ -108,27 +100,6 @@ public class HexGloopClient {
         newTess = new Tessellator();
     }
 
-    private static void addToTextureAtlas(){
-        // TODO: new >=1.19.3 atlas texture stitching introduced
-        //   https://forums.minecraftforge.net/topic/122736-texture-atlas-stitching/
-        //   https://www.minecraft.net/da-dk/article/minecraft-java-edition-1-19-3
-        //   https://github.com/misode/mcmeta/blob/assets/assets/minecraft/atlases/blocks.json
-        ClientTextureStitchEvent.PRE.register((SpriteAtlasTexture atlas, Consumer<Identifier> spriteAdder) -> {
-            if(atlas.getId().equals(TexturedRenderLayers.CHEST_ATLAS_TEXTURE)){
-                spriteAdder.accept(new Identifier(HexGloop.MOD_ID, "entity/chest/gloopy_slate_chest"));
-                spriteAdder.accept(new Identifier(HexGloop.MOD_ID, "entity/chest/slate_chest"));
-            }
-            if(atlas.getId().equals(SpriteAtlasTexture.BLOCK_ATLAS_TEXTURE)){
-                // load patchi lectern book textures if they exist
-                // I guess the if is now redundant - https://github.com/VazkiiMods/Patchouli/commit/2b6bcd8dac9cbd540f9225554250af68256ca8e0
-                //   (and BookRegistry#init does appear to be called by Patchouli mod initialize) so it should be safe?
-                for(Book book : BookRegistry.INSTANCE.books.values()){
-                    Identifier textureId = new Identifier(book.id.getNamespace(), "entity/lectern_" + book.id.getPath());
-                    spriteAdder.accept(textureId);
-                }
-            }
-        });
-    }
 
     private static void registerRenderers(){
         BlockEntityRendererRegistry.register(HexGloopBEs.CONJURED_REDSTONE_BE.get(), BERConjuredRedstone::new);

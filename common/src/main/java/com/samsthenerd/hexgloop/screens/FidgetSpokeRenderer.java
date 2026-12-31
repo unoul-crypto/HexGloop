@@ -5,7 +5,7 @@ import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker.Label;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelProvider;
 import com.samsthenerd.hexgloop.wheel.screen.SpokeRenderer;
 
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Pair;
 
 public class FidgetSpokeRenderer extends SpokeRenderer{
@@ -50,7 +50,7 @@ public class FidgetSpokeRenderer extends SpokeRenderer{
     }
 
     @Override
-    public void renderLabel(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void renderLabel(DrawContext matrices, int mouseX, int mouseY, float delta){
         Label label = labelProvider.getLabelMaker().getLabel(sectionIndex+1);
         if(label == null) {
             label = settings.getDefaultLabel(sectionIndex, labelProvider.currentSlot() -1 == sectionIndex, isSelected);

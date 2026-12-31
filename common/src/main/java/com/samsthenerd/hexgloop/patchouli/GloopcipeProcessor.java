@@ -21,10 +21,10 @@ public class GloopcipeProcessor implements IComponentProcessor {
     private DataGloopingRecipe recipe;
 
     @Override
-    public void setup(IVariableProvider vars) {
+    public void setup(net.minecraft.world.World world, IVariableProvider vars) {
         var id = new Identifier(vars.get("recipe").asString());
 
-        var recman = MinecraftClient.getInstance().world.getRecipeManager();
+        var recman = world.getRecipeManager();
         var brainsweepings = recman.listAllOfType(DataGloopingRecipe.Type.INSTANCE);
         for (var poisonApples : brainsweepings) {
             if (poisonApples.getId().equals(id)) {
@@ -35,7 +35,7 @@ public class GloopcipeProcessor implements IComponentProcessor {
     }
 
     @Override
-    public IVariable process(String key) {
+    public IVariable process(net.minecraft.world.World world, String key) {
         if (this.recipe == null) {
             return null;
         }

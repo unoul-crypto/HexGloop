@@ -10,7 +10,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
@@ -113,7 +113,7 @@ public class LabelMaker {
     public static interface Label{
         // render the label centered at x,y with the given width and height
         @OnlyIn(Dist.CLIENT)
-        public void render(MatrixStack matrixStack, int x, int y, int width, int height);
+        public void render(DrawContext matrixStack, int x, int y, int width, int height);
 
         public LabelType<?> getType();
 

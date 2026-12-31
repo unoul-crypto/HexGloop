@@ -82,7 +82,7 @@ public class SampleHexes {
         .withRarity(Rarity.RARE)
         .withMediaAmt(MediaConstants.DUST_UNIT * 48)
         .requiredMods("hexal")
-        .withPigments(new FrozenPigment(HexItems.DYE_COLORIZERS.get(DyeColor.ORANGE).getDefaultStack(), new UUID(0,0)))
+        .withPigments(new FrozenPigment(HexItems.DYE_PIGMENTS.get(DyeColor.ORANGE).getDefaultStack(), new UUID(0,0)))
     );
     public static SampleHex GREATER_SMELT = register(
         new SampleHex(smeltItems, Text.translatable("hexgloop.lootitem.name.greater_smelt"), Text.translatable("hexgloop.lootitem.desc.greater_smelt"))
@@ -90,7 +90,7 @@ public class SampleHexes {
         .withRarity(Rarity.EPIC)
         .withMediaAmt(MediaConstants.DUST_UNIT * 48 * 4)
         .requiredMods("hexal")
-        .withPigments(new FrozenPigment(HexItems.DYE_COLORIZERS.get(DyeColor.RED).getDefaultStack(), new UUID(0,0)))
+        .withPigments(new FrozenPigment(HexItems.DYE_PIGMENTS.get(DyeColor.RED).getDefaultStack(), new UUID(0,0)))
     );
 
 

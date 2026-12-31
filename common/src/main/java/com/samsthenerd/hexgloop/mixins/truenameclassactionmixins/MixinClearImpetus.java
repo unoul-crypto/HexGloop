@@ -43,7 +43,7 @@ public class MixinClearImpetus implements ISetImpetusKey {
             if (player == null)
                 return;
 
-            ServerWorld world = sPlayer.getWorld();
+            ServerWorld world = player.getServerWorld();
             if (world == null)
                 return;
             UUID lockUuid = TruenameLockState.getServerState(world.getServer())

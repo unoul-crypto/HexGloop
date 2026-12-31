@@ -18,7 +18,7 @@ import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.render.VertexFormat;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.client.render.item.ItemRenderer;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
@@ -193,7 +193,7 @@ public class SpokeRenderer implements Drawable{
         return curvePoints;
     }
 
-    public void drawFill(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void drawFill(DrawContext matrices, int mouseX, int mouseY, float delta){
         List<Vec3d> outerCurvePoints = getOuterCurvePoints();
         List<Vec3d> innerCurvePoints = getInnerCurvePoints();
         Tessellator tessellator = Tessellator.getInstance();
@@ -217,7 +217,7 @@ public class SpokeRenderer implements Drawable{
             bufferBuilder.vertex(outerCurvePoints.get(outI).x, outerCurvePoints.get(outI).y, 0).color(outARGB).next();
         }
 
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         RenderSystem.enableBlend();
         RenderSystem.disableCull();
         tessellator.draw();
@@ -237,7 +237,7 @@ public class SpokeRenderer implements Drawable{
     }
 
     // need to clean this up
-    public void drawOutline(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void drawOutline(DrawContext matrices, int mouseX, int mouseY, float delta){
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.getBuffer();
 
@@ -252,14 +252,14 @@ public class SpokeRenderer implements Drawable{
             bufferBuilder.vertex(point.x, point.y, 0).color(vColor).next();
         }
 
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         RenderSystem.disableCull();
         tessellator.draw();
         RenderSystem.enableCull();
     }
 
     @Override
-    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void render(DrawContext matrices, int mouseX, int mouseY, float delta){
 
         currentTime = MinecraftClient.getInstance().world.getTime() + delta;
 
@@ -272,7 +272,7 @@ public class SpokeRenderer implements Drawable{
     }
 
     // general call to render the label - override to call whichever you'd like
-    public void renderLabel(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void renderLabel(DrawContext matrices, int mouseX, int mouseY, float delta){
         // renderItemLabel(matrices, mouseX, mouseY, delta);
         // renderEntityLabel(matrices, mouseX, mouseY, delta);
         // renderTextLabel(matrices, mouseX, mouseY, delta);
@@ -281,7 +281,7 @@ public class SpokeRenderer implements Drawable{
     // some basic label renderers. feel free to override and do your own thing.
     // you may need to make new render functions like I have in RenderUtils to suit your needs
 
-    protected void renderItemLabel(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    protected void renderItemLabel(DrawContext matrices, int mouseX, int mouseY, float delta){
         if(labelItemStack == null){
             return;
         }
@@ -289,11 +289,11 @@ public class SpokeRenderer implements Drawable{
         ItemRenderer itemRenderer = MinecraftClient.getInstance().getItemRenderer();
         int labelDistToUse = (labelDist == null) ? (int)(outerRadius / 2) : labelDist;
         // RenderUtils.renderItemIcon(matrices, labelItemStack,
-        itemRenderer.renderGuiItemIcon(labelItemStack,
+        matrices.drawItem(labelItemStack,
             (int)(-8+originX+offsetX+Math.cos(midAngle)*labelDistToUse), (int)(-8+originY+offsetY+Math.sin(midAngle)*labelDistToUse));
     }
 
-    public void renderEntityLabel(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void renderEntityLabel(DrawContext matrices, int mouseX, int mouseY, float delta){
         if(labelEntity == null){
             return;
         }
@@ -304,7 +304,7 @@ public class SpokeRenderer implements Drawable{
         RenderUtils.drawEntity((int)(originX+offsetX+Math.cos(midAngle)*labelDistToUse), (int)(originY+offsetY+Math.sin(midAngle)*labelDistToUse), sizeToUse, labelEntity);
     }
 
-    public void renderTextLabel(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void renderTextLabel(DrawContext matrices, int mouseX, int mouseY, float delta){
         if(labelText == null){
             return;
         }

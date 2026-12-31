@@ -1,19 +1,20 @@
 package com.samsthenerd.hexgloop.mixins.vibrations;
 
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
-import org.objectweb.asm.Opcodes;
+import com.samsthenerd.hexgloop.misc.HexGloopGameEvents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.samsthenerd.hexgloop.misc.HexGloopGameEvents;
-
-import net.minecraft.world.event.GameEvent;
-
-@Mixin(CastingVM.class)
+@Mixin(value = CastingVM.class, remap = false)
 public class MixinCustomCastingEvent {
-    @Redirect(method = "executeIotas(Ljava/util/List;Lnet/minecraft/server/world/ServerWorld;)Lat/petrak/hexcasting/api/spell/casting/ControllerInfo;", at = @At(value = "FIELD", target = "Lnet/minecraft/world/event/GameEvent;ITEM_INTERACT_FINISH:Lnet/minecraft/world/event/GameEvent;", opcode = Opcodes.GETSTATIC))
-    private GameEvent injectCustomCastingEvent() {
-        return HexGloopGameEvents.CASTING_EVENT.get();
+    @Inject(method = "queueExecuteAndWrapIotas", at = @At("RETURN"))
+    private void hexgloop$emitCastingVibration(CallbackInfoReturnable<?> cir) {
+        var env = ((CastingVM) (Object) this).getEnv();
+        var caster = env.getCastingEntity();
+        if (caster != null) {
+            env.getWorld().emitGameEvent(caster, HexGloopGameEvents.CASTING_EVENT.get(), caster.getPos());
+        }
     }
 }

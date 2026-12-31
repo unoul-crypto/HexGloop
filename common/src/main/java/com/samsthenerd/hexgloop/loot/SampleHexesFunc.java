@@ -1,14 +1,11 @@
 package com.samsthenerd.hexgloop.loot;
 
-import at.petrak.hexcasting.common.casting.PatternRegistryManifest;
 import at.petrak.hexcasting.common.items.storage.ItemScroll;
-import at.petrak.hexcasting.xplat.IXplatAbstractions;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializationContext;
 
-import at.petrak.hexcasting.api.PatternRegistry;
-import at.petrak.hexcasting.api.casting.math.HexPattern;
+import com.samsthenerd.hexgloop.utils.patternmatching.PatternMatching;
 import at.petrak.hexcasting.common.lib.HexLootFunctions;
 import net.minecraft.item.ItemStack;
 import net.minecraft.loot.condition.LootCondition;
@@ -25,17 +22,12 @@ public class SampleHexesFunc extends ConditionalLootFunction {
     @Override
     protected ItemStack process(ItemStack stack, LootContext ctx) {
         var rand = ctx.getRandom();
-        var worldLookup = PatternRegistry.getPerWorldPatterns(ctx.getWorld());
-
-        var keys = worldLookup.keySet().stream().toList();
-        var sig = keys.get(rand.nextInt(keys.size()));
-
-        var entry = worldLookup.get(sig);
-        var opId = entry.getFirst();
-        var startDir = entry.getSecond();
+        var choices = PatternMatching.worldPatterns(ctx.getWorld());
+        if (choices.isEmpty()) return stack;
+        var entry = choices.get(rand.nextInt(choices.size()));
         var tag = new NbtCompound();
-        tag.putString(ItemScroll.TAG_OP_ID, opId.toString());
-        tag.put(ItemScroll.TAG_PATTERN, HexPattern.fromAngles(sig, startDir).serializeToNBT());
+        tag.putString(ItemScroll.TAG_OP_ID, entry.key().getValue().toString());
+        tag.put(ItemScroll.TAG_PATTERN, entry.pattern().serializeToNBT());
 
         stack.getOrCreateNbt().copyFrom(tag);
 

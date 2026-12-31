@@ -23,7 +23,7 @@ public class MixinLightningMakeGloop {
 
     @Inject(at = @At(value="INVOKE", target="net/minecraft/entity/LightningEntity.powerLightningRod ()V"), method = "tick")
     public void triggerGloopEnergizer(CallbackInfo ci){
-        World thisWorld = ((LightningEntity)(Object) this).world;
+        World thisWorld = ((LightningEntity)(Object) this).getWorld();
         BlockPos affectedPos = getAffectedBlockPos();
         BlockPos energizerPos = BlockGloopEnergizer.getNearestEnergizer(thisWorld, affectedPos);
         if(energizerPos == null){

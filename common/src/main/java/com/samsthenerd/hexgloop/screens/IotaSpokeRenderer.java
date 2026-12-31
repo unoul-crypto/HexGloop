@@ -6,7 +6,7 @@ import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker.Label;
 import com.samsthenerd.hexgloop.wheel.screen.SpokeRenderer;
 
 import at.petrak.hexcasting.common.lib.hex.HexIotaTypes;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.ColorHelper.Argb;
 import net.minecraft.util.math.Vec3d;
@@ -52,7 +52,7 @@ public class IotaSpokeRenderer extends SpokeRenderer{
     }
 
     @Override
-    public void renderLabel(MatrixStack matrices, int mouseX, int mouseY, float delta){
+    public void renderLabel(DrawContext matrices, int mouseX, int mouseY, float delta){
         Label label = iotaProvider.getLabelMaker().getLabel(iotaIndex+1);
         if(label == null) {
             return;

@@ -39,7 +39,7 @@ public abstract class MixinLociAtHome implements ILociHandler {
         for (int step = 0; step < maxSteps; step++) {
             hexgloop$tracker.enter(impetus, state);
             if (!original.call(state, impetus)) return false;
-            int base = ((MixinCirclePath)(Object)state).hexgloop$baseTickSpeed();
+            int base = ((MixinCircleSpeed)(Object)state).hexgloop$baseTickSpeed();
             hexgloop$delay = hexgloop$tracker.delay(impetus, base);
             if (hexgloop$delay >= 0) return true;
         }

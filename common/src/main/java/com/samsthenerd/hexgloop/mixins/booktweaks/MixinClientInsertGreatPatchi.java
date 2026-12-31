@@ -1,89 +1,58 @@
 package com.samsthenerd.hexgloop.mixins.booktweaks;
 
-import at.petrak.hexcasting.xplat.IXplatAbstractions;
-import java.util.ArrayList;
-import java.util.List;
-
-import net.minecraft.client.gui.DrawContext;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
+import at.petrak.hexcasting.api.casting.iota.PatternIota;
+import at.petrak.hexcasting.api.casting.math.HexPattern;
+import at.petrak.hexcasting.interop.patchouli.AbstractPatternComponent;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.datafixers.util.Pair;
 import com.samsthenerd.hexgloop.misc.clientgreatbook.GreatBook;
 import com.samsthenerd.hexgloop.misc.clientgreatbook.PatternCompGetter;
-
-import at.petrak.hexcasting.api.casting.math.HexCoord;
-import at.petrak.hexcasting.api.casting.math.HexPattern;
-import at.petrak.hexcasting.client.render.RenderLib;
-import at.petrak.hexcasting.interop.patchouli.AbstractPatternComponent;
-import at.petrak.hexcasting.interop.utils.PatternDrawingUtil;
-import at.petrak.hexcasting.interop.utils.PatternEntry;
-import net.minecraft.util.math.Vec2f;
+import java.util.List;
+import java.util.stream.Collectors;
+import net.minecraft.client.MinecraftClient;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.IComponentRenderContext;
 
-@Mixin(AbstractPatternComponent.class)
-public abstract class MixinClientInsertGreatPatchi implements PatternCompGetter {
+@Mixin(value = AbstractPatternComponent.class, remap = false)
+public abstract class MixinClientInsertGreatPatchi implements PatternCompGetter, ICustomComponent {
+    @Shadow private transient List<HexPattern> patterns;
+    @Shadow public abstract boolean showStrokeOrder();
 
-    @Shadow
-    protected transient float hexSize;
-    @Shadow
-    private transient List<PatternEntry> patterns;
-
-    @Shadow
-    public boolean showStrokeOrder(){
-        throw new AssertionError();
+    @Unique
+    private HexPattern hexgloop$knownPattern() {
+        if ((Object) this instanceof MixinClientAccessLookupPatternComp lookup && !lookup.getStrokeOrder()) {
+            return GreatBook.INSTANCE.getPattern(lookup.getOpName());
+        }
+        return null;
     }
 
-    private HexPattern savedGreatPattern;
-
-    @Inject(
-        method = "render",
-        at=@At("HEAD")
-    )
-    public void checkForPatternUpdate(DrawContext graphics, IComponentRenderContext context,
-        float pticks, int mouseX, int mouseY, CallbackInfo ci){
-        // make sure it's only a lookup pattern with a great pattern
-        if(((Object)this) instanceof MixinClientAccessLookupPatternComp lpComp && !lpComp.getStrokeOrder()){
-            HexPattern newPattern = GreatBook.INSTANCE.getPattern(lpComp.getOpName());
-            if(newPattern != null && !newPattern.equals(savedGreatPattern)){
-                savedGreatPattern = newPattern; // save it here
-                // just yoink from base
-                var data = PatternDrawingUtil.loadPatterns(
-                List.of(new Pair<HexPattern, HexCoord>(newPattern, HexCoord.getOrigin())), RenderLib.DEFAULT_READABILITY_OFFSET, RenderLib.DEFAULT_LAST_SEGMENT_LEN_PROP);
-                this.hexSize = data.hexSize();
-                this.patterns = data.patterns();
-            }
-            // restore the original
-            if(savedGreatPattern != null && newPattern == null){
-                savedGreatPattern = null;
-                var entry = IXplatAbstractions.INSTANCE.getActionRegistry().get(lpComp.getOpName());
-                var data = PatternDrawingUtil.loadPatterns(
-                    List.of(new Pair<>(entry.prototype(), HexCoord.getOrigin())), 0f, 1f);
-                this.hexSize = data.hexSize();
-                this.patterns = data.patterns();
-            }
-        }
+    @ModifyExpressionValue(method = "render", at = @At(value = "FIELD",
+            target = "Lat/petrak/hexcasting/interop/patchouli/AbstractPatternComponent;patterns:Ljava/util/List;"))
+    private List<HexPattern> hexgloop$renderKnownPattern(List<HexPattern> original) {
+        HexPattern known = hexgloop$knownPattern();
+        return known == null ? original : List.of(known);
     }
 
-    @ModifyExpressionValue(
-        method="render",
-        at=@At(value="INVOKE", target="at/petrak/hexcasting/interop/patchouli/AbstractPatternComponent.showStrokeOrder ()Z")
-    )
-    public boolean modifyShowStrokeOrder(boolean original){
-        return original || savedGreatPattern != null;
+    @ModifyExpressionValue(method = "render", at = @At(value = "INVOKE",
+            target = "Lat/petrak/hexcasting/interop/patchouli/AbstractPatternComponent;showStrokeOrder()Z"))
+    private boolean hexgloop$showKnownOrder(boolean original) {
+        return original || hexgloop$knownPattern() != null;
     }
 
-    public List<HexPattern> getCopyablePatterns(){
-        if(savedGreatPattern != null){
-            return List.of(savedGreatPattern);
-        }
-        if(!showStrokeOrder()){
-            return new ArrayList<HexPattern>();
-        }
-        return patterns.stream().map(PatternEntry::pattern).toList();
+    public List<HexPattern> getCopyablePatterns() {
+        HexPattern known = hexgloop$knownPattern();
+        if (known != null) return List.of(known);
+        return showStrokeOrder() ? patterns : List.of();
+    }
+
+    @Override
+    public boolean mouseClicked(IComponentRenderContext context, double mouseX, double mouseY, int button) {
+        String text = getCopyablePatterns().stream().map(p -> new PatternIota(p).display().getString())
+                .collect(Collectors.joining(" "));
+        if (!text.isEmpty()) MinecraftClient.getInstance().keyboard.setClipboard(text);
+        return ICustomComponent.super.mouseClicked(context, mouseX, mouseY, button);
     }
 }

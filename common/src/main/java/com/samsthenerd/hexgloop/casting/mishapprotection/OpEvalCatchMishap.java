@@ -3,7 +3,6 @@ package com.samsthenerd.hexgloop.casting.mishapprotection;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import at.petrak.hexcasting.common.casting.actions.eval.OpEval;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
-import at.petrak.hexcasting.api.casting.eval.vm.FrameFinishEval;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -15,8 +14,7 @@ public class OpEvalCatchMishap implements Action {
    @NotNull
    public static final OpEvalCatchMishap INSTANCE = new OpEvalCatchMishap();
 
-   public static FrameFinishEval CATCHY_INSTANCE = ((ICatchyFrameEval)(Object)
-        ((ICatchyFrameEval)(Object)(FrameFinishEval.INSTANCE)).initFromInstance()).setCatchy(true);
+
 
    private OpEvalCatchMishap() {
    }
@@ -26,7 +24,7 @@ public class OpEvalCatchMishap implements Action {
        // Preserve Hex Casting's instruction conversion, operation cost and tail calls.
        OperationResult result = OpEval.INSTANCE.operate(env, image, continuation);
        SpellContinuation.NotDone evaluation = (SpellContinuation.NotDone) result.getNewContinuation();
-       SpellContinuation guarded = evaluation.getNext().pushFrame(CATCHY_INSTANCE).pushFrame(evaluation.getFrame());
+       SpellContinuation guarded = evaluation.getNext().pushFrame(CatchMishapFrame.INSTANCE).pushFrame(evaluation.getFrame());
        return new OperationResult(result.getNewImage(), result.getSideEffects(), guarded, result.getSound());
    }
 }

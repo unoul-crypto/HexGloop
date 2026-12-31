@@ -12,7 +12,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.Items;
@@ -174,7 +174,7 @@ public class AbstractContextWheelScreen extends Screen{
     }
 
     @Override
-    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
+    public void render(DrawContext matrices, int mouseX, int mouseY, float delta) {
         currentTime = MinecraftClient.getInstance().world.getTime() + delta;
         updateSelectedSection(mouseX, mouseY);
         super.render(matrices, mouseX, mouseY, delta);
@@ -184,15 +184,15 @@ public class AbstractContextWheelScreen extends Screen{
         tryRenderTooltip(matrices, mouseX, mouseY);
     }
 
-    public void tryRenderTooltip(MatrixStack matrices, int mouseX, int mouseY){
+    public void tryRenderTooltip(DrawContext matrices, int mouseX, int mouseY){
         if(selectedSection != -1 && (currentTime - lastStateChange) >= tooltipTickDelay){
             doRenderTooltip(matrices, mouseX, mouseY);
         }
     }
 
     // override this to change the tooltip
-    protected void doRenderTooltip(MatrixStack matrices, int mouseX, int mouseY){
-        this.renderTooltip(matrices, Text.of("tooltip for section " + selectedSection), mouseX, mouseY);
+    protected void doRenderTooltip(DrawContext matrices, int mouseX, int mouseY){
+        matrices.drawTooltip(textRenderer, Text.of("tooltip for section " + selectedSection), mouseX, mouseY);
     }
 
     public boolean shouldPause() {

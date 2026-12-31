@@ -23,7 +23,7 @@ import dev.architectury.platform.Platform;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
@@ -96,7 +96,7 @@ public class LabelTypes {
             return new PatternLabel(pattern);
         })
     );
-    
+
 
     public static class TextLabel implements Label{
         public Text text;
@@ -106,7 +106,7 @@ public class LabelTypes {
         }
 
         @Override
-        public void render(MatrixStack matrices, int x, int y, int width, int height){
+        public void render(DrawContext matrices, int x, int y, int width, int height){
             TextRenderer textRenderer = MinecraftClient.getInstance().textRenderer;
             List<OrderedText> lines = textRenderer.wrapLines(text, width);
             int totalHeight = textRenderer.fontHeight * lines.size();
@@ -117,7 +117,7 @@ public class LabelTypes {
             }
             int xOffset = (width - maxWidth) / 2;
             for(OrderedText line : lines){
-                textRenderer.draw(matrices, line, x + xOffset - width/2, y + yOffset - height /2 + textRenderer.fontHeight/2, 0xFFFFFF);
+                matrices.drawText(textRenderer, line, x + xOffset - width/2, y + yOffset - height /2 + textRenderer.fontHeight/2, 0xFFFFFF, false);
                 yOffset += textRenderer.fontHeight;
             }
         }
@@ -143,7 +143,7 @@ public class LabelTypes {
         }
 
         @Override
-        public void render(MatrixStack matrices, int x, int y, int width, int height){
+        public void render(DrawContext matrices, int x, int y, int width, int height){
             int size = Math.min(width, height);
             GloopyRenderUtils.renderGuiItemIcon(stack, x-size/2, y-size/2, size);
         }
@@ -179,7 +179,7 @@ public class LabelTypes {
         }
 
         @Override
-        public void render(MatrixStack matrices, int x, int y, int width, int height){
+        public void render(DrawContext matrices, int x, int y, int width, int height){
             int size = (int)Math.min(width/entity.getWidth(), height/entity.getHeight());
             RenderUtils.drawEntity(x, y+height/2, size, entity);
         }
@@ -226,8 +226,8 @@ public class LabelTypes {
         }
 
         @Override
-        public void render(MatrixStack matrices, int x, int y, int width, int height){
-            GloopyRenderUtils.drawPattern(matrices, pattern, width, height, x, y, 
+        public void render(DrawContext matrices, int x, int y, int width, int height){
+            GloopyRenderUtils.drawPattern(matrices.getMatrices(), pattern, width, height, x, y,
                 options.outerColor == null ? 0xFF_FFFFFF : options.outerColor.intValue(),
                 options.innerColorMain == null ? 0xFF_FFFFFF : options.innerColorMain.intValue(),
                 options.innerColorAccent == null ? 0xFF_FFFFFF : options.innerColorAccent.intValue(),

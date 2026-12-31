@@ -21,8 +21,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.hud.InGameHud;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.render.item.ItemRenderer;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -44,15 +43,11 @@ public class MixinClientHotbarOverlays {
 
     @Shadow
     @Final
-    private ItemRenderer itemRenderer;
-
-    @Shadow
-    @Final
     private MinecraftClient client;
 
-    @Inject(method="renderHotbarItem(IIFLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/item/ItemStack;I)V",
+    @Inject(method="renderHotbarItem",
     at=@At("RETURN"))
-    private void renderHotbarOverlay(int x, int y, float tickDelta, PlayerEntity player, ItemStack stack, int seed,
+    private void renderHotbarOverlay(DrawContext context, int x, int y, float tickDelta, PlayerEntity player, ItemStack stack, int seed,
     CallbackInfo ci){
         // diagonstics:
         if(stack.getItem() instanceof ItemHandMirror mirrorItem){
@@ -89,14 +84,13 @@ public class MixinClientHotbarOverlays {
             // probably want to render item while we're here too ? - just yoinked from original but without the bobbing stuff because wtf is that
             trackedStack = trackedStack.copy(); // so we don't accidentally change the nbt of the actual item
             trackedStack.setSubNbt(SyncedItemHandling.IS_REFLECTED_TAG, NbtDouble.of(1));
-            itemRenderer.renderInGuiWithOverrides(player, trackedStack, x, y, seed);
-            RenderSystem.setShader(GameRenderer::getPositionColorShader);
-            itemRenderer.renderGuiItemOverlay(client.textRenderer, trackedStack, x, y);
+            context.drawItem(player, trackedStack, x, y, seed);
+            context.drawItemInSlot(client.textRenderer, trackedStack, x, y);
         }
     }
 
     // so it renders the offhand slot even if it's technically empty
-    @WrapOperation(method="renderHotbar(FLnet/minecraft/client/util/math/MatrixStack;)V",
+    @WrapOperation(method="renderHotbar",
     at=@At(value="INVOKE", target = "net/minecraft/item/ItemStack.isEmpty ()Z"))
     private boolean plsRenderOffhand(ItemStack stack, Operation<Boolean> original){
         if(ClientUtils.shouldShowReflected() && ((Object)client.player) instanceof IShallowMirrorBinder shallowBinder){
@@ -109,37 +103,37 @@ public class MixinClientHotbarOverlays {
     }
 
 
-    @WrapOperation(method="renderHotbarItem(IIFLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/item/ItemStack;I)V",
-    at=@At(value="INVOKE", target="net/minecraft/client/render/item/ItemRenderer.renderInGuiWithOverrides (Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;III)V"))
-    private void renderReflectedItem(ItemRenderer thisItemRenderer, LivingEntity entity, ItemStack stack, int x, int y, int seed, Operation<Void> original){
+    @WrapOperation(method="renderHotbarItem",
+    at=@At(value="INVOKE", target="Lnet/minecraft/client/gui/DrawContext;drawItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;III)V"))
+    private void renderReflectedItem(DrawContext context, LivingEntity entity, ItemStack stack, int x, int y, int seed, Operation<Void> original){
         ItemStack itemToRender = stack;
         if(ClientUtils.shouldShowReflected() && !stack.isEmpty() && stack.getItem() instanceof ItemHandMirror mirrorItem){
             if(mirrorItem.isMirrorActivated(stack)){
                 ItemStack maybeItemToRender = mirrorItem.getMirroredItemStack(stack);
                 if(maybeItemToRender != null && !maybeItemToRender.isEmpty()){
-                    itemToRender = maybeItemToRender;
+                    itemToRender = maybeItemToRender.copy();
                     itemToRender.setSubNbt(SyncedItemHandling.IS_REFLECTED_TAG, NbtDouble.of(1));
                 }
             }
         }
         // need to handle empty hand reflection somewhere else since this won't even be called if it's empty
-        original.call(thisItemRenderer, entity, itemToRender, x, y, seed);
+        original.call(context, entity, itemToRender, x, y, seed);
     }
 
-    @WrapOperation(method="renderHotbarItem(IIFLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/item/ItemStack;I)V",
-    at=@At(value="INVOKE", target="net/minecraft/client/render/item/ItemRenderer.renderGuiItemOverlay (Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/item/ItemStack;II)V"))
-    private void renderReflectedItemOverlay(ItemRenderer thisItemRenderer, TextRenderer thisTextRenderer, ItemStack stack, int x, int y, Operation<Void> original){
+    @WrapOperation(method="renderHotbarItem",
+    at=@At(value="INVOKE", target="Lnet/minecraft/client/gui/DrawContext;drawItemInSlot(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/item/ItemStack;II)V"))
+    private void renderReflectedItemOverlay(DrawContext context, TextRenderer thisTextRenderer, ItemStack stack, int x, int y, Operation<Void> original){
         ItemStack itemToRender = stack;
         if(ClientUtils.shouldShowReflected() && !stack.isEmpty() && stack.getItem() instanceof ItemHandMirror mirrorItem){
             if(mirrorItem.isMirrorActivated(stack)){
                 ItemStack maybeItemToRender = mirrorItem.getMirroredItemStack(stack);
                 if(maybeItemToRender != null && !maybeItemToRender.isEmpty()){
-                    itemToRender = maybeItemToRender;
+                    itemToRender = maybeItemToRender.copy();
                     itemToRender.setSubNbt(SyncedItemHandling.IS_REFLECTED_TAG, NbtDouble.of(1));
                 }
             }
         }
-        original.call(thisItemRenderer, thisTextRenderer, itemToRender, x, y);
+        original.call(context, thisTextRenderer, itemToRender, x, y);
     }
 
 }

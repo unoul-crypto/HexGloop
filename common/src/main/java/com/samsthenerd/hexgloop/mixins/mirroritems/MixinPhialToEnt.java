@@ -10,23 +10,23 @@ import com.samsthenerd.hexgloop.casting.mirror.SyncedItemHandling;
 
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.server.network.ServerPlayerEntity;
+import java.util.function.Predicate;
 import net.minecraft.util.Hand;
 
-@Mixin(targets = "at/petrak/hexcasting/common/casting/operators/spells/OpMakeBattery$Spell")
+@Mixin(targets = "at.petrak.hexcasting.common.casting.actions.spells.OpMakeBattery$Spell", remap = false)
 public class MixinPhialToEnt {
-    @WrapOperation(method = "cast(Lat/petrak/hexcasting/api/spell/casting/CastingEnvironment)V",
-    at=@At(value="INVOKE", target="net/minecraft/server/network/ServerPlayerEntity.setStackInHand (Lnet/minecraft/util/Hand;Lnet/minecraft/item/ItemStack;)V"))
-    public void redirectSetHandStackPhial(ServerPlayerEntity player, Hand hand, ItemStack stack, Operation<?> original, CastingEnvironment context){
-        ItemStack altStack = SyncedItemHandling.getAlternateHandStack(player, hand, context);
-        if(altStack != null){
-            ItemEntity ent = SyncedItemHandling.getAlternateEntity(player, hand, context);
-            if(ent != null){
-                // probably fine ?
-                ent.setStack(stack);
-                return;
+    @WrapOperation(method = "cast", at = @At(value = "INVOKE",
+            target = "Lat/petrak/hexcasting/api/casting/eval/CastingEnvironment;replaceItem(Ljava/util/function/Predicate;Lnet/minecraft/item/ItemStack;Lnet/minecraft/util/Hand;)Z"))
+    private boolean hexgloop$replacePhial(CastingEnvironment env, Predicate<ItemStack> matches,
+                                         ItemStack stack, Hand hand, Operation<Boolean> original) {
+        var caster = env.getCastingEntity();
+        if (caster != null && hand != null) {
+            ItemEntity entity = SyncedItemHandling.getAlternateEntity(caster, hand, env);
+            if (entity != null && matches.test(entity.getStack())) {
+                entity.setStack(stack);
+                return true;
             }
         }
-        original.call(player, hand, stack);
+        return original.call(env, matches, stack, hand);
     }
 }

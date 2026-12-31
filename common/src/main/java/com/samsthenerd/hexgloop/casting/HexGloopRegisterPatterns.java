@@ -3,6 +3,8 @@ package com.samsthenerd.hexgloop.casting;
 import at.petrak.hexcasting.api.casting.ActionRegistryEntry;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.common.lib.HexRegistries;
+import at.petrak.hexcasting.api.casting.eval.vm.ContinuationFrame;
+import com.samsthenerd.hexgloop.casting.mishapprotection.CatchMishapFrame;
 import com.samsthenerd.hexgloop.HexGloop;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -53,6 +55,10 @@ public class HexGloopRegisterPatterns {
         DeferredRegister.create(HexRegistries.ACTION, HexGloop.MOD_ID);
 
     public static void registerPatterns(IEventBus modBus) {
+        DeferredRegister<ContinuationFrame.Type<?>> frames =
+                DeferredRegister.create(HexRegistries.CONTINUATION_TYPE, HexGloop.MOD_ID);
+        frames.register("catch_mishap", () -> CatchMishapFrame.TYPE);
+        frames.register(modBus);
         ACTIONS.register(modBus);
         registerItemDependentPatterns();
         registerTrinketyFociiPatterns();

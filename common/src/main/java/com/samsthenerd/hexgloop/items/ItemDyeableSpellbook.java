@@ -1,30 +1,20 @@
 package com.samsthenerd.hexgloop.items;
 
-import at.petrak.hexcasting.common.casting.PatternRegistryManifest;
-import at.petrak.hexcasting.common.lib.hex.HexActions;
-import at.petrak.hexcasting.server.ScrungledPatternsSave;
-import java.util.Map;
-import java.util.Map.Entry;
 
-import com.mojang.datafixers.util.Pair;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker;
 
-import at.petrak.hexcasting.api.PatternRegistry;
+import at.petrak.hexcasting.api.HexAPI;
+import com.samsthenerd.hexgloop.utils.patternmatching.PatternMatching;
 import at.petrak.hexcasting.api.casting.iota.PatternIota;
-import at.petrak.hexcasting.api.casting.math.HexDir;
-import at.petrak.hexcasting.api.casting.math.HexPattern;
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.DyeableItem;
-import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.TypedActionResult;
-import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.world.World;
 
 public class ItemDyeableSpellbook extends ItemSpellbook implements DyeableItem{
@@ -61,15 +51,11 @@ public class ItemDyeableSpellbook extends ItemSpellbook implements DyeableItem{
         if(!(stack.getItem() instanceof LabelyItem lItem)) return super.use(world, user, hand);
         if(world instanceof ServerWorld sWorld && stack.getNbt() != null 
         && stack.getNbt().contains(GREAT_HOLDER_TAG) && stack.getNbt().getBoolean(GREAT_HOLDER_TAG)){
-            // want to update it
-            // TODO: I think this is the new way of accessing per world spells/patterns although
-            //   probably gonna need to make a mixin to expose the map directly
-            Map<String, Pair<Identifier, HexDir>> allGreatSpells = ScrungledPatternsSave.open(sWorld);
-            for(Entry<String, Pair<Identifier, HexDir>> greatSpell : allGreatSpells.entrySet()){
-                HexPattern thisPattern = HexPattern.fromAngles(greatSpell.getKey(), greatSpell.getValue().getSecond());
-                PatternIota thisIotaPattern = new PatternIota(thisPattern);
+            var allGreatSpells = PatternMatching.worldPatterns(sWorld);
+            for (var greatSpell : allGreatSpells) {
+                PatternIota thisIotaPattern = new PatternIota(greatSpell.pattern());
                 writeDatum(stack, thisIotaPattern);
-                stack.setCustomName(PatternRegistry.lookupPattern(greatSpell.getValue().getFirst()).action().getDisplayName());
+                stack.setCustomName(HexAPI.instance().getActionI18n(greatSpell.key(), true));
                 lItem.putLabel(stack, LabelMaker.fromIota(thisIotaPattern).toNbt());
                 setSealed(stack, true);
                 inventoryTick(stack, world, user, hand == Hand.MAIN_HAND ? user.getInventory().selectedSlot : PlayerInventory.OFF_HAND_SLOT, false);
