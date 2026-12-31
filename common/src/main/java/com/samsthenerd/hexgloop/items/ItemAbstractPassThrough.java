@@ -83,7 +83,7 @@ public abstract class ItemAbstractPassThrough extends Item{
             // have to recreate it since the getter is protected on ItemUsageContext
             BlockHitResult hitResult = new BlockHitResult(context.getHitPos(), context.getSide(), context.getBlockPos(), context.hitsInsideBlock());
             // need a new one so it uses the storedItem stack
-            ItemUsageContext newContext = new ItemUsageContext(context.getWorld(), context.getPlayer(), context.getHand(), ctx.storedItemRef, hitResult);
+            ItemUsageContext newContext = new ItemUsageContext(context.getWorld(), context.getPlayer(), context.getHand(), ctx.storedItemRef, hitResult) {};
             ActionResult result = ctx.storedItemRef.useOnBlock(newContext);
             return new Pair<>(result, PTU_YIELD_CHECK_MARKER);
         });
@@ -215,7 +215,7 @@ public abstract class ItemAbstractPassThrough extends Item{
     }
 
     public static boolean isMarker(ItemStack stack){
-        return stack.isItemEqual(PTU_YIELD_CHECK_MARKER) && stack.getNbt() != null && stack.getNbt().getBoolean("ptu_yield_check_marker");
+        return ItemStack.areItemsEqual(stack, PTU_YIELD_CHECK_MARKER) && stack.getNbt() != null && stack.getNbt().getBoolean("ptu_yield_check_marker");
     }
 
     // an abstracting class for the pass through use functions.

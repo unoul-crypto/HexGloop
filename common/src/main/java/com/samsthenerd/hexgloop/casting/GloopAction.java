@@ -12,8 +12,12 @@ public final class GloopAction {
 
     /** Replace only the stack. Preserve escaped iotas, parenthesis state and addon data. */
     public static OperationResult withStack(CastingImage image, List<Iota> stack, SpellContinuation continuation) {
-        var next = image.copy(stack, image.getParenCount(), image.getParenthesized(),
-            image.getEscapeNext(), image.getOpsConsumed(), image.getUserData());
+        var next = replaceStack(image, stack);
         return new OperationResult(next.withUsedOp(), List.of(), continuation, HexEvalSounds.NORMAL_EXECUTE);
+    }
+
+    public static CastingImage replaceStack(CastingImage image, List<Iota> stack) {
+        return image.copy(stack, image.getParenCount(), image.getParenthesized(),
+            image.getEscapeNext(), image.getOpsConsumed(), image.getUserData());
     }
 }

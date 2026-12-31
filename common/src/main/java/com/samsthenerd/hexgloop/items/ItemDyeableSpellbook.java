@@ -38,17 +38,14 @@ public class ItemDyeableSpellbook extends ItemSpellbook implements DyeableItem{
         return DyeableItem.super.getColor(stack);
     }
 
-    @Override
-    public void appendStacks(ItemGroup group, DefaultedList<ItemStack> stacks) {
-        super.appendStacks(group, stacks);
-        if(group == HexGloopItems.HEX_GLOOP_GROUP){
-            ItemStack stack = new ItemStack(this);
-            stack.getOrCreateNbt().putBoolean(GREAT_HOLDER_TAG, true);
-            setColor(stack, 0x837b67);
-            stack.setCustomName(Text.of("Ancient Spellbook (Right Click To Activate)"));
-            stacks.add(stack);
-        }
+    public ItemStack ancientSpellbook() {
+        ItemStack stack = new ItemStack(this);
+        stack.getOrCreateNbt().putBoolean(GREAT_HOLDER_TAG, true);
+        setColor(stack, 0x837b67);
+        stack.setCustomName(Text.translatable("item.hexgloop.ancient_spellbook"));
+        return stack;
     }
+
 
     // gets the iota color -- ok guess this doesn't work either. just hard crashes. just use the one in utils
     // this will be staying as a monument to our failures though

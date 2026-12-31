@@ -8,13 +8,13 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 public class ItemSimpleMediaProvider extends Item{
-    protected int mediaAmt;
+    protected long mediaAmt;
     private boolean grabFromInventory;
     private int priority;
 
     public static final Set<ItemSimpleMediaProvider> allSimpleMediaItems = new HashSet<>();
 
-    public ItemSimpleMediaProvider(Item.Settings settings, int mediaAmt, boolean grabFromInventory, int priority){
+    public ItemSimpleMediaProvider(Item.Settings settings, long mediaAmt, boolean grabFromInventory, int priority){
         super(settings);
         this.mediaAmt = mediaAmt;
         this.grabFromInventory = grabFromInventory;
@@ -22,11 +22,11 @@ public class ItemSimpleMediaProvider extends Item{
         allSimpleMediaItems.add(this);
     }
 
-    public ItemSimpleMediaProvider(Item.Settings settings, int mediaAmt){
+    public ItemSimpleMediaProvider(Item.Settings settings, long mediaAmt){
         this(settings, mediaAmt, true, ADMediaHolder.CHARGED_AMETHYST_PRIORITY);
     }
 
-    public ItemSimpleMediaProvider(Item.Settings settings, int mediaAmt, int priority){
+    public ItemSimpleMediaProvider(Item.Settings settings, long mediaAmt, int priority){
         this(settings, mediaAmt, true, priority);
     }
 
@@ -34,7 +34,7 @@ public class ItemSimpleMediaProvider extends Item{
         return grabFromInventory;
     }
 
-    public int getMediaAmount(){
+    public long getMediaAmount(){
         return mediaAmt;
     }
 
@@ -42,15 +42,15 @@ public class ItemSimpleMediaProvider extends Item{
         return priority;
     }
 
-    public int getMedia(ItemStack stack){
+    public long getMedia(ItemStack stack){
         return mediaAmt * stack.getCount();
     }
 
-    public int getMaxMedia(ItemStack stack){
+    public long getMaxMedia(ItemStack stack){
         return mediaAmt * stack.getMaxCount();
     }
 
-    public void setMedia(ItemStack stack, int media){
+    public void setMedia(ItemStack stack, long media){
         // no
     }
 
@@ -66,19 +66,19 @@ public class ItemSimpleMediaProvider extends Item{
         return false;
     }
 
-    public int withdrawMedia(ItemStack stack, int cost, boolean simulate) {
-        int mediaHere = getMedia(stack);
+    public long withdrawMedia(ItemStack stack, long cost, boolean simulate) {
+        long mediaHere = getMedia(stack);
         if (cost < 0) {
             cost = mediaHere;
         }
-        int realCost = Math.min(cost, mediaHere);
+        long realCost = Math.min(cost, mediaHere);
         if (!simulate) {
             stack.decrement((int) Math.ceil(realCost / (double)mediaAmt));
         }
         return realCost;
     }
 
-    public int insertMedia(ItemStack stack, int amount, boolean simulate) {
+    public long insertMedia(ItemStack stack, long amount, boolean simulate) {
         return 0; // no don't do that 
     }
 
@@ -96,17 +96,17 @@ public class ItemSimpleMediaProvider extends Item{
         }
 
         @Override
-        public int getMedia() {
+        public long getMedia() {
             return providerItem.getMedia(innerStack);
         }
 
         @Override
-        public int getMaxMedia() {
+        public long getMaxMedia() {
             return getMedia();
         }
 
         @Override
-        public void setMedia(int media) {
+        public void setMedia(long media) {
             providerItem.setMedia(innerStack, media);
         }
 
@@ -131,7 +131,7 @@ public class ItemSimpleMediaProvider extends Item{
         }
 
         @Override
-        public int withdrawMedia(int cost, boolean simulate) {
+        public long withdrawMedia(long cost, boolean simulate) {
             return providerItem.withdrawMedia(innerStack, cost, simulate);
         }
     }

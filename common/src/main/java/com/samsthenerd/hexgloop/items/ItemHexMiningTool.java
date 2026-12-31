@@ -1,6 +1,8 @@
 package com.samsthenerd.hexgloop.items;
 
+import com.samsthenerd.hexgloop.casting.GloopAction;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
+import at.petrak.hexcasting.api.casting.eval.env.PackagedItemCastEnv;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +62,7 @@ public class ItemHexMiningTool extends ItemHexTool implements IExtendedEnchantab
             // should probably also do extra damage here ? - i don't think it'll stack with the other damage because of iframes or whatever ?
             // hm, might be neat if it scaled to do more damage for more media, but idk if that should be based on max media size or just the amount ?
             float enchantmentDamage = EnchantmentHelper.getAttackDamage(stack, target.getGroup());
-            target.damage(DamageSource.MAGIC, realAttackDamage + enchantmentDamage);
+            target.damage(target.getDamageSources().magic(), realAttackDamage + enchantmentDamage);
             if(!(target.getWorld() instanceof ServerWorld sWorld)) return false;
             if(!(attacker instanceof ServerPlayerEntity sPlayer)) return false;
             if(castOnAttack){
@@ -68,14 +70,14 @@ public class ItemHexMiningTool extends ItemHexTool implements IExtendedEnchantab
                 if (instrs == null) {
                     return false;
                 }
-                var ctx = new CastingEnvironment(sPlayer, attacker.getStackInHand(Hand.MAIN_HAND) == stack ? Hand.MAIN_HAND : Hand.OFF_HAND, CastingEnvironment.CastSource.PACKAGED_HEX);
+                var ctx = new PackagedItemCastEnv(sPlayer, attacker.getStackInHand(Hand.MAIN_HAND) == stack ? Hand.MAIN_HAND : Hand.OFF_HAND);
                 if(((Object)ctx) instanceof IContextHelper ctxHelper){
                     ctxHelper.setCastingItem(stack);
                 }
-                var harness = new CastingVM(ctx);
-                harness.setStack(new ArrayList<Iota>(List.of(new EntityIota(target))));
+                var harness = CastingVM.empty(ctx);
+                harness.setImage(GloopAction.replaceStack(harness.getImage(), new ArrayList<Iota>(List.of(new EntityIota(target)))));
                 
-                var info = harness.executeIotas(instrs, sWorld);
+                var info = harness.queueExecuteAndWrapIotas(instrs, sWorld);
             }
             sPlayer.incrementStat(Stats.USED.getOrCreateStat(this));
             return true;
@@ -96,17 +98,17 @@ public class ItemHexMiningTool extends ItemHexTool implements IExtendedEnchantab
             if (instrs == null) {
                 return false;
             }
-            var ctx = new CastingEnvironment(sPlayer, miner.getStackInHand(Hand.MAIN_HAND) == stack ? Hand.MAIN_HAND : Hand.OFF_HAND, CastingEnvironment.CastSource.PACKAGED_HEX);
+            var ctx = new PackagedItemCastEnv(sPlayer, miner.getStackInHand(Hand.MAIN_HAND) == stack ? Hand.MAIN_HAND : Hand.OFF_HAND);
             if(((Object)ctx) instanceof IContextHelper ctxHelper){
                 ctxHelper.setCastingItem(stack);
             }
-            var harness = new CastingVM(ctx);
-            harness.setStack(new ArrayList<Iota>(
+            var harness = CastingVM.empty(ctx);
+            harness.setImage(GloopAction.replaceStack(harness.getImage(), new ArrayList<Iota>(
                 List.of(new Vec3Iota(new Vec3d(pos.getX(), pos.getY(), pos.getZ())))
-            ));
+            )));
             
             ((ICADHarnessStorage)(Object)sPlayer).addHarness(harness);
-            var info = harness.executeIotas(instrs, sWorld);
+            var info = harness.queueExecuteAndWrapIotas(instrs, sWorld);
             ((ICADHarnessStorage)(Object)sPlayer).removeHarness(harness);
             sPlayer.incrementStat(Stats.USED.getOrCreateStat(this));
             return true;

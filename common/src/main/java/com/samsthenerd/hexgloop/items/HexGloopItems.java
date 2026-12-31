@@ -72,7 +72,7 @@ public class HexGloopItems{
     public static final RegistrySupplier<Item> SLATE_BOWL = item("slate_bowl", 
         () -> new Item(defaultSettings()));
 
-    public static final int HEX_SNACK_MEDIA = MediaConstants.DUST_UNIT / 2;
+    public static final long HEX_SNACK_MEDIA = MediaConstants.DUST_UNIT / 2;
 
     public static final RegistrySupplier<Item> HEX_SNACK = item("hex_snack",
         () -> new ItemSimpleMediaProvider(defaultSettings().food((new FoodComponent.Builder()).hunger(2).saturationModifier(0.5f).snack().build()),
@@ -188,14 +188,26 @@ public class HexGloopItems{
 	}
 
     public static Item.Settings defaultSettings(){
-        return new Item.Settings().group(HEX_GLOOP_GROUP);
+        return new Item.Settings();
     }
 
-    public static final ItemGroup HEX_GLOOP_GROUP = CreativeTabRegistry.create(
-		new Identifier(HexGloop.MOD_ID, "general"),
-		() -> GLOOP_ITEM.get().getDefaultStack());
+    private static final DeferredRegister<ItemGroup> GROUPS =
+        DeferredRegister.create(HexGloop.MOD_ID, RegistryKeys.ITEM_GROUP);
+    public static final RegistrySupplier<ItemGroup> HEX_GLOOP_GROUP = GROUPS.register("general", () ->
+        CreativeTabRegistry.create(builder -> builder
+            .displayName(net.minecraft.text.Text.translatable("itemGroup.hexgloop.general"))
+            .icon(() -> GLOOP_ITEM.get().getDefaultStack())
+            .entries((context, entries) -> {
+                for (var registered : items) {
+                    Item item = registered.get();
+                    if (item instanceof ItemMindJar) continue; // Needs stored villager data.
+                    entries.add(item.getDefaultStack());
+                    if (item instanceof ItemDyeableSpellbook book) entries.add(book.ancientSpellbook());
+                }
+            })));
 
-    public static void register(){
+    public static void register() {
         items.register();
+        GROUPS.register();
     }
 }

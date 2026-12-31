@@ -16,7 +16,6 @@ import com.samsthenerd.hexgloop.casting.wehavelociathome.ILociHandler;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.modules.IItemProviderLocus;
 import com.samsthenerd.hexgloop.mixins.lociathome.MixinWeirdChestStatics;
 
-import at.petrak.hexcasting.api.block.circle.BlockCircleComponent;
 import at.petrak.hexcasting.api.casting.circles.BlockEntityAbstractImpetus;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import it.unimi.dsi.fastutil.floats.Float2FloatFunction;
@@ -78,7 +77,7 @@ import net.minecraft.world.WorldAccess;
 
 // can't extend ChestBlock since we want it to be a circle component
 // so much of this is just yoinked from ChestBlock
-public class BlockSlateChest extends BlockCircleComponent implements Waterloggable, BlockEntityProvider, ILociAtHome, IItemProviderLocus {
+public class BlockSlateChest extends GloopCircleComponent implements Waterloggable, BlockEntityProvider, ILociAtHome, IItemProviderLocus {
     public static final DirectionProperty FACING;
     public static final EnumProperty<ChestType> CHEST_TYPE;
     public static final BooleanProperty WATERLOGGED;
@@ -125,14 +124,13 @@ public class BlockSlateChest extends BlockCircleComponent implements Waterloggab
     }
 
     @Override
-    public boolean canEnterFromDirection(Direction enterDir, Direction normalDir, BlockPos pos, BlockState bs,
-        World world) {
+    public boolean canEnterFromDirection(Direction enterDir, BlockPos pos, BlockState bs, ServerWorld world) {
         var thisNormal = this.normalDir(pos, bs, world);
-        return enterDir != thisNormal && normalDir == thisNormal;
+        return enterDir != thisNormal.getOpposite();
     }
 
     @Override
-    public EnumSet<Direction> exitDirections(BlockPos pos, BlockState bs, World world) {
+    public EnumSet<Direction> possibleExitDirections(BlockPos pos, BlockState bs, World world) {
         var allDirs = EnumSet.allOf(Direction.class);
         var normal = this.normalDir(pos, bs, world);
         allDirs.remove(normal);
@@ -171,7 +169,7 @@ public class BlockSlateChest extends BlockCircleComponent implements Waterloggab
 
     public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
         if ((Boolean)state.get(WATERLOGGED)) {
-            world.createAndScheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+            world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         }
 
         // not sure if we should have this at all ? want it to only be single though
@@ -214,7 +212,7 @@ public class BlockSlateChest extends BlockCircleComponent implements Waterloggab
 
     public BlockState getPlacementState(ItemPlacementContext ctx) {
         ChestType chestType = ChestType.SINGLE;
-        Direction direction = ctx.getPlayerFacing().getOpposite();
+        Direction direction = ctx.getHorizontalPlayerFacing().getOpposite();
         FluidState fluidState = ctx.getWorld().getFluidState(ctx.getBlockPos());
         boolean bl = ctx.shouldCancelInteraction();
         Direction direction2 = ctx.getSide();

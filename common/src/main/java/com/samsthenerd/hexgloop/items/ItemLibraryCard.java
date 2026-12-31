@@ -94,6 +94,11 @@ public class ItemLibraryCard extends Item implements IotaHolderItem{
         return null;
     }
 
+    public boolean writeable(ItemStack stack) {
+        return false;
+    }
+
+    @Override
     public boolean canWrite(ItemStack stack, @Nullable Iota iota){
         return iota == null;
     }

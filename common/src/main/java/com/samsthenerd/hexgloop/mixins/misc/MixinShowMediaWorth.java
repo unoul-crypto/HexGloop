@@ -42,14 +42,14 @@ public class MixinShowMediaWorth {
         singleStack.setCount(1);
         ADMediaHolder singleHolder = IXplatAbstractions.INSTANCE.findMediaHolder(singleStack);
         if(holder != null && holder.canConstructBattery()){
-            int media = holder.getMedia();
+            long media = holder.getMedia();
             MutableText mediaAmount = Text.translatable("hexcasting.tooltip.media", Text.literal(DUST_AMOUNT.format(media / (float) MediaConstants.DUST_UNIT)));
             mediaAmount.styled(style -> style.withColor(ItemMediaHolder.HEX_COLOR));
             Text mediaText = Text.translatable("hexgloop.tooltip.media_worth", mediaAmount);
             cir.getReturnValue().add(mediaText);
         }
         if(stack.getCount() > 1 && singleHolder != null && singleHolder.canConstructBattery()){
-            int media = singleHolder.getMedia();
+            long media = singleHolder.getMedia();
             MutableText mediaAmount = Text.translatable("hexcasting.tooltip.media", Text.literal(DUST_AMOUNT.format(media / (float) MediaConstants.DUST_UNIT)));
             mediaAmount.styled(style -> style.withColor(ItemMediaHolder.HEX_COLOR));
             MutableText mediaText = Text.translatable("hexgloop.tooltip.media_worth_each", mediaAmount);
@@ -81,7 +81,7 @@ public class MixinShowMediaWorth {
             int steps = 16;
             for(int i = 0; i < steps; i++){
                 float progress = (float)i / (float)steps;
-                int color = pigment.color(stack, uuid, time, new Vec3d(0, -4 + progress*8, 0));
+                int color = pigment.provideColor(stack, uuid).getColor(time, new Vec3d(0, -4 + progress*8, 0));
                 colorBar.append(Text.literal(FULL_CHAR).styled(style -> style.withColor(color)));
             }
             MutableText pigmentText = Text.translatable("hexgloop.tooltip.pigment", colorBar);

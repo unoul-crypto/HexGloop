@@ -1,8 +1,6 @@
 package com.samsthenerd.hexgloop.mixins.lociathome;
 
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 
 import com.samsthenerd.hexgloop.casting.IContextHelper;
 import com.samsthenerd.hexgloop.casting.inventorty.InventortyUtils.KittyContext;
@@ -10,14 +8,9 @@ import com.samsthenerd.hexgloop.casting.inventorty.InventortyUtils.KittyContext;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import net.minecraft.inventory.StackReference;
 import net.minecraft.item.ItemStack;
-import net.minecraft.server.network.ServerPlayerEntity;
 
 @Mixin(CastingEnvironment.class)
 public class MixinContextHelper implements IContextHelper{
-    @Shadow
-    @Final
-    private ServerPlayerEntity caster;
-
     private ItemStack kittyStack = null;
 
     public void setKitty(ItemStack kitty){

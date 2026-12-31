@@ -1,32 +1,26 @@
 package com.samsthenerd.hexgloop.casting.wehavelociathome;
 
-import at.petrak.hexcasting.api.casting.eval.ResolvedPatternType;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
-import at.petrak.hexcasting.api.casting.eval.vm.FunctionalData;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.samsthenerd.hexgloop.casting.wehavelociathome.modules.IMediaProviderLocus;
-import com.samsthenerd.hexgloop.mixins.lociathome.MixinExposeHarnessStuff;
 
 import at.petrak.hexcasting.api.addldata.ADMediaHolder;
 import at.petrak.hexcasting.api.casting.circles.BlockEntityAbstractImpetus;
-import at.petrak.hexcasting.api.casting.iota.Iota;
-import at.petrak.hexcasting.api.casting.iota.PatternIota;
 import net.minecraft.util.Pair;
 import net.minecraft.util.math.BlockPos;
 
 public class LociUtils {
-    public static int getCircleMedia(BlockEntityAbstractImpetus impetus){
+    public static long getCircleMedia(BlockEntityAbstractImpetus impetus){
         return withdrawCircleMedia(impetus, -1, true, true);
     }
 
     // returns how much media is left unfulfilled
     // so if it withdraws the full amount it returns 0
     // if amount == -1 then return how much media there is -- silly but it keeps everything in one place, note that return value of 0 means infinite media
-    public static int withdrawCircleMedia(BlockEntityAbstractImpetus impetus, int amount, boolean takeFromImpetus, boolean simulate){
-        if(impetus.getMedia() < 0 && !simulate && takeFromImpetus) return 0; // for infinite media
-        int amountRemaining = amount;
+    public static long withdrawCircleMedia(BlockEntityAbstractImpetus impetus, long amount, boolean takeFromImpetus, boolean simulate){
+        if(impetus.getMedia() < 0 && takeFromImpetus) return 0; // for infinite media
+        long amountRemaining = amount;
         if(amount == -1) amountRemaining = 0;
         List<Pair<BlockPos, IMediaProviderLocus>> mediaProviders = ILociHandler.get(impetus).getTrackedModuleBlocks(IMediaProviderLocus.class);
         List<ADMediaHolder> mediaHolders = new ArrayList<>();
@@ -59,19 +53,5 @@ public class LociUtils {
             }
         }
         return amountRemaining;
-    }
-
-    public static boolean addOrEmbedIota(CastingVM harness, Iota iota){
-        // so we want to either embed the iota in a new paren or add it to existing or add it to the stack?
-        if(iota instanceof PatternIota patternIota){
-            // if it's a pattern iota deal with it elsewhere maybe ?
-            return true;
-        }
-        kotlin.Pair<FunctionalData, ResolvedPatternType> result = ((MixinExposeHarnessStuff)(Object)harness).invokehandleParentheses(iota);
-        if(result != null && result.getSecond() != null && result.getSecond().getSuccess()){
-            harness.applyFunctionalData(result.getFirst());
-            return true;
-        }
-        return false; // ?
     }
 }

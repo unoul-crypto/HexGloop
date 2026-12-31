@@ -154,7 +154,7 @@ public class MixinTextDrawerPatSty {
             var innerDark = 0xc8_322b33;
             Matrix4f mat = new Matrix4f(matrix);
 
-            mat.multiplyByTranslation(0f,0f,0.011f);
+            mat.translate(0f,0f,0.011f);
 
             int color = 0xffffffff;
             if(style.getColor() != null) color = style.getColor().getRgb();
@@ -176,11 +176,11 @@ public class MixinTextDrawerPatSty {
                 innerColorDark, innerColorLight);
 
             Matrix4f dotMat = new Matrix4f(mat);
-            dotMat.multiplyByTranslation(0f, 0f, -(+1f-0.02f)); // dot renders 1F forward for some reason, push it back a bit so it doesn't poke out on signs
+            dotMat.translate(0f, 0f, -(+1f-0.02f)); // dot renders 1F forward for some reason, push it back a bit so it doesn't poke out on signs
 
             RenderLib.drawSpot(dotMat, zappyPoints.get(0), startingDotWidth*lineScale, Argb.getRed(color)/255f, Argb.getGreen(color)/255f, Argb.getBlue(color)/255f, style.isBold() ? 0.7f : 0f);
 
-            dotMat.multiplyByTranslation(0, 0, 0.005f); // move the other dots just a tiny bit forwards
+            dotMat.translate(0, 0, 0.005f); // move the other dots just a tiny bit forwards
 
             for (var dot : pathfinderDots) {
                 RenderLib.drawSpot(dotMat, dot, dotWidth*lineScale, 0.82f, 0.8f, 0.8f, 0.5f);

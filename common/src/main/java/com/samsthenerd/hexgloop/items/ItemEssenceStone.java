@@ -1,5 +1,6 @@
 package com.samsthenerd.hexgloop.items;
 
+import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.pigment.ColorProvider;
 import java.util.UUID;
 
@@ -36,16 +37,24 @@ public class ItemEssenceStone extends Item implements PigmentItem, IotaHolderIte
         super(settings);
     }
 
-    public int color(ItemStack stack, UUID owner, float time, Vec3d position){
-        Pair<Integer, Integer> colors = getColors(stack);
-        int[] colorsArray = {colors.getLeft(), colors.getRight()};
-        return ADPigment.morphBetweenColors(colorsArray, new Vec3d(0.1, 0.1, 0.1), time / 20 / 20, position);
+    @Override
+    public ColorProvider provideColor(ItemStack stack, UUID owner) {
+        return new ColorProvider() {
+            @Override
+            protected int getRawColor(float time, Vec3d position) {
+                Pair<Integer, Integer> colors = getColors(stack);
+                int[] colorsArray = {colors.getLeft(), colors.getRight()};
+                return ADPigment.morphBetweenColors(colorsArray, new Vec3d(0.1, 0.1, 0.1), time / 20 / 20, position);
+            }
+        };
     }
 
-    protected class MyColorProvider extends ColorProvider {
 
+    public boolean writeable(ItemStack stack) {
+        return true;
     }
 
+    @Override
     public boolean canWrite(ItemStack stack, @Nullable Iota iota){
         return true;
     }
@@ -55,7 +64,7 @@ public class ItemEssenceStone extends Item implements PigmentItem, IotaHolderIte
             clearEssence(stack);
             return;
         }
-        NBTHelper.put(stack, TAG_DATA, HexIotaTypes.serialize(iota));
+        NBTHelper.put(stack, TAG_DATA, IotaType.serialize(iota));
         if(iota instanceof EntityIota eIota){
             Entity ent = eIota.getEntity();
             SpawnEggItem spawnEgg = SpawnEggItem.forEntity(ent.getType());

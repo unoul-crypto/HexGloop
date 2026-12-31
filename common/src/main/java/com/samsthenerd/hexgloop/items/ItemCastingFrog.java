@@ -1,6 +1,7 @@
 package com.samsthenerd.hexgloop.items;
 
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
+import at.petrak.hexcasting.api.casting.eval.env.PackagedItemCastEnv;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +75,7 @@ public class ItemCastingFrog extends ItemPackagedHex {
     }
 
     @Override
-    public void setMedia(ItemStack stack, int media) {
+    public void setMedia(ItemStack stack, long media) {
         HexGloop.logPrint("setting media on frog: " + stack + " to " + media);
         super.setMedia(stack, media);
     }
@@ -124,24 +125,24 @@ public class ItemCastingFrog extends ItemPackagedHex {
         HexGloop.logPrint("in frog cast");
         if(!(entity instanceof ServerPlayerEntity sPlayer)) return;
         HexGloop.logPrint("is server player");
-        ServerWorld sWorld = sPlayer.getWorld();
+        ServerWorld sWorld = sPlayer.getServerWorld();
 
         List<Iota> instrs = getHex(stack, sWorld);
         if (instrs == null) {
             return;
         }
         HexGloop.logPrint("has instrs");
-        var ctx = new CastingEnvironment(sPlayer, Hand.MAIN_HAND, CastingEnvironment.CastSource.PACKAGED_HEX);
+        var ctx = new PackagedItemCastEnv(sPlayer, Hand.MAIN_HAND);
         if((Object)ctx instanceof IContextHelper ctxHelper){
             ctxHelper.setFrog(stack);
         }
-        var harness = new CastingVM(ctx);
+        var harness = CastingVM.empty(ctx);
 
         // sWorld.playSound(sPlayer, sPlayer.getBlockPos(), 
         //     POSSIBLE_CAT_NOISES.get((int)(sPlayer.getRandom().nextBetween(0, POSSIBLE_CAT_NOISES.size()-1))), 
         //     SoundCategory.AMBIENT, 0.2F + 0.3F * (sPlayer.getRandom().nextFloat() - sPlayer.getRandom().nextFloat()), 1.0F);
 
-        var info = harness.executeIotas(instrs, sWorld);
+        var info = harness.queueExecuteAndWrapIotas(instrs, sWorld);
 
         sPlayer.incrementStat(Stats.USED.getOrCreateStat(this));
 

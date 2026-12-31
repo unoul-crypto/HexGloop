@@ -14,7 +14,6 @@ import com.samsthenerd.hexgloop.blockentities.HexGloopBEs;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.ILociAtHome;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.modules.IIotaProviderLocus;
 
-import at.petrak.hexcasting.api.block.circle.BlockCircleComponent;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import net.minecraft.block.Block;
@@ -44,8 +43,9 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
+import net.minecraft.server.world.ServerWorld;
 
-public class BlockPedestal extends BlockCircleComponent implements BlockEntityProvider, ILociAtHome, IIotaProviderLocus, IDynamicFlayTarget{
+public class BlockPedestal extends GloopCircleComponent implements BlockEntityProvider, ILociAtHome, IIotaProviderLocus, IDynamicFlayTarget{
     public final boolean isMirror;
     public final boolean hasMindStorage;
     public static final DirectionProperty FACING = Properties.FACING;
@@ -168,14 +168,13 @@ public class BlockPedestal extends BlockCircleComponent implements BlockEntityPr
 
     // circle-y stuff
     @Override
-    public boolean canEnterFromDirection(Direction enterDir, Direction normalDir, BlockPos pos,
-        BlockState bs, World world){
+    public boolean canEnterFromDirection(Direction enterDir, BlockPos pos, BlockState bs, ServerWorld world){
         var thisNormal = this.normalDir(pos, bs, world);
-        return enterDir != thisNormal && normalDir == thisNormal;
+        return enterDir != thisNormal.getOpposite();
     }
 
     // yoinked from BlockSlate
-    public EnumSet<Direction> exitDirections(BlockPos pos, BlockState bs, World world){
+    public EnumSet<Direction> possibleExitDirections(BlockPos pos, BlockState bs, World world){
         var allDirs = EnumSet.allOf(Direction.class);
         var normal = this.normalDir(pos, bs, world);
         allDirs.remove(normal);

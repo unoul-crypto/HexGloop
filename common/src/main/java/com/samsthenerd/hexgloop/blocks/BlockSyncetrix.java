@@ -10,7 +10,6 @@ import com.samsthenerd.hexgloop.HexGloop;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.ILociAtHome;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.modules.IRedirectLocus;
 
-import at.petrak.hexcasting.api.block.circle.BlockCircleComponent;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -21,8 +20,9 @@ import net.minecraft.state.property.Properties;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
+import net.minecraft.server.world.ServerWorld;
 
-public class BlockSyncetrix extends BlockCircleComponent implements ILociAtHome, IRedirectLocus{
+public class BlockSyncetrix extends GloopCircleComponent implements ILociAtHome, IRedirectLocus{
 
     public static DirectionProperty FACING = Properties.FACING;
     public static final int SYNC_RANGE = 16;
@@ -49,34 +49,22 @@ public class BlockSyncetrix extends BlockCircleComponent implements ILociAtHome,
     }
 
 
-    public boolean canEnterFromDirection(Direction enterDir, Direction normalDir, BlockPos pos,
-        BlockState bs, World world){
+    public boolean canEnterFromDirection(Direction enterDir, BlockPos pos, BlockState bs, ServerWorld world){
         return true;
     }
 
-    public EnumSet<Direction> exitDirections(BlockPos pos, BlockState bs, World world){
-        return EnumSet.noneOf(Direction.class);
+    public EnumSet<Direction> possibleExitDirections(BlockPos pos, BlockState bs, World world){
+        return EnumSet.of(bs.get(FACING));
     }
 
     public BlockPos forceNextPos(BlockPos currentPos, BlockState currentState, World world, 
         List<BlockPos> trackedBlocks, Set<BlockPos> knownBlocks){
         BlockPos immediatePos = currentPos.offset(currentState.get(FACING));
         BlockState immediateState = world.getBlockState(immediatePos);
-        // try to find an immediate block if there is one
-        if(immediateState.getBlock() instanceof BlockCircleComponent component){
-            HexGloop.logPrint("found immediate block: " + immediateState.getBlock());
-            for(Direction dir : Direction.values()){
-                HexGloop.logPrint("checking direction: " + dir);
-                if(dir.equals(currentState.get(FACING))){
-                    HexGloop.logPrint("skipping opposite direction");
-                    continue; // don't get it if you have to flip
-                }
-                if(component.canEnterFromDirection(currentState.get(FACING).getOpposite(), dir, currentPos, immediateState, world)){
-                    HexGloop.logPrint("found valid path");
-                    return immediatePos;
-                }
-                HexGloop.logPrint("no valid path");
-            }
+        if (world instanceof ServerWorld server && immediateState.getBlock() instanceof
+                at.petrak.hexcasting.api.casting.circles.ICircleComponent component
+                && component.canEnterFromDirection(currentState.get(FACING), immediatePos, immediateState, server)) {
+            return immediatePos;
         }
         // find another syncetrix
         for(int i = 1; i <= SYNC_RANGE; i++){

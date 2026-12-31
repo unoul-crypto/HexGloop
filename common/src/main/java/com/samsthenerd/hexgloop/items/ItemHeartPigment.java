@@ -1,5 +1,6 @@
 package com.samsthenerd.hexgloop.items;
 
+import at.petrak.hexcasting.api.pigment.ColorProvider;
 import java.util.UUID;
 
 import at.petrak.hexcasting.api.addldata.ADPigment;
@@ -14,8 +15,13 @@ public class ItemHeartPigment extends Item implements PigmentItem{
     }
 
     @Override
-    public int color(ItemStack stack, UUID owner, float time, Vec3d position) {
-        return ADPigment.morphBetweenColors(getColors(), new Vec3d(0.1, 0.1, 0.1), time / 20 / 20, position);
+    public ColorProvider provideColor(ItemStack stack, UUID owner) {
+        return new ColorProvider() {
+            @Override
+            protected int getRawColor(float time, Vec3d position) {
+                return ADPigment.morphBetweenColors(getColors(), new Vec3d(0.1, 0.1, 0.1), time / 20 / 20, position);
+            }
+        };
     }
 
     public int[] getColors(){

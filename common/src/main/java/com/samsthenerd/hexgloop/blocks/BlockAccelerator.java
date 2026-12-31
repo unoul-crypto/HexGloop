@@ -13,7 +13,6 @@ import com.samsthenerd.hexgloop.casting.wehavelociathome.ILociAtHome;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.LociUtils;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.modules.ISpeedLocus;
 
-import at.petrak.hexcasting.api.block.circle.BlockCircleComponent;
 import at.petrak.hexcasting.api.casting.circles.BlockEntityAbstractImpetus;
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
@@ -31,8 +30,9 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
+import net.minecraft.server.world.ServerWorld;
 
-public class BlockAccelerator extends BlockCircleComponent implements ILociAtHome, ISpeedLocus{
+public class BlockAccelerator extends GloopCircleComponent implements ILociAtHome, ISpeedLocus{
     public static final DirectionProperty FACING = Properties.FACING;
 
     public BlockAccelerator(Settings settings) {
@@ -89,14 +89,13 @@ public class BlockAccelerator extends BlockCircleComponent implements ILociAtHom
 
     // circle-y stuff
     @Override
-    public boolean canEnterFromDirection(Direction enterDir, Direction normalDir, BlockPos pos,
-        BlockState bs, World world){
+    public boolean canEnterFromDirection(Direction enterDir, BlockPos pos, BlockState bs, ServerWorld world){
         var thisNormal = this.normalDir(pos, bs, world);
-        return enterDir != thisNormal && normalDir == thisNormal;
+        return enterDir != thisNormal.getOpposite();
     }
 
     // yoinked from BlockSlate
-    public EnumSet<Direction> exitDirections(BlockPos pos, BlockState bs, World world){
+    public EnumSet<Direction> possibleExitDirections(BlockPos pos, BlockState bs, World world){
         var allDirs = EnumSet.allOf(Direction.class);
         var normal = this.normalDir(pos, bs, world);
         allDirs.remove(normal);
@@ -128,7 +127,7 @@ public class BlockAccelerator extends BlockCircleComponent implements ILociAtHom
         if(blocksAgo == 0){
             // handle cost - 1 dust * newSpeed-1 + 1 shard for every whole 100% over 3x
             double costDust = MediaConstants.DUST_UNIT * (currentSpeed + speedIncrease - 1);
-            double costShard = Math.floor(currentSpeed + speedIncrease - 3) * MediaConstants.SHARD_UNIT;
+            double costShard = Math.max(0, Math.floor(currentSpeed + speedIncrease - 3)) * MediaConstants.SHARD_UNIT;
             double cost = costDust + costShard; // every 100% over 3x costs a shard
 
             // HexGloop.logPrint("entered accelerator #" + similarBlockCount + " with: " +
@@ -137,7 +136,7 @@ public class BlockAccelerator extends BlockCircleComponent implements ILociAtHom
             //     "\n\texiting with speed: " + currentSpeed + speedIncrease + "x" + 
             //     "\n\tcost: " + costDust + " + " + costShard + " = " + cost + " media");
             
-            if(LociUtils.withdrawCircleMedia(impetus, (int)Math.min(cost, LociUtils.getCircleMedia(impetus)), true, false) > 0){
+            if(LociUtils.withdrawCircleMedia(impetus, Math.round(cost), true, false) > 0){
                 // didn't fully withdraw - put a delay in as punishment
                 return ISpeedLocus.modifierForTarget(0.5, currentModifier);
             }

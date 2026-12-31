@@ -1,5 +1,6 @@
 package com.samsthenerd.hexgloop.screens;
 
+import at.petrak.hexcasting.api.casting.iota.IotaType;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -100,7 +101,7 @@ public class IotaWheelScreen extends AbstractContextWheelScreen{
             this.renderTooltip(matrices, Text.of("Empty"), mouseX, mouseY);
         } else {
             List<Text> tooltip = new ArrayList<Text>();
-            tooltip.add(HexIotaTypes.getDisplay(iotaNBT));
+            tooltip.add(IotaType.getDisplay(iotaNBT));
             Text name = iotaProvider.getName(selectedSection + onPage*iotaProvider.perPage());
             if(name != null){
                 tooltip.add(name);

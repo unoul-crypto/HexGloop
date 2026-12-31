@@ -1,7 +1,5 @@
 package com.samsthenerd.hexgloop.casting;
 
-import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,52 +8,36 @@ import com.samsthenerd.hexgloop.casting.mirror.SyncedItemHandling;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.ILociHandler;
 import com.samsthenerd.hexgloop.casting.wehavelociathome.modules.IItemProviderLocus;
 
-import at.petrak.hexcasting.api.addldata.ADMediaHolder;
-import at.petrak.hexcasting.api.casting.circles.BlockEntityAbstractImpetus;
 import at.petrak.hexcasting.api.misc.DiscoveryHandlers;
-import at.petrak.hexcasting.api.casting.eval.SpellCircleContext;
+import at.petrak.hexcasting.api.casting.eval.env.CircleCastEnv;
 import at.petrak.hexcasting.common.items.ItemLens;
-import at.petrak.hexcasting.xplat.IXplatAbstractions;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Pair;
-import net.minecraft.util.collection.DefaultedList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
 
 public class HexGloopDiscoverers {
     public static void init(){
-        DiscoveryHandlers.addItemSlotDiscoverer((ctx)->{
-            return getItemLoci(ctx);
-        });
-
-        DiscoveryHandlers.addLensPredicate(HexGloopDiscoverers::hasReflectedLens);
-        DiscoveryHandlers.addMediaHolderDiscoverer(HexGloopDiscoverers::getReflectedMediaHolder);
-        DiscoveryHandlers.addGridScaleModifier(HexGloopDiscoverers::getReflectedGridScaleModifier);
-
-        DiscoveryHandlers.addGridScaleModifier(player -> {
-            return isOnThinkingCarpet(player) ? 0.9f : 1;
+        DiscoveryHandlers.addExtraEquipmentDiscoverer(player -> {
+            if (!(player instanceof ServerPlayerEntity)) return List.of();
+            var items = new ArrayList<ItemStack>(2);
+            for (Hand hand : Hand.values()) {
+                var reflected = SyncedItemHandling.getAlternateHandStack(player, hand, null);
+                if (reflected != null && !reflected.isEmpty() && !items.contains(reflected)) items.add(reflected);
+            }
+            return items;
         });
     }
 
-    public static List<ItemStack> getItemLoci(CastingEnvironment ctx){
-        List<ItemStack> items = new ArrayList<ItemStack>();
-        SpellCircleContext circleCtx = ctx.getSpellCircle();
-        if(circleCtx != null){
-            BlockPos pos = circleCtx.getImpetusPos();
-            World world = ctx.getWorld();
-            if(world.getBlockEntity(pos) instanceof BlockEntityAbstractImpetus impetus){
-                ILociHandler lociHandler = ILociHandler.get(impetus);
-                if(lociHandler == null) return items;
-                for(Pair<BlockPos, IItemProviderLocus> itemProviderPair : lociHandler.getTrackedModuleBlocks(IItemProviderLocus.class)){
-                    DefaultedList<ItemStack> newItems = itemProviderPair.getRight().getProvidedItems(itemProviderPair.getLeft(), world, impetus);
-                    for(ItemStack item : newItems){
-                        if(item.isEmpty()) continue;
-                        items.add(item);
-                    }
-                }
+    public static List<ItemStack> getItemLoci(CircleCastEnv env) {
+        var items = new ArrayList<ItemStack>();
+        var impetus = env.getImpetus();
+        if (impetus == null) return items;
+        var providers = ILociHandler.get(impetus).getTrackedModuleBlocks(IItemProviderLocus.class);
+        for (var entry : providers) {
+            for (var stack : entry.getRight().getProvidedItems(entry.getLeft(), env.getWorld(), impetus)) {
+                if (!stack.isEmpty()) items.add(stack);
             }
         }
         return items;
@@ -90,21 +72,6 @@ public class HexGloopDiscoverers {
     }
 
     
-    // I guess it'll get bound reflected holder no matter what
-    public static List<ADMediaHolder> getReflectedMediaHolder(CastingVM harness){
-        CastingEnvironment ctx = harness.getEnv();
-        ItemStack mainAlt = SyncedItemHandling.getAlternateHandStack(ctx.getCastingEntity(), Hand.MAIN_HAND, ctx);
-        mainAlt = mainAlt == null ? ItemStack.EMPTY : mainAlt;
-        ItemStack offAlt = SyncedItemHandling.getAlternateHandStack(ctx.getCastingEntity(), Hand.OFF_HAND, ctx);
-        offAlt = offAlt == null ? ItemStack.EMPTY : offAlt;
-        List<ADMediaHolder> holders = new ArrayList<ADMediaHolder>();
-        ADMediaHolder mainHolder = IXplatAbstractions.INSTANCE.findMediaHolder(mainAlt);
-        ADMediaHolder offHolder = IXplatAbstractions.INSTANCE.findMediaHolder(offAlt);
-        if(mainHolder != null) holders.add(mainHolder);
-        if(offHolder != null && mainAlt != offAlt) holders.add(offHolder); // make sure we don't add both if they're both reflecting the same thing
-        return holders;
-    }
-
     public static boolean isOnThinkingCarpet(PlayerEntity player){
         return player.getWorld().getBlockState(player.getBlockPos()).getBlock() instanceof BlockThinkingCarpet;
     }

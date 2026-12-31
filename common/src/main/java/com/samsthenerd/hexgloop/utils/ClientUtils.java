@@ -21,7 +21,7 @@ import net.minecraft.world.World;
 public class ClientUtils {
     public static PlayerEntity makeOtherClientPlayer(UUID uuid){
         return new OtherClientPlayerEntity(MinecraftClient.getInstance().world, 
-                        new GameProfile(uuid, ""), null);
+                        new GameProfile(uuid, ""));
     }
 
     public static World getClientWorld(){
@@ -30,7 +30,7 @@ public class ClientUtils {
 
     @OnlyIn(Dist.CLIENT)
     public static boolean shouldShowReflected(){
-        return DiscoveryHandlers.hasLens(MinecraftClient.getInstance().player);
+        return MinecraftClient.getInstance().player.getAttributeValue(at.petrak.hexcasting.common.lib.HexAttributes.SCRY_SIGHT) > 0;
     }
 
     // doesn't account for enlightenment modifiers, rip i guess

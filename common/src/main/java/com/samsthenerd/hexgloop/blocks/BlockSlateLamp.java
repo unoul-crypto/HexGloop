@@ -4,7 +4,6 @@ import java.util.EnumSet;
 
 import javax.annotation.Nullable;
 
-import at.petrak.hexcasting.api.block.circle.BlockCircleComponent;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -18,7 +17,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 
-public class BlockSlateLamp extends BlockCircleComponent {
+public class BlockSlateLamp extends GloopCircleComponent {
     public static final BooleanProperty LIT = RedstoneTorchBlock.LIT;
 
     public BlockSlateLamp(Settings settings) {
@@ -44,7 +43,7 @@ public class BlockSlateLamp extends BlockCircleComponent {
         boolean bl = state.get(LIT);
         if (bl != world.isReceivingRedstonePower(pos)) {
             if (bl) {
-                world.createAndScheduleBlockTick(pos, this, 4);
+                world.scheduleBlockTick(pos, this, 4);
             } else {
                 world.setBlockState(pos, (BlockState)state.cycle(LIT), Block.NOTIFY_LISTENERS);
             }
@@ -59,12 +58,11 @@ public class BlockSlateLamp extends BlockCircleComponent {
         }
     }
 
-    public boolean canEnterFromDirection(Direction enterDir, Direction normalDir, BlockPos pos,
-        BlockState bs, World world){
+    public boolean canEnterFromDirection(Direction enterDir, BlockPos pos, BlockState bs, ServerWorld world){
         return true;
     }
 
-    public EnumSet<Direction> exitDirections(BlockPos pos, BlockState bs, World world){
+    public EnumSet<Direction> possibleExitDirections(BlockPos pos, BlockState bs, World world){
         return EnumSet.allOf(Direction.class);
     }
 

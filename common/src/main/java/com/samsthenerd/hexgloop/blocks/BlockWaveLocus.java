@@ -4,7 +4,6 @@ import java.util.EnumSet;
 
 import com.samsthenerd.hexgloop.casting.wehavelociathome.ILociAtHome;
 
-import at.petrak.hexcasting.api.block.circle.BlockCircleComponent;
 import at.petrak.hexcasting.api.casting.circles.BlockEntityAbstractImpetus;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import net.minecraft.block.Block;
@@ -15,8 +14,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
+import net.minecraft.server.world.ServerWorld;
 
-public class BlockWaveLocus extends BlockCircleComponent implements ILociAtHome{
+public class BlockWaveLocus extends GloopCircleComponent implements ILociAtHome{
 
     public static final BooleanProperty POWERED = BooleanProperty.of("powered");
 
@@ -29,12 +29,11 @@ public class BlockWaveLocus extends BlockCircleComponent implements ILociAtHome{
         );
     }
 
-    public boolean canEnterFromDirection(Direction enterDir, Direction normalDir, BlockPos pos,
-        BlockState bs, World world){
+    public boolean canEnterFromDirection(Direction enterDir, BlockPos pos, BlockState bs, ServerWorld world){
         return true;
     }
 
-    public EnumSet<Direction> exitDirections(BlockPos pos, BlockState bs, World world){
+    public EnumSet<Direction> possibleExitDirections(BlockPos pos, BlockState bs, World world){
         return EnumSet.allOf(Direction.class);
     }
 

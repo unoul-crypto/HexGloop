@@ -98,6 +98,11 @@ public class ItemSlateLoader extends ItemAbstractPassThrough implements IotaHold
     }
 
     @Override
+    public boolean writeable(ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public boolean canWrite(ItemStack stack, Iota datum) {
         return datum instanceof ListIota || datum == null;
     }

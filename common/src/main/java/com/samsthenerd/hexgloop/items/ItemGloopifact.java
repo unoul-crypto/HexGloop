@@ -44,6 +44,11 @@ public class ItemGloopifact extends ItemPackagedHex implements IotaHolderItem {
         return null;
     }
 
+    public boolean writeable(ItemStack stack) {
+        return hasHex(stack);
+    }
+
+    @Override
     public boolean canWrite(ItemStack stack, @Nullable Iota iota){
         return iota == null || hasHex(stack);
     }

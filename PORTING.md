@@ -36,3 +36,14 @@ remain unverified. Local scratch scripts and logs are under .gradle/port.
 4. Start isolated Forge client, Forge dedicated server and Mohist. Test server
    connections and check the feature set against the original mod.
 5. Record reproducible test results and provide a JAR with matching sources.
+
+## 2026-12-31 — item and circle migration
+
+* Moved six circle blocks to the 0.11 control flow API. Added a per-impetus
+  tracker, remote exit handling, provider access and iterative accelerator ticks.
+  These changes still need live circle tests, including reload and loop cases.
+* Updated packaged item environments, initial stacks, pigment providers,
+  media amounts, iota holders, extra equipment discovery and creative entries.
+* The same preliminary javac check now reports 85 errors in 31 files. Loom
+  has patched Minecraft and started resolving the pinned Forge mods. It has
+  not yet validated mixin targets or produced an installable build.

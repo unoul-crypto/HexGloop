@@ -23,6 +23,6 @@ public interface IotaProvider extends LabelProvider{
     public Text getName(int index);
 
     public default FrozenPigment getColorizer(){
-        return IXplatAbstractions.INSTANCE.getColorizer(MinecraftClient.getInstance().player);
+        return IXplatAbstractions.INSTANCE.getPigment(MinecraftClient.getInstance().player);
     }
 }

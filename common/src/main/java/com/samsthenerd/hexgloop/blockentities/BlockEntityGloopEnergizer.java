@@ -207,7 +207,7 @@ public class BlockEntityGloopEnergizer extends BlockEntity implements Inventory{
         if (this.media < 0) {
             return 0;
         }
-        return MediaHelper.extractMedia(stack, remainingMediaCapacity(), true, simulate);
+        return Math.toIntExact(MediaHelper.extractMedia(stack, remainingMediaCapacity(), true, simulate));
     }
 
     public void sync() {

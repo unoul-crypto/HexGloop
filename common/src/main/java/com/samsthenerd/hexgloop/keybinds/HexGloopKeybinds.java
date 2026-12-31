@@ -79,8 +79,7 @@ public class HexGloopKeybinds {
         }
         int dir = goUp ? -1 : 1;
         IClientXplatAbstractions.INSTANCE.sendPacketToServer(
-                    new MsgShiftScrollC2S(mainHand ? dir : 0, !mainHand ? dir : 0, Screen.hasControlDown(),
-                        false, false));
+                    new MsgShiftScrollC2S(mainHand ? dir : 0, !mainHand ? dir : 0, Screen.hasControlDown()));
     }
 
     // modified from default wnboi to support opening from casting context

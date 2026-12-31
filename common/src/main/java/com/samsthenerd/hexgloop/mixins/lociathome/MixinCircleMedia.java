@@ -1,35 +1,35 @@
 package com.samsthenerd.hexgloop.mixins.lociathome;
 
+import at.petrak.hexcasting.api.casting.eval.env.CircleCastEnv;
+import com.samsthenerd.hexgloop.casting.wehavelociathome.ILociHandler;
+import com.samsthenerd.hexgloop.casting.wehavelociathome.LociUtils;
+import com.samsthenerd.hexgloop.casting.wehavelociathome.modules.IMediaProviderLocus;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.samsthenerd.hexgloop.casting.HexGloopDiscoverers;
+import net.minecraft.item.ItemStack;
+import java.util.ArrayList;
+import java.util.List;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
-import com.samsthenerd.hexgloop.casting.wehavelociathome.LociUtils;
-
-import at.petrak.hexcasting.api.casting.circles.BlockEntityAbstractImpetus;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
-
-@Mixin(CastingVM.class)
-public class MixinCircleMedia {
-    // tell it about the media we can use from any components
-    @WrapOperation(method="withdrawMedia(IZ)I",
-        at=@At(value="INVOKE", target="at/petrak/hexcasting/api/block/circle/BlockEntityAbstractImpetus.getMedia ()I"),
-        remap=false)
-    public int getAllCircleMedia(BlockEntityAbstractImpetus impetus, Operation<Integer> original, @Share("mediaAvailable") LocalIntRef mediaAvailableRef ){
-        int mediaAvailable = LociUtils.getCircleMedia(impetus);
-        mediaAvailableRef.set(mediaAvailable);
-        return mediaAvailable;
+@Mixin(CircleCastEnv.class)
+public abstract class MixinCircleMedia {
+    @ModifyReturnValue(method = "getUsableStacks", at = @At("RETURN"), remap = false)
+    private List<ItemStack> hexgloop$includeChestContents(List<ItemStack> original) {
+        var extras = HexGloopDiscoverers.getItemLoci((CircleCastEnv)(Object)this);
+        if (extras.isEmpty()) return original;
+        var result = new ArrayList<>(original);
+        result.addAll(extras);
+        return result;
     }
 
-    // take from other media first
-    @WrapOperation(method="withdrawMedia(IZ)I",
-        at=@At(value="INVOKE", target="at/petrak/hexcasting/api/block/circle/BlockEntityAbstractImpetus.setMedia (I)V"),
-        remap=false)
-    public void wrapSetCircleMedia(BlockEntityAbstractImpetus impetus, int newAmount, Operation<Void> original, @Share("mediaAvailable") LocalIntRef mediaAvailableRef){
-        int withdrawAmount = mediaAvailableRef.get() - newAmount;
-        LociUtils.withdrawCircleMedia(impetus, withdrawAmount, true, false);
+    @Inject(method = "extractMediaEnvironment", at = @At("HEAD"), cancellable = true, remap = false)
+    private void hexgloop$useLocusMedia(long cost, boolean simulate, CallbackInfoReturnable<Long> cir) {
+        var impetus = ((CircleCastEnv)(Object)this).getImpetus();
+        if (impetus != null && !ILociHandler.get(impetus).getTrackedModuleBlocks(IMediaProviderLocus.class).isEmpty()) {
+            cir.setReturnValue(LociUtils.withdrawCircleMedia(impetus, cost, true, simulate));
+        }
     }
 }

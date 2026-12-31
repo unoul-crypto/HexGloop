@@ -1,6 +1,8 @@
 package com.samsthenerd.hexgloop.items;
 
+import com.samsthenerd.hexgloop.casting.GloopAction;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
+import at.petrak.hexcasting.api.casting.eval.env.PackagedItemCastEnv;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import java.util.ArrayList;
@@ -97,7 +99,7 @@ public class ItemInventorty extends ItemPackagedHex{
             return;
         }
         var sPlayer = (ServerPlayerEntity) player;
-        var ctx = new CastingEnvironment(sPlayer, Hand.MAIN_HAND, CastingEnvironment.CastSource.PACKAGED_HEX);
+        var ctx = new PackagedItemCastEnv(sPlayer, Hand.MAIN_HAND);
         ((IContextHelper)(Object)ctx).setCursorRef(stackRef);
         ((IContextHelper)(Object)ctx).setKitty(tortyStack);
         KittyContext kCtx = new KittyContext(player.getInventory());
@@ -109,14 +111,14 @@ public class ItemInventorty extends ItemPackagedHex{
             HexGloop.logPrint("\t" + (kCtx.getInventory(i) instanceof Nameable nameableInv ? nameableInv.getName() : kCtx.getInventory(i) + ": " + kCtx.getSlots(i).size() + " slots"));
         }
         ((IContextHelper)(Object)ctx).setKittyContext(kCtx);
-        var harness = new CastingVM(ctx);
-        harness.setStack(new ArrayList<Iota>(List.of(new BooleanIota(tortyInHand), new DoubleIota(kCtx.getFullSlotIndex(slot)))));
+        var harness = CastingVM.empty(ctx);
+        harness.setImage(GloopAction.replaceStack(harness.getImage(), new ArrayList<Iota>(List.of(new BooleanIota(tortyInHand), new DoubleIota(kCtx.getFullSlotIndex(slot))))));
 
         sWorld.playSound(sPlayer, sPlayer.getBlockPos(), 
             POSSIBLE_CAT_NOISES.get((int)(sPlayer.getRandom().nextBetween(0, POSSIBLE_CAT_NOISES.size()-1))), 
             SoundCategory.AMBIENT, 0.2F + 0.3F * (sPlayer.getRandom().nextFloat() - sPlayer.getRandom().nextFloat()), 1.0F);
 
-        var info = harness.executeIotas(instrs, sWorld);
+        var info = harness.queueExecuteAndWrapIotas(instrs, sWorld);
 
         player.incrementStat(Stats.USED.getOrCreateStat(this));
 

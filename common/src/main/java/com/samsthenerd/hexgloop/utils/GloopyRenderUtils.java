@@ -145,7 +145,7 @@ public class GloopyRenderUtils {
         // var innerDark = 0xc8_322b33;
         Matrix4f mat = matrices.peek().getPositionMatrix();
 
-        mat.multiplyByTranslation(0f,0f,0.011f);
+        mat.translate(0f,0f,0.011f);
 
         // int innerColorLight = color & 0x00ffffff | 0xc8000000;
         // int innerColorDark = color & 0x00ffffff | 0x80000000; // ish
@@ -165,11 +165,11 @@ public class GloopyRenderUtils {
             innerColorMain, innerColorAccent);
 
         Matrix4f dotMat = new Matrix4f(mat);
-        dotMat.multiplyByTranslation(0f, 0f, -(+1f-0.02f)); // dot renders 1F forward for some reason, push it back a bit so it doesn't poke out on signs
+        dotMat.translate(0f, 0f, -(+1f-0.02f)); // dot renders 1F forward for some reason, push it back a bit so it doesn't poke out on signs
 
         RenderLib.drawSpot(dotMat, zappyPoints.get(0), startingDotWidth*lineScale, Argb.getRed(dotColor)/255f, Argb.getGreen(dotColor)/255f, Argb.getBlue(dotColor)/255f, hasStartingDot ? 0.7f : 0f);
 
-        dotMat.multiplyByTranslation(0, 0, 0.005f); // move the other dots just a tiny bit forwards
+        dotMat.translate(0, 0, 0.005f); // move the other dots just a tiny bit forwards
 
         for (var dot : pathfinderDots) {
             RenderLib.drawSpot(dotMat, dot, dotWidth*lineScale, 0.82f, 0.8f, 0.8f, 0.5f);

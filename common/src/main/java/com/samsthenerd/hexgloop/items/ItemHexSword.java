@@ -1,6 +1,8 @@
 package com.samsthenerd.hexgloop.items;
 
+import com.samsthenerd.hexgloop.casting.GloopAction;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
+import at.petrak.hexcasting.api.casting.eval.env.PackagedItemCastEnv;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,12 +12,12 @@ import com.samsthenerd.hexgloop.casting.gloopifact.ICADHarnessStorage;
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
+import at.petrak.hexcasting.api.casting.eval.env.PackagedItemCastEnv;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import at.petrak.hexcasting.api.casting.iota.EntityIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
-import net.minecraft.block.Material;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
@@ -41,9 +43,7 @@ public class ItemHexSword extends ItemHexTool implements IExtendedEnchantable.IW
 		if (state.isOf(Blocks.COBWEB)) {
 			return 15.0F;
 		} else {
-			Material material = state.getMaterial();
-
-			return material != Material.PLANT && material != Material.REPLACEABLE_PLANT && !state.isIn(BlockTags.LEAVES) && material != Material.GOURD ? 1.0F : 1.5F;
+			return state.isIn(BlockTags.SWORD_EFFICIENT) ? 1.5F : 1.0F;
 		}
 	}
 
@@ -58,22 +58,22 @@ public class ItemHexSword extends ItemHexTool implements IExtendedEnchantable.IW
             // should probably also do extra damage here ? - i don't think it'll stack with the other damage because of iframes or whatever ?
             // hm, might be neat if it scaled to do more damage for more media, but idk if that should be based on max media size or just the amount ?
             float enchantmentDamage = EnchantmentHelper.getAttackDamage(stack, target.getGroup());
-            target.damage(DamageSource.MAGIC, 8.0F + enchantmentDamage);
+            target.damage(target.getDamageSources().magic(), 8.0F + enchantmentDamage);
             if(!(target.getWorld() instanceof ServerWorld sWorld)) return false;
             List<Iota> instrs = getHex(stack, sWorld);
             if (instrs == null) {
                 return false;
             }
             if(!(attacker instanceof ServerPlayerEntity sPlayer)) return false;
-            var ctx = new CastingEnvironment(sPlayer, attacker.getStackInHand(Hand.MAIN_HAND) == stack ? Hand.MAIN_HAND : Hand.OFF_HAND, CastingEnvironment.CastSource.PACKAGED_HEX);
+            var ctx = new PackagedItemCastEnv(sPlayer, attacker.getStackInHand(Hand.MAIN_HAND) == stack ? Hand.MAIN_HAND : Hand.OFF_HAND);
             if(((Object)ctx) instanceof IContextHelper ctxHelper){
                 ctxHelper.setCastingItem(stack);
             }
-            var harness = new CastingVM(ctx);
-            harness.setStack(new ArrayList<Iota>(List.of(new EntityIota(target))));
+            var harness = CastingVM.empty(ctx);
+            harness.setImage(GloopAction.replaceStack(harness.getImage(), new ArrayList<Iota>(List.of(new EntityIota(target)))));
             
             ((ICADHarnessStorage)(Object)sPlayer).addHarness(harness);
-            var info = harness.executeIotas(instrs, sWorld);
+            var info = harness.queueExecuteAndWrapIotas(instrs, sWorld);
             ((ICADHarnessStorage)(Object)sPlayer).removeHarness(harness);
 
             sPlayer.incrementStat(Stats.USED.getOrCreateStat(this));

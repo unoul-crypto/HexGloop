@@ -1,5 +1,6 @@
 package com.samsthenerd.hexgloop.items;
 
+import at.petrak.hexcasting.api.casting.iota.IotaType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -31,6 +32,11 @@ public class ItemPatternScript extends Item implements IotaHolderItem{
     }
 
     // erase or check for if it only has patterns
+    @Override
+    public boolean writeable(ItemStack stack) {
+        return true;
+    }
+
     @Override
     public boolean canWrite(ItemStack stack, @Nullable Iota iota){
         return iota == null || patternsOnly(iota) != null;
@@ -66,7 +72,7 @@ public class ItemPatternScript extends Item implements IotaHolderItem{
         if (iota == null) {
             stack.removeSubNbt(TAG_DATA);
         } else {
-            NBTHelper.put(stack, TAG_DATA, HexIotaTypes.serialize(patternsOnly(iota)));
+            NBTHelper.put(stack, TAG_DATA, IotaType.serialize(patternsOnly(iota)));
         }
     }
 

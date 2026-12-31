@@ -38,20 +38,14 @@ public class ItemMindJar extends Item implements IFlayableItem{
             if(itemEnt != null){
                 clone.setPos(itemEnt.getX(), itemEnt.getY(), itemEnt.getZ());
             } else {
-                clone.setPos(ctx.getPosition().getX(), ctx.getPosition().getY(), ctx.getPosition().getZ());
+                clone.setPosition(ctx.mishapSprayPos());
             }
             return clone;
         }
         return null;
     }
 
-    @Override
-    public void appendStacks(ItemGroup group, DefaultedList<ItemStack> stacks) {
-        if (this.isIn(group)) {
-            // just don't put it in there for now !
-            // stacks.add(new ItemStack(this));
-        }
-    }
+
 
     @Override
     public void handleBrainsweep(ItemStack stack, @Nullable ItemEntity itemEnt, CastingEnvironment ctx, Consumer<ItemStack> resultConsumer){

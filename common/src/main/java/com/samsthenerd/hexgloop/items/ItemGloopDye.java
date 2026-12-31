@@ -1,5 +1,6 @@
 package com.samsthenerd.hexgloop.items;
 
+import at.petrak.hexcasting.api.casting.iota.IotaType;
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -41,12 +42,7 @@ public class ItemGloopDye extends ItemMediaHolder implements IotaHolderItem{
         }
     }
 
-    @Override
-    public void appendStacks(ItemGroup group, DefaultedList<ItemStack> stacks) {
-        if(this.isIn(group)){
-            stacks.add(getDefaultStack());
-        }
-    }
+
 
     @Override
     public boolean canRecharge(ItemStack stack){
@@ -71,8 +67,13 @@ public class ItemGloopDye extends ItemMediaHolder implements IotaHolderItem{
     }
 
     @Override
+    public boolean writeable(ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public boolean canWrite(ItemStack stack, Iota datum) {
-        return datum.getType() == HexIotaTypes.VEC3;
+        return datum == null || datum.getType() == HexIotaTypes.VEC3;
     }
 
     @Override
@@ -80,16 +81,16 @@ public class ItemGloopDye extends ItemMediaHolder implements IotaHolderItem{
         if (datum == null) {
             stack.removeSubNbt(ItemFocus.TAG_DATA);
         } else if(datum.getType() == HexIotaTypes.VEC3) {
-            NBTHelper.put(stack, ItemFocus.TAG_DATA, HexIotaTypes.serialize(datum));
+            NBTHelper.put(stack, ItemFocus.TAG_DATA, IotaType.serialize(datum));
         }
     }
 
     public static int getDyeColor(ItemStack stack){
         NbtCompound iotaNbt = NBTHelper.getCompound(stack, ItemFocus.TAG_DATA);
-        if(iotaNbt == null || HexIotaTypes.getTypeFromTag(iotaNbt) != HexIotaTypes.VEC3){
+        if(iotaNbt == null || IotaType.getTypeFromTag(iotaNbt) != HexIotaTypes.VEC3){
             return 0xFFFFFF;
         }
-        Vec3d rgbVec = ((Vec3Iota) HexIotaTypes.deserialize(iotaNbt, null)).getVec3();
+        Vec3d rgbVec = ((Vec3Iota) IotaType.deserialize(iotaNbt, null)).getVec3();
         return (((int) (rgbVec.x)) << 16) + (((int) (rgbVec.y)) << 8) + ((int) (rgbVec.z));
     }
 

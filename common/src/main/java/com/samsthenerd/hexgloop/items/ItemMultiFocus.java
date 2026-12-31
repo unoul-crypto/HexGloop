@@ -85,6 +85,11 @@ public class ItemMultiFocus extends Item implements KeyboundItem, IotaHolderItem
         HexItems.SPELLBOOK.writeDatum(stack, iota);
     }
 
+    public boolean writeable(ItemStack stack) {
+        return !ItemSpellbook.isSealed(stack);
+    }
+
+    @Override
     public boolean canWrite(ItemStack stack, @Nullable Iota iota){
         return iota == null || !ItemSpellbook.isSealed(stack);
     }
@@ -229,8 +234,7 @@ public class ItemMultiFocus extends Item implements KeyboundItem, IotaHolderItem
             int invert = (dist == (index - current)) ? -1 : 1;
             for(int i = 0; i < dist; i++){
                 IClientXplatAbstractions.INSTANCE.sendPacketToServer(
-                        new MsgShiftScrollC2S(mainHand ? invert*dist : 0, !mainHand ? invert*dist : 0, true,
-                            false, false));
+                        new MsgShiftScrollC2S(mainHand ? invert*dist : 0, !mainHand ? invert*dist : 0, true));
             }
         }
 

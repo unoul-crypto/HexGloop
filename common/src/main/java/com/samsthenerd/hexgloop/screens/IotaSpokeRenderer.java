@@ -1,5 +1,6 @@
 package com.samsthenerd.hexgloop.screens;
 
+import at.petrak.hexcasting.api.casting.iota.IotaType;
 import com.samsthenerd.hexgloop.misc.wnboi.IotaProvider;
 import com.samsthenerd.hexgloop.misc.wnboi.LabelMaker.Label;
 import com.samsthenerd.hexgloop.wheel.screen.SpokeRenderer;
@@ -46,7 +47,7 @@ public class IotaSpokeRenderer extends SpokeRenderer{
     public int getColorOutline(int vI){
         Vec3d colorPos = new Vec3d(vI + iotaProvider.getRNG().nextFloat()*0.5, 
             iotaIndex + iotaProvider.getRNG().nextFloat()*0.5, vI + iotaProvider.getRNG().nextFloat()*0.5).multiply(0.8);
-        int color = iotaProvider.getColorizer().getColor((float) currentTime, colorPos);
+        int color = iotaProvider.getColorizer().getColorProvider().getColor((float) currentTime, colorPos);
         return color;
     }
 

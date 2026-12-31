@@ -58,6 +58,11 @@ public class ItemHandMirror extends ItemAbstractPassThrough implements IotaHolde
         return null;
     }
 
+    public boolean writeable(ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public boolean canWrite(ItemStack stack, @Nullable Iota iota){
         if(iota == null){
             return true; // ? i suppose? unless it's already empty

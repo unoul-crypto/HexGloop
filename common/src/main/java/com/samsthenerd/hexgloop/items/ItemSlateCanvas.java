@@ -21,14 +21,14 @@ public class ItemSlateCanvas extends FilledMapItem implements IotaHolderItem {
     @Override
     public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
         if (!world.isClient) {
-            MapState mapState = getOrCreateMapState(stack, world); // does this do anything ?
+            MapState mapState = getMapState(stack, world); // does this do anything ?
         }
     }
 
     // just a way to get a new one
     public static Pair<MapState, Integer> createMapState(World world){
         ItemStack normalMapStack = FilledMapItem.createMap(world, 0, 0, (byte) 0, false, false);
-        MapState mapState = FilledMapItem.getOrCreateMapState(normalMapStack, world);
+        MapState mapState = FilledMapItem.getMapState(normalMapStack, world);
         Integer id = FilledMapItem.getMapId(normalMapStack);
         return new Pair<MapState, Integer>(mapState, id);
     }
@@ -41,6 +41,11 @@ public class ItemSlateCanvas extends FilledMapItem implements IotaHolderItem {
     @Nullable
     public NbtCompound readIotaTag(ItemStack stack){
         return null;
+    }
+
+    @Override
+    public boolean writeable(ItemStack stack) {
+        return false;
     }
 
     @Override
